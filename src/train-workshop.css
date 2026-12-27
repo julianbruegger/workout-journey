@@ -1,0 +1,32 @@
+.workshop{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+.workshop summary{
+  display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;min-height:44px;cursor:pointer;list-style:none;
+}
+.workshop summary::-webkit-details-marker{display:none}
+.workshop summary:hover{color:var(--red)}
+.workshop summary svg:last-child{margin-left:auto}
+.workshop[open] summary svg:last-child{transform:rotate(180deg)}
+.workshop :is(input,summary):focus-visible{outline:3px solid #29709c;outline-offset:3px}
+.workshop form,.workshop label{display:grid;gap:7px;min-width:0;font-size:15px;font-weight:700}
+.workshop input[type=text]{
+  font-size:16px;font-family:inherit;color:inherit;min-width:0;min-height:44px;border:1px solid var(--muted);border-radius:6px;
+  padding:8px;background:var(--paper);
+}
+.workshop fieldset{border:0;padding:0;margin:6px 0 0;min-width:0}
+.workshop fieldset label{display:inline-flex;gap:6px;align-items:center;min-height:44px;cursor:pointer;margin-right:12px}
+.workshop input[type=radio]{margin:0;accent-color:var(--ink);width:17px;height:17px}
+.workshop label:has(:disabled){color:var(--muted);cursor:default}
+.workshop label i{width:22px;height:16px;background:linear-gradient(120deg,#007875 38%,var(--gold) 39% 52%,#007875 53%);border-radius:3px}
+.workshop .secondary{padding:9px;margin-top:4px}
+.workshop h2{font:800 22px/1.1 var(--display);margin:22px 0 10px;text-transform:uppercase}
+.workshop ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));padding:0;gap:14px}
+.workshop li{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:750}
+.workshop li svg{width:34px;height:34px;background:var(--gold);padding:6px;border:1px dashed var(--ink);border-radius:50%}
+.workshop li small{display:block}
+.scene>.nameplate{
+  position:absolute;top:10px;left:3%;max-width:35%;padding:4px 10px;border-radius:4px;
+  color:var(--gold);background:var(--ink);border:2px solid var(--gold);box-shadow:0 2px 4px #14271442;
+  font:800 18px/1.1 var(--display);letter-spacing:.02em;white-space:nowrap;text-overflow:ellipsis;
+  overflow:hidden;pointer-events:none;
+}
+@media(max-width:390px){.scene>.nameplate{max-width:32%;font-size:15px}}

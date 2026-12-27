@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test'
+
+test.use({hasTouch:true,viewport:{width:320,height:568},reducedMotion:'reduce'})
+
+for(const enabled of [true,false])test('workout, race and both routes fit a short screen with '+(enabled?'Connect Hevy':'Demo mode'),async({page})=>{
+  test.setTimeout(60000)
+  await page.route('**/api/account',r=>r.fulfill({json:{enabled,connected:false}}))
+  await page.goto(process.env.JOURNEY_URL||'http://127.0.0.1:3000')
+  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  await button('Add demo workout').waitFor()
+  await page.evaluate(()=>document.fonts.ready)
+  if(enabled)await expect(page.getByRole('button',{name:/Connect Hevy/})).toBeInViewport({ratio:1})
+  await expect(button('Add demo workout')).toHaveAccessibleDescription('42 t')
+  await expect(button('Add demo workout')).toBeInViewport({ratio:1})
+  await expect(button('Race the freight train')).toBeInViewport({ratio:1})
+  expect(await page.evaluate(()=>window.scrollY)).toBe(0)
+  const checkChoices=async()=>{
+    await expect(button('Wait')).toBeInViewport({ratio:1})
+    await expect(button('Take detour (+45 km)')).toBeInViewport({ratio:1})
+    expect(await page.evaluate(()=>window.scrollY)).toBe(0)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
+  }
+  await button('Try a full trip').tap()
+  await checkChoices()
+  await button('End replay').tap()
+  await expect(page.locator('.track strong')).toContainText('0 km')
+  await button('Add demo workout').tap()
+  await checkChoices()
+  await button('Wait').tap()
+  await button('Add leg workout').tap()
+  await expect(page.locator('.last-ride')).toContainText('5 km travelled from savings')
+  await expect(page.locator('.last-ride')).toBeInViewport({ratio:1})
+  await expect(button('Add demo workout')).toBeInViewport({ratio:1})
+  await expect(page.locator('.ascent')).toContainText('160 m climbed · 48 t used')
+  await expect(page.locator('.track strong')).toContainText('70 km')
+})

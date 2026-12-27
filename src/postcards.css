@@ -1,0 +1,32 @@
+.postcards { margin:26px 0; border-block:1px solid var(--line); padding-block:16px }
+.postcards .row select { padding-right:12px; appearance:auto; max-width:55% }
+.postcards .row svg { flex:none }
+.souvenir {
+  margin-block:14px 18px;
+  box-shadow:0 1px 3px #3a321a30,0 5px 16px #3a321a12;
+  container-type:inline-size;
+}
+.souvenir::after {
+  display:block;
+  content:"";
+  height:7px;
+  background:repeating-linear-gradient(125deg,var(--ink) 0 12px,transparent 12px 20px,var(--red) 20px 32px,transparent 32px 40px)
+}
+.print { aspect-ratio:10/3; position:relative; overflow:hidden }
+.print svg,.print canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.souvenir[data-art] .print svg { opacity:0 }
+.postcard-copy { padding:3.5cqw }
+.postcard-copy canvas { float:right; width:24%; margin:0 0 4px 8px }
+.postcard-copy h2 { overflow-wrap:anywhere }
+.list .postcard-copy h2 { margin:0; font-size:clamp(30px,7.25cqw,57px); line-height:1 }
+.postcard-copy h2 span { display:block; margin-bottom:4px; color:var(--red); font:800 clamp(11px,2cqw,16px) 'DM Sans Variable',sans-serif; letter-spacing:.1em }
+.list .postcard-copy p { margin:8px 0 0; font-size:clamp(16px,2.75cqw,21px); line-height:1.4 }
+.card-actions { display:flex; gap:0 16px; flex-wrap:wrap; margin-top:4px }
+.card-actions button:disabled { cursor:progress; opacity:.65 }
+@container(max-width:470px){
+  .print { aspect-ratio:2.4 }
+  .postcard-copy { padding:14px }
+  .postcard-copy canvas { width:clamp(75px,26cqw,108px); margin:-4px -3px 2px 3px }
+  .list .postcard-copy h2 { font-size:clamp(27px,8.75cqw,42px) }
+  .list .postcard-copy p { clear:both }
+}

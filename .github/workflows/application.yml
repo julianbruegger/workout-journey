@@ -1,0 +1,27 @@
+name: Application
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --test src/game/*.test.ts src/miniature/*.test.ts server/*.test.ts server/hevy/*.test.ts scripts/check-docs.test.mjs
+      - run: docker compose up --build -d --wait app
+      - run: npx playwright install chromium --with-deps --only-shell
+      - run: npx playwright test tests --workers=2
+      - if: always()
+        run: docker compose down

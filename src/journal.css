@@ -1,0 +1,11 @@
+.trip-actions .open-journal{font-size:15px;padding-inline:0}
+.weekly-journal{overflow-wrap:anywhere}
+.weekly-journal label{display:grid;gap:5px;font-size:14px;font-weight:750}
+.weekly-journal select{border:1px solid var(--muted);border-radius:6px;min-width:0;width:100%;padding-inline:8px}
+.journal-image{aspect-ratio:2.45;margin:16px 0 12px;overflow:hidden;border-radius:5px}
+.journal-image svg{display:block}
+.weekly-journal h3{font:800 30px/1 var(--display);margin:6px 0 12px;text-transform:uppercase}
+.weekly-journal p{margin:3px 0}
+.weekly-journal ul{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+.weekly-journal li{padding-block:7px;border-top:1px dashed var(--line)}
+@media(max-width:420px){.journal-image{aspect-ratio:1.8}}

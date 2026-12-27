@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+data/
+backups/
+*.sqlite*
+*.db
+*.db-*
+*.log
+.claude/settings.local.json
+test-results/
+playwright-report/

@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      APP_URL: ${APP_URL:-}
+      PRIVACY_OPERATOR: ${PRIVACY_OPERATOR:-}
+      PRIVACY_CONTACT: ${PRIVACY_CONTACT:-}
+      PRIVACY_BACKUP_RETENTION: ${PRIVACY_BACKUP_RETENTION:-}
+      PRIVACY_NOTICE_URL: ${PRIVACY_NOTICE_URL:-}
+    ports:
+      - "127.0.0.1:${JOURNEY_PORT:-3000}:3000"
+    volumes:
+      - journey-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 15s
+      start_period: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    command: tunnel --no-autoupdate run --token-file /run/secrets/tunnel_token
+    secrets:
+      - tunnel_token
+
+secrets:
+  tunnel_token:
+    file: ./.env.tunnel
+
+volumes:
+  journey-data:

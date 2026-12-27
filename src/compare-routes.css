@@ -1,0 +1,89 @@
+.trip-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px }
+.compare-open { color:var(--red); font-size:15px; padding-inline:0 }
+.compare-open:hover { text-decoration:underline; text-underline-offset:4px }
+.route-comparison {
+  --gutter:clamp(14px,4vw,27px);
+  border:0; padding:0; border-radius:12px; max-height:94dvh; overflow:auto;
+  width:min(94vw,680px); max-width:none; background:var(--paper); color:var(--ink);
+  overscroll-behavior:contain; overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+}
+.route-comparison::backdrop { background:rgb(6 31 23 / .75) }
+body:has(.route-comparison[open]) { overflow:hidden }
+.comparison-heading,.comparison-stop {
+  display:flex; align-items:center; gap:12px; padding:7px var(--gutter);
+  background:var(--ink); color:var(--paper);
+}
+.comparison-heading {
+  display:grid; grid-template-columns:auto 1fr 44px; position:sticky; top:0;
+  padding-right:10px; z-index:2;
+}
+.comparison-heading h2,.comparison-summary h3 {
+  margin:0; font:800 clamp(25px,5vw,34px)/1.05 var(--display);
+  text-transform:uppercase; letter-spacing:-.012em;
+}
+.comparison-heading span { font-size:14px; font-weight:700 }
+.comparison-heading button { width:44px; justify-content:center }
+.comparison-heading button:hover { color:var(--gold) }
+.route-comparison button:focus-visible { outline:2px solid var(--gold); outline-offset:-4px }
+.comparison-stop { padding-block:0; background:#f1ead7; color:var(--ink) }
+.comparison-stop select { width:100%; min-width:0; font-size:15px; padding:0 }
+.comparison-check {
+  width:100%; padding:6px var(--gutter); justify-content:center; font-size:15px;
+  background:var(--gold); color:var(--ink); border-block:1px solid #dfa841;
+}
+.comparison-check svg { width:19px; height:19px; flex-shrink:0 }
+.comparison-check:hover { color:var(--ink) }
+.comparison-check[aria-disabled=false]:hover { text-decoration:underline; text-underline-offset:3px }
+.comparison-check[aria-disabled=true] { cursor:default }
+.route-comparison .comparison-check:focus-visible { outline:3px solid var(--ink); outline-offset:-4px }
+.route-comparison .scene {
+  height:clamp(170px,43vw,255px); max-height:none; aspect-ratio:auto
+}
+.route-comparison .lens { bottom:8px; right:8px; overflow-wrap:normal }
+.route-comparison .lens button { min-height:35px; padding-inline:9px }
+.route-comparison .scene :is(.rolling-stock,.ties,.spokes) { animation:none }
+.route-comparison .scene .car-position { transition:none }
+.comparison-switch {
+  display:grid; grid-template-columns:1fr clamp(44px,16vw,94px) 1fr; align-items:center;
+  background:var(--ink); color:var(--paper)
+}
+.comparison-switch button {
+  min-width:0; flex-direction:column; justify-content:center; font-size:13px; padding:12px 5px;
+  gap:2px; align-self:stretch; line-height:1.1;
+}
+.comparison-switch button[aria-pressed=true] { color:var(--gold); box-shadow:inset 0 -4px var(--gold) }
+.comparison-switch button:hover { background:#235445 }
+.comparison-switch button[aria-pressed=false]:hover { color:var(--paper) }
+.comparison-switch b { font:800 26px/1.05 var(--display); text-transform:uppercase }
+.comparison-switch span { font-size:15px }
+.comparison-switch svg { width:100%; stroke:#92aa94; stroke-width:4; fill:var(--ink) }
+.comparison-switch path { fill:none }
+.comparison-switch .active-rail { stroke:var(--gold) }
+.comparison-switch circle.active-rail { fill:var(--gold) }
+.comparison-summary { padding:18px var(--gutter) 0 }
+.comparison-summary p { font-size:16px; max-width:none; margin-top:6px }
+.comparison-summary dl {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
+  border-top:1px dashed #a7ac96; padding-top:12px; margin:12px 0 0
+}
+.comparison-summary dt { font-weight:700; font-size:14px }
+.comparison-summary dd { font:800 28px/1.15 var(--display); margin:0 }
+.route-comparison small { display:block; padding:12px var(--gutter) 18px; line-height:1.4 }
+@media(max-width:510px) {
+  .comparison-heading { grid-template-columns:1fr 44px; gap:1px; padding-block:6px }
+  .comparison-heading button { grid-column:2; grid-row:1/3 }
+  .comparison-heading span,.comparison-summary dt { font-size:12px }
+  .comparison-stop select,.comparison-check { font-size:14px }
+  .comparison-switch button { font-size:12px; padding:9px 2px }
+  .comparison-switch span { font-size:14px }
+  .comparison-switch b,.comparison-summary dd { font-size:22px }
+  .comparison-summary { padding-top:12px }
+  .comparison-summary p { font-size:15px; line-height:1.35 }
+  .comparison-summary dl { padding-top:9px; margin-top:9px }
+  .route-comparison small { font-size:13px; padding-block:10px 12px }
+}
+@media(max-height:640px) {
+  .route-comparison .scene { height:142px }
+  .comparison-summary p { font-size:14px; margin-top:4px }
+  .route-comparison small { padding-block:8px; font-size:12px }
+}

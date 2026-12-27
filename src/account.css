@@ -1,0 +1,97 @@
+.opening [role=status] {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:clamp(58px,9vh,86px);
+  padding:14px;
+  background:var(--ink);
+  color:var(--paper);
+  font-weight:700;
+}
+.opening [role=status] svg { color:var(--gold) }
+@media(prefers-reduced-motion:no-preference) {
+  .opening [role=status] svg { animation:session-check 2s linear infinite }
+  @keyframes session-check { to { transform:rotate(360deg) } }
+}
+.tools button.account-trigger {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+  font-size: clamp(11px, 1.1vw, 14px);
+  white-space: nowrap;
+}
+.account-trigger svg.lucide { width: 17px; height: 17px }
+.account-dialog {
+  width: min(92vw, 540px);
+  max-height: 88dvh;
+  padding: 0 clamp(18px, 4vw, 32px) 26px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.account-dialog::backdrop { background: rgb(10 35 29 / .66) }
+.account-top, .account-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+}
+.account-top {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  margin-bottom: 18px;
+}
+.account-actions { flex-wrap: wrap }
+.account-top button { width: 44px; justify-content: center; margin-right: -6px }
+.account-dialog h2 {
+  margin: 0;
+  font: 800 clamp(26px, 6vw, 34px)/1 var(--display);
+  text-transform: uppercase;
+}
+.account-dialog h3 { margin: 0 0 8px; font-size: 17px }
+.account-dialog p { margin: 0 0 12px; font-size: 15px; max-width: none; overflow-wrap: anywhere }
+.account-dialog code { font-size: .9em }
+.account-dialog button { font-size: 15px }
+.account-dialog button:disabled { cursor: wait; opacity: .65 }
+.account-dialog a { display: inline-block; font-weight: 700; text-decoration: none }
+.account-dialog a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+.account-dialog .primary, .account-dialog .secondary { padding: 10px 14px }
+.account-dialog .erase-link, .account-dialog [role="alert"] { color: var(--red) }
+.account-dialog .erase-link { padding: 0; text-decoration: underline }
+.account-dialog section, .account-dialog footer {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.account-dialog footer { color: var(--muted); font-size: 13px; line-height: 1.5 }
+.account-dialog a.privacy-link { color:var(--ink); text-decoration:underline; text-underline-offset:3px; line-height:1.5; font-size:14px }
+.account-dialog [role=status] small {display:block; margin-top:3px}
+.account-sets { border-block:1px solid var(--line); margin-bottom:12px }
+.account-sets summary, .account-permissions summary { min-height:44px }
+.account-permissions { margin-bottom:12px }
+.account-dialog .erase-link + .account-permissions,
+.account-erase + .account-permissions { border-top:1px solid var(--line); margin-top:12px }
+.account-sets[open] { padding-bottom:12px }
+
+.import-strip { background:#ece6d3; border-block:1px solid var(--line) }
+.import-strip .wrap,.import-actions { display:flex; align-items:center; gap:14px }
+.import-strip .wrap { padding-block:14px }
+.import-strip .wrap>svg { width:28px; height:28px }
+.import-strip [role=status] { flex:1; line-height:1.45 }
+.import-strip small { display:block; color:#3f594e }
+.import-actions { flex-wrap:wrap; gap:0 12px }
+.import-actions button { font-size:14px }
+.import-actions .primary { padding:10px 14px }
+@media(max-width:760px) {
+  .import-strip .wrap { flex-wrap:wrap; gap:8px 12px }
+  .import-strip .wrap>svg { width:22px; height:22px }
+  .import-actions { width:100% }
+}

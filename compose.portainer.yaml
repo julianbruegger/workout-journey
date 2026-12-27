@@ -1,0 +1,43 @@
+# Standalone Portainer Git stack. Provision the external volumes before deployment.
+services:
+  app:
+    build: .
+    pull_policy: build
+    init: true
+    restart: unless-stopped
+    environment:
+      HEVY_ENABLED: "true"
+    # Refuse to initialise an empty trip database on the production host.
+    command: ["sh", "-ec", "test -s data/journey.sqlite && exec node --env-file=/run/secrets/hevy.env server/index.ts"]
+    volumes:
+      - data:/app/data
+      - hevy:/run/secrets:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 15s
+      start_period: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    scale: ${NARVIK_TUNNEL_REPLICAS:-1}
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    command: tunnel --no-autoupdate run --token-file /run/secrets/tunnel_token
+    volumes:
+      - tunnel:/run/secrets:ro
+
+volumes:
+  data:
+    external: true
+    name: ${NARVIK_VOLUME_PREFIX:-narvik-production}-data
+  hevy:
+    external: true
+    name: ${NARVIK_VOLUME_PREFIX:-narvik-production}-hevy
+  tunnel:
+    external: true
+    name: ${NARVIK_VOLUME_PREFIX:-narvik-production}-tunnel

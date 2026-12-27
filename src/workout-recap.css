@@ -1,0 +1,22 @@
+.workout-recap{
+  position:relative;
+  border-left:4px solid var(--gold);
+  background:#f4ecd5;
+  padding:10px 12px;
+  margin:12px 0 0;
+  line-height:1.45;
+}
+.workout-recap:has(.recap-actions){padding-bottom:1px}
+.workout-recap:first-child{margin:0 0 16px}
+.journey:has(.workout-recap) .actions:empty{display:none}
+.workout-recap small{display:block;color:#405848}
+.workout-recap strong{display:block;font-size:17px;margin-top:5px}
+.recap-title{font-size:15px;font-weight:800;padding-right:32px}
+.recap-title+small{padding-right:30px}
+.workout-recap button{font-size:14px;padding:0;gap:6px}
+.workout-recap .recap-close,.recap-actions div button{width:44px;justify-content:center}
+.recap-close{position:absolute;top:0;right:0}
+.recap-actions,.recap-actions div{display:flex;align-items:center;flex-wrap:wrap;font-size:14px}
+.recap-actions{justify-content:space-between;column-gap:10px}
+.recap-actions div{margin-inline:-10px}
+.recap-actions button[aria-disabled=true]{color:#7b806b;cursor:default}

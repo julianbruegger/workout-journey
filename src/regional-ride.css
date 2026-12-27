@@ -1,0 +1,62 @@
+.pass-tickets .pass-ticket[data-ride=regional]{color:var(--gold)}
+.pass-tickets .pass-ticket[data-ride=regional]:hover{color:var(--paper)}
+.alpine-actions .onward{padding-inline:10px;background:var(--ink);color:var(--paper);border-radius:5px}
+.alpine-actions .onward:hover{color:var(--gold)}
+.regional-ride .pass-title{padding-block:calc(8px + env(safe-area-inset-top)) 6px}
+.regional-ride label{position:relative;display:flex;align-items:center;gap:7px;font-weight:800}
+.regional-ride select{
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;font:600 16px 'DM Sans Variable',sans-serif;
+  color:var(--ink);background:var(--paper);
+}
+.regional-ride .region-title label{
+  font:800 clamp(23px,4vw,34px)/1 var(--display);text-transform:uppercase;min-height:44px;width:fit-content;
+}
+.regional-ride .region-title .eyebrow{font-size:11px}
+.regional-ride .region-number{
+  color:var(--gold);font:800 13px 'DM Sans Variable',sans-serif;letter-spacing:.04em;
+  margin-right:4px;white-space:nowrap;
+}
+.regional-ride .region-nav{display:flex;align-items:center}
+.regional-ride .region-nav button:disabled{opacity:.45;cursor:default}
+.regional-ride .region-nav button:last-child{margin-left:16px;border-left:1px solid #788c7d}
+.regional-ride label:focus-within{outline:3px solid var(--gold);outline-offset:1px}
+.regional-ride .ride-options label:focus-within{outline-color:#29709c}
+.regional-ride .pass-view .ride-stop{
+  grid-area:1/1;place-self:end start;margin:clamp(10px,2vw,22px);gap:10px;min-height:48px;
+  padding:7px 12px;background:var(--ink);color:var(--paper);border:1px solid var(--paper);border-radius:4px;
+  font-size:16px;line-height:1.15;max-width:calc(100% - 22px);box-shadow:0 2px 4px #13282324;
+}
+.regional-ride .ride-stop small{
+  display:block;text-transform:uppercase;font-size:10px;letter-spacing:.12em;margin-bottom:1px;color:var(--gold);
+}
+.regional-ride .ride-stop .lucide{width:18px;height:19px;color:var(--gold)}
+.regional-ride .pass-controls{display:block;padding-block:8px max(8px,env(safe-area-inset-bottom))}
+.regional-ride .ride-options{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(18px,3vw,50px);margin-top:5px}
+.regional-ride .ride-options :is(button,label){min-height:44px;padding-inline:4px;gap:5px;font-size:15px}
+.regional-ride .ride-options .lucide{width:18px}
+.regional-ride .ride-options label:hover{color:var(--red)}
+.regional-ride .ride-options button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.regional-ride .pass-timeline{gap:clamp(8px,2vw,22px)}
+.regional-ride .pass-timeline strong{min-width:9em;text-align:end}
+
+@media(max-width:630px){
+  .regional-ride .region-nav button:last-child{margin-left:0;border:0}
+  .regional-ride .region-number{display:none}
+  .regional-ride .region-title .eyebrow{font-size:10px;letter-spacing:.06em}
+  .regional-ride .ride-options{gap:0 12px}
+  .regional-ride .ride-options :is(button,label){font-size:14px;gap:3px;padding:0 3px}
+  .regional-ride .pass-timeline strong{font-size:13px;min-width:0}
+  .regional-ride .region-title label{font-size:clamp(18px,5.6vw,21px);gap:3px}
+  .regional-ride .pass-title{gap:2px}
+  .regional-ride .region-nav{margin-right:-5px}
+}
+@media(max-height:460px) and (min-width:500px){
+  .regional-ride.pass-preview[open]{grid-template-rows:auto minmax(110px,1fr) auto}
+  .regional-ride .pass-title{padding-block:env(safe-area-inset-top) 0}
+  .regional-ride .pass-title .region-title{display:flex;align-items:center}
+  .regional-ride .pass-title .region-title .eyebrow,.regional-ride .region-number{display:none}
+  .regional-ride .pass-view .ride-stop{margin:6px;min-height:44px;font-size:14px;padding:4px 7px}
+  .regional-ride .pass-controls{padding-block:2px max(3px,env(safe-area-inset-bottom))}
+  .regional-ride .ride-options{margin:0;gap:0 14px}
+  .regional-ride .ride-options :is(button,label){padding-inline:2px;font-size:14px}
+}

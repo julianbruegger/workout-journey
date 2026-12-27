@@ -1,0 +1,15 @@
+services:
+  app:
+    environment:
+      HEVY_ENABLED: "true"
+      APP_URL: ${APP_URL:?Set an HTTPS origin}
+      HEVY_CLIENT_ID: ${HEVY_CLIENT_ID:?Set your Hevy app client ID}
+    secrets:
+      - hevy_client
+      - journey_key
+
+secrets:
+  hevy_client:
+    file: ./.env.hevy-client
+  journey_key:
+    file: ./.env.journey-key

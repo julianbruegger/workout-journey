@@ -1,0 +1,11 @@
+.journey .actions button[aria-disabled=true] { cursor:progress }
+.journey .actions .primary[aria-disabled=true] { background:var(--ink); color:var(--paper) }
+.journey .actions .secondary[aria-disabled=true] { color:var(--muted) }
+.journey .actions .secondary { text-wrap:balance }
+.journey .choice-progress { display:flex; align-items:baseline; gap:8px; overflow-wrap:anywhere }
+.journey .choice-progress:not(:empty) { margin-top:8px }
+.choice-progress:not(:empty)::before {
+  content:""; display:inline-block; width:9px; height:9px; flex:none;
+  background:var(--gold); border:1px solid currentColor; border-radius:50%
+}
+.journey .choice-failure { color:var(--red); font-weight:700 }

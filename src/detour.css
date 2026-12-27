@@ -1,0 +1,21 @@
+/* The upper track is the closed main line. Only the lower branch advances. */
+.detour-track{max-width:475px;font-size:15px;font-variant-numeric:tabular-nums}
+.detour-stop{display:flex;align-items:center;gap:10px;justify-content:center}
+.detour-stop span{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:750}
+.detour-stop .lucide{color:var(--red);width:17px;height:17px}
+.detour-stop:before,.detour-stop:after{content:"";flex:1;min-width:21px;align-self:flex-end;margin-bottom:8px;border-top:2px dashed #859484}
+.detour-rail{height:4px;position:relative;margin:11px 22px 10px;background:#a9b6a4}
+.detour-rail:before,.detour-rail:after{content:"";position:absolute;box-sizing:border-box;top:-20px;width:22px;height:24px}
+.detour-rail:before{right:100%;border-left:4px solid;border-bottom:4px solid;border-radius:0 0 0 18px}
+.detour-rail:after{left:100%;border-right:4px solid;border-bottom:4px solid;border-radius:0 0 18px 0;border-color:#a9b6a4}
+.detour-rail>div{height:100%;position:relative;background:var(--ink)}
+.detour-rail>div:after{content:"";position:absolute;box-sizing:border-box;right:0;top:50%;transform:translate(50%,-50%);width:18px;height:18px;background:var(--gold);border:3px solid var(--ink);outline:2px solid var(--paper);border-radius:50%}
+.detour-numbers{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;color:#3f594e}
+.detour-numbers strong{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.detour-rail>div{transition:width .45s ease}}
+@media(min-width:761px) and (max-width:940px){.journey section:has(.detour-track) h1{font-size:4.7vw}}
+@media(max-width:500px){
+  .journey section:has(.detour-track) h1{font-size:min(8.6vw,40px)}
+  .detour-track{font-size:14px}
+}
+@media(max-width:355px){.detour-track{font-size:13px}}

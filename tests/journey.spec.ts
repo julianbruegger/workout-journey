@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+
+for(const replay of [false,true]) test('both first-stop actions fit without scrolling in '+(replay?'replay':'the demo'),async({page})=>{
+  test.setTimeout(60000)
+  await page.goto(process.env.JOURNEY_URL || 'http://127.0.0.1:3000')
+  await page.getByRole('button',{name:replay?'Try a full trip':'Add demo workout'}).click()
+  await page.getByRole('button',{name:'Wait',exact:true}).waitFor()
+  await page.evaluate(()=>document.fonts.ready)
+  for(const [width,height] of [[320,640],[375,667],[390,844],[500,760],[810,900],[1265,712],[1280,720],[1366,768],[1440,900],[1920,1080]]){
+    await page.setViewportSize({width,height})
+    await page.evaluate(()=>window.scrollTo(0,0))
+    const controls=page.locator('.journey .actions')
+    await expect(controls.getByRole('button')).toHaveCount(2)
+    const bounds=await controls.boundingBox()
+    expect(bounds!.y+bounds!.height,width+' × '+height).toBeLessThanOrEqual(height)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+})
+
+for (const width of [390, 1366]) {
+  test('both Hauenstein routes at ' + width, async ({page}) => {
+    await page.setViewportSize({ width, height: 850 })
+    await page.goto(process.env.JOURNEY_URL || 'http://127.0.0.1:3000')
+    const click = (name: string) => page.getByRole('button', {name, exact:true}).click()
+    const distance = page.locator('.track strong')
+    await click('Add demo workout')
+    await expect(distance).toContainText('65 km')
+    await expect(page.getByText(/5 km saved/)).toBeVisible()
+    await click('Wait')
+    await page.reload()
+    await click('Add leg workout')
+    await expect(distance).toContainText('70 km')
+    await expect(page.locator('.ascent')).toHaveText('Hauenstein · 160 m climbed · 48 t used')
+    await click('Restart demo')
+    await click('Restart')
+    await click('Add demo workout')
+    await page.getByRole('button', {name:/Take detour/}).click()
+    await expect(page.getByText(/40 km left/)).toBeVisible()
+    await click('Add demo workout')
+    await expect(distance).toContainText('70 km')
+    await expect(page.locator('.ascent')).toHaveCount(0)
+    await page.getByRole('combobox').selectOption('freight')
+    await expect(distance).toContainText('43.13 m')
+    await page.getByRole('combobox').selectOption('rail-bike')
+    await expect(distance).toContainText('70 km')
+    await click('Route')
+    await expect(page.getByRole('listitem')).toHaveCount(16)
+    await click('Trip log')
+    await expect(page.getByText(/Detour around Hauenstein/)).toBeVisible()
+    await click('Journey')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  })
+}

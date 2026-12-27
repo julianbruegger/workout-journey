@@ -1,0 +1,52 @@
+.timetable{margin:34px 0;overflow-wrap:anywhere}
+.list .timetable h2{display:flex;align-items:center;gap:10px;scroll-margin-top:18px}
+.timetable h2 svg{color:var(--red);width:26px;height:26px}
+.timetable h2:focus-visible,.timetable summary:focus-visible{outline:3px solid #29709c;outline-offset:3px}
+.schedule-preview{margin:18px 0 14px}
+.schedule-preview small{margin:4px 0 10px;color:var(--muted);font-size:14px}
+.schedule-preview [role=group]{display:flex;flex-wrap:wrap;gap:6px}
+.schedule-preview button{padding:6px 12px;justify-content:center;font-size:15px;border:1px solid var(--ink);border-radius:5px}
+.schedule-preview button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.schedule-preview button[aria-pressed=false]:hover{color:var(--ink);background:var(--gold)}
+.schedule-board{container-type:inline-size;padding:16px clamp(12px,3vw,24px) 4px;background:var(--ink);color:var(--paper);border-top:5px solid var(--gold);border-radius:5px;font-variant-numeric:tabular-nums}
+.schedule-board [role=status]{padding-bottom:14px}
+.schedule-board [role=status] strong{display:block;font:800 27px/1.1 var(--display);text-transform:uppercase;color:var(--gold)}
+.schedule-board [role=status] span{display:block;margin-top:4px;font-size:15px;line-height:1.4}
+.schedule-board table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left}
+.schedule-board th,.schedule-board td{padding:12px 3px;border-top:1px solid #ffffff40}
+.schedule-board thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#c9decc}
+.schedule-board th:first-child{width:40%;padding-left:19px}
+.schedule-board th:last-child,.schedule-board td:last-child{text-align:right;width:25%}
+.schedule-board td span{display:none}
+.schedule-board tbody th{position:relative}
+.schedule-board tbody th:before{content:"";position:absolute;left:5px;top:0;bottom:0;border-left:2px solid #acc7b5}
+.schedule-board tbody tr:first-child th:before{top:50%}
+.schedule-board tbody tr:last-child th:before{bottom:50%;border-left-style:dashed}
+.schedule-board tbody th:after{content:"";position:absolute;top:50%;left:1px;transform:translateY(-50%);width:6px;height:6px;border:2px solid currentColor;background:var(--ink);border-radius:50%}
+.schedule-board tbody tr:last-child{color:var(--gold);font-weight:800}
+.schedule-board tbody tr:last-child th:after{background:var(--gold)}
+.schedule-board small{font-size:14px;padding-block:4px 12px;color:#c9decc}
+.schedule-board .schedule-expand{width:100%;padding:6px 0;justify-content:center;border-top:1px dashed #ffffff60;font-size:15px}
+.schedule-expand[aria-expanded=true] svg{transform:rotate(180deg)}
+.schedule-expand:focus-visible{outline-color:var(--gold);outline-offset:-3px}
+.schedule-expand:hover{color:var(--gold)}
+.timetable summary{font-weight:700;cursor:pointer;padding:14px 0}
+.timetable details{margin-bottom:6px}
+@media(max-width:540px){
+  .schedule-preview button{flex:1 1 auto;padding:6px;font-size:14px}
+  .schedule-board{font-size:14px}
+  .schedule-board thead th{font-size:11px;letter-spacing:0}
+  .schedule-board th:first-child{width:39%;padding-left:15px}
+  .schedule-board th:last-child,.schedule-board td:last-child{width:28%}
+}
+/* Keep whole words when a reader has increased the browser's minimum type size. */
+@container (width < 28ch){
+  .schedule-board table,.schedule-board tbody{display:block}
+  .schedule-board thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .schedule-board tr{display:block;border-top:1px solid #ffffff40;padding:10px 0}
+  .schedule-board tbody th:first-child,.schedule-board tbody td,.schedule-board tbody td:last-child{
+    display:block;width:100%;text-align:left;border:0;padding:2px 0 2px 18px
+  }
+  .schedule-board tbody th:before{display:none}
+  .schedule-board td span{display:inline}
+}
