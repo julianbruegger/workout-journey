@@ -4,7 +4,9 @@ Turn Hevy workouts into a rail journey from Pilatus Kulm to Narvik. Leg training
 
 [Open the public app](https://workout.jubr.app/). For the Hevy test, choose **Connect Hevy → Continue to Hevy**. After authorization, check the import under **My Hevy** and open **Stats → All time**. The demo remains available without signing in.
 
-**New in the local build.** [Race Your Past Self](docs/next-rides.md) on two [Alpine viaducts](docs/race-scene.md). Both riders lifted 117 tonnes. Who gets closer to Narvik? [Watch the 14-second sample](public/past.mp4) or [try it locally](http://127.0.0.1:3000/past).
+**New in the local build.** [Ride all six regions](docs/map.md#ride-all-six-regions) from Pilatus Kulm to Narvik on one timeline. [Watch the 17-second highlights](docs/six-regions.mp4).
+
+[Race Your Past Self](docs/next-rides.md) on two [Alpine viaducts](docs/race-scene.md). Both riders lifted 117 tonnes. Who gets closer to Narvik? [Watch the 14-second sample](public/past.mp4) or [try it locally](http://127.0.0.1:3000/past).
 
 [Watch the 20-second 3D preview](docs/miniature.mp4) · [Ride up the viaduct](docs/screenshots/06-ride.png) · [View the Alpine map](docs/screenshots/04-terrain.png) · [Explore the last pass](docs/screenshots/05-riksgransen.png) · [Jury guide and illustrated trailer](docs/showcase.md) · [Game rules](docs/gameplay.md)
 
@@ -20,7 +22,9 @@ On **Journey**, select **Race Your Past Self**. The [sample](public/past-preview
 
 On a linked trip, keep the tab open through the next import for a [workout recap](docs/account.md#workout-recap). Step through new or corrected sessions and start the film when ready. A reload starts a fresh comparison. On either trip, choose **Trip log → Weekly journal** for an [illustrated week](docs/interface.md#weekly-journal).
 
-On **Route**, choose **Preview the first 65 km**. Seek to Lucerne at km 15 or look out of the [tunnel](docs/railway.md#alpine-crossing) at km 35. Switch vehicles or choose **Skip tunnel**. Railway sounds start muted. Choose **Sound off** to turn them on in the preview or on Journey.
+On **Route**, choose **Ride all six regions** below the map. Open the region name to jump to Denmark, or use the station sign to pick Kiruna. Let the train run across Riksgränsen Pass into Narvik. The full journey takes 2 minutes 4 seconds at normal speed. Try the speed selector, **2D** or any of the four vehicles. The preview leaves your saved trip untouched.
+
+For a shorter ride, choose **Preview the first 65 km**. Seek to Lucerne at km 15 or look out of the [tunnel](docs/railway.md#alpine-crossing) at km 35. Switch vehicles or choose **Skip tunnel**. At Hauenstein, **Continue to Narvik** picks up at km 65. Railway sounds start muted. Choose **Sound off** to turn them on in the preview or on Journey.
 
 For a [long wait](docs/stops.md#the-conductors-camp), choose **Add demo workout → Wait**, then **Skip 8 demo days** three times. Skip once more for the garden. Under the vehicle details open **Train workshop** to name the train, try the [Lake teal paint](docs/models.md#train-workshop) and inspect the souvenirs. Names and colours last only in this tab.
 
@@ -95,6 +99,8 @@ For an existing remotely managed tunnel, follow the [Cloudflare setup](docs/runt
 Hevy account linking is opt-in. Read the [operator checklist](docs/hevy.md) and [public privacy page setup](docs/privacy.md) before enabling it. During sync, [the worker](docs/hevy.md#decisions) checks the workout count and recent changes. If the history changes during import, the last complete trip remains available while the app retries. Real account access still needs verification. A completed sign-in offers **Replay from Pilatus** to revisit your historical route choices.
 
 ## Verification
+
+With an isolated demo running, use `node scripts/regional-film.mjs --proof` to check eight shots in `test-results/regions`. Run without `--proof` with FFmpeg on PATH to regenerate the [six-region highlights](docs/six-regions.mp4). The script uses Playwright Chromium, defaults to the loopback preview on port 3127 and accepts a local `JOURNEY_URL`. It supplies an empty account and blocks off-site requests.
 
 To time the 3D startup, start an [isolated Docker preview](docs/runtime.md#preview-beside-a-public-deployment) and run `node scripts/measure-loading.mjs` with Playwright Chromium installed. The [loading check](docs/runtime.md#first-ride-loading) reports three cold visits at a simulated 1.6 Mbps. It uses the demo with Hevy disabled.
 

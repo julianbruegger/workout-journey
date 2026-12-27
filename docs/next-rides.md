@@ -69,14 +69,14 @@ These times are a walkthrough target. The sample starts with the current riderâ€
 
 ## 4. Make the mountains feel continuous
 
-**Built through Hauenstein.** Choose **Route â†’ Preview the first 65 km** for the [Alpine film](railway.md#alpine-crossing). The first three items below run locally. The final item remains planned.
+**Built through Narvik.** Choose **Route â†’ [Ride all six regions](map.md#ride-all-six-regions)** for the 3,600 km main line. The [Alpine film](railway.md#alpine-crossing) leads into a continuous regional railway at Hauenstein. At RiksgrÃ¤nsen the same player continues onto the Arctic viaduct. The short previews remain available separately. [Watch the highlights](six-regions.mp4).
 
 | Order | Deliverable | Acceptance check |
 | --- | --- | --- |
 | 1 | Adapt the [terrain railway](map.md) and Arctic crossing camera for a moving Alpine train. | All four vehicles stay on the rails. Seeking back restores the same view. Distinguish terrain elevation from fuel cost. |
 | 2 | Replace the [closed scenic portal](tunnel.md) for this ride with an open bore, lit walls and an exit into daylight. | Check the pantograph, trailing wagons, camera clearance and light transitions. A bypass skips the tunnel. |
 | 3 | Add sunrise, cloud shadows, a waterfall and high-altitude snow. Choose conditions from the scene and ride time. | Replays reproduce the same conditions offline. Signals stay readable. No extra idle render loop. |
-| 4 | Extend across the six regions and join the existing Arctic finish. | Check terrain seams, memory after repeated crossings, touch controls and graphics recovery on phones before expanding each region. |
+| 4 | Extend across the six regions and join the existing Arctic finish. | Check terrain seams, memory after repeated crossings, touch controls and graphics recovery on phones before release. |
 
 ## 5. Give the railway a personality
 
@@ -92,8 +92,8 @@ These times are a walkthrough target. The sample starts with the current riderâ€
 
 ## Delivery and verification
 
-**Decisions.** The gate and sample use the same workout effects as Journey. A fixed, fictional invitation keeps the demo playable without access to Hevy and prevents a personal comparison from leaving the tab. The Alpine film stops at Hauenstein so we can check phone performance and graphics recovery before extending the route.
+**Decisions.** The gate and sample use the same workout effects as Journey. A fixed, fictional invitation keeps the demo playable without access to Hevy and prevents a personal comparison from leaving the tab. The [through ride](railway.md#regional-crossings) uses camera cuts at the two passes to retain the detailed endpoints while the central track uses one terrain model.
 
 For each build, record decisions in the affected topic guide, update [status](status.md) and the [changelog](../CHANGELOG.md), then run the [repository checks](../README.md#verification). Use the [isolated Docker preview](runtime.md#preview-beside-a-public-deployment). Keep the public Cloudflare deployment separate.
 
-**Verification.** See the [integrated results](status.md) and topic guides above. The local build uses synthetic accounts. Real imports, screen readers, physical phones, native share sheets and the player comprehension thresholds are still open. The remaining regional films depend on the device checks in section 4.
+**Verification.** See the [integrated results](status.md) and topic guides above. The local build uses synthetic accounts. Real imports, screen readers, physical phones, native share sheets and the player comprehension thresholds are still open. Check sustained frame rate, memory, audio, touch and graphics recovery on physical phones before the public release of the regional ride.

@@ -27,7 +27,7 @@ try{
   await page.getByRole('button',{name:'Route',exact:true}).click()
   await page.getByRole('button',{name:'Ride all six regions'}).click()
   const panel=page.locator('.regional-ride')
-  const slider=panel.getByRole('slider')
+  const slider=panel.locator('input[type=range]')
   await panel.locator('.pass-view[data-mode="3D"]').waitFor()
   await page.addStyleTag({content:`
     .regional-ride .region-nav,.regional-ride .ride-stop,.regional-ride .region-title svg,

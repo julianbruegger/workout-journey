@@ -8,7 +8,15 @@ services:
     environment:
       HEVY_ENABLED: "true"
     # Refuse to initialise an empty trip database on the production host.
-    command: ["sh", "-ec", "test -s data/journey.sqlite && exec node --env-file=/run/secrets/hevy.env server/index.ts"]
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -s data/journey.sqlite ]; then
+          echo "Restore the production database before starting the app" >&2
+          exit 1
+        fi
+        exec node --env-file=/run/secrets/hevy.env server/index.ts
     volumes:
       - data:/app/data
       - hevy:/run/secrets:ro

@@ -68,6 +68,7 @@ test('tour stops, accepts choices, visits every landscape and leaves saved demo 
   await click('Next workout')
   await expect(page.locator('.track strong')).toContainText('70 km')
   await click('Play')
+  const landscapes=['Alpine viaduct','Black Forest','northern German wind farms','Danish coast','Swedish lakeside','Arctic']
   const scenes=new Set<string>()
   let cow=false
   for(let i=0;i<95;i++){
@@ -77,7 +78,10 @@ test('tour stops, accepts choices, visits every landscape and leaves saved demo 
       break
     }
     if(name?.includes('cow')) cow=true
-    else scenes.add(name!)
+    // The same landscape can have different gate, detour and rest descriptions.
+    const landscape=landscapes.find(text=>name?.includes(text))
+    expect(landscape, name ?? 'Missing scene description').toBeDefined()
+    scenes.add(landscape!)
     if(await page.getByRole('button',{name:'Wait',exact:true}).isVisible()){
       await page.getByRole('button',{name:/Take detour/}).click()
     }
@@ -93,7 +97,7 @@ test('tour stops, accepts choices, visits every landscape and leaves saved demo 
   await expect(page.locator('h1')).toHaveText('Welcome to Narvik!')
   await expect(page.getByRole('region',{name:'Arrival ticket'})).toContainText('Workouts64')
   expect(cow).toBe(true)
-  expect(scenes.size).toBe(6)
+  expect([...scenes]).toEqual(landscapes)
   await click('Trip log')
   await expect(page.locator('.postcards option')).toHaveCount(20)
   await click('End replay')

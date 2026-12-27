@@ -10,13 +10,36 @@ The Route view has three modes. Twenty-one station records include illustrative 
 
 Open **Route** while the train is blocked, waiting or on a bypass. The [active stop](screenshots/14-hauenstein-map.png) appears above the map with the missing leg power, missing working sets or remaining detour. Select the heading to focus **Choose obstacle** and reveal the details. **Back to train** returns to Journey. To browse postcards, choose **Stations**.
 
+## Ride all six regions
+
+**Built.** Beneath any map choose **Ride all six regions** for a 3,600 km journey from Pilatus Kulm to Narvik. The train travels through the Alps, Black Forest, northern Germany, Denmark, Sweden and the Arctic. At Riksgränsen it turns onto the [last 80 km](#preview-the-last-80-km) automatically. **Replay ride** returns to Pilatus. The first 65 km preview also offers **Continue to Narvik** at Hauenstein with the same vehicle and tunnel choice.
+
+- Open the region name or use the arrows to jump between chapters. **Arctic finish** goes straight to Riksgränsen Pass.
+- Open the sign in the landscape to pick any of the 21 stations or either pass. Drag the slider to seek. Arrow keys move one kilometre, Home goes to Pilatus and End goes to Narvik. Choosing a destination pauses playback.
+- Change vehicles or select ½×, 1×, 2× or 4× speed. Sound starts muted. Use **Skip tunnel** in the opening stretch for the outdoor view. Press Escape to return to the same map.
+- **2D** switches to the [illustration](scenery.md#all-six-regions-in-2d). A missing grid or interrupted WebGL context gives the same illustration and **Retry 3D** at the current kilometre. Reduced motion starts paused. Hiding the tab or enabling reduced motion pauses playback.
+
+**Decisions.** The [clock](../src/game/regionalRide.ts) gives the two detailed crossings their original pace and compresses longer stretches. At normal speed the through ride takes 2 minutes 4 seconds. The slider always measures distance from Pilatus. This preview follows the main line with clear signals. It reads just the selected vehicle and leaves workouts, fuel, decisions and postcards untouched. The [earned finish](workout-ride.md#watch-your-finish) still uses the rider’s own history.
+
+| Chapter | Starts at | Film time | Look for |
+| --- | ---: | ---: | --- |
+| The Alps | 0 km | 0:00 | Morning light, Lucerne and the tunnel |
+| Black Forest | 140 km | 0:22 | Castle above the firs |
+| Northern Germany | 650 km | 0:36 | Wind turbines and Hamburg cranes |
+| Denmark | 1,150 km | 0:50 | Lighthouse and sailing boats |
+| Sweden | 1,530 km | 1:02 | Lake cabins, jetties and autumn birches |
+| The Arctic | 2,950 km | 1:36 | Snow-covered roofs and the Kiruna mine |
+| Arctic finish | 3,520 km | 1:52 | The final viaduct into Narvik |
+
+**Verification.** The [timeline checks](../src/game/regionalRide.test.ts) cover every quarter kilometre, the precise chapter boundaries and all 23 destinations. The [browser tests](../tests/regions.spec.ts) cover playback, touch and keyboard navigation, compact layouts, interrupted graphics, missing elevation data and unchanged saved trips. The [17-second sample](six-regions.mp4) has eight excerpts and a one-second hold at Narvik. Checked each chapter and the cut at Riksgränsen. The silent file has 408 frames at 24 fps. See [integrated results](status.md) for browser coverage and physical device gaps.
+
 ## Preview the first 65 km
 
 **Built.** On Route, choose **Preview the first 65 km** beneath the map. The [Alpine crossing](railway.md#alpine-crossing) follows the railway from Pilatus Kulm through Lucerne to Hauenstein. Pause at km 15 for a close view of the wheels. At km 35 choose **Skip tunnel** to see the open track. Switch vehicles to compare the cost of the 65 km approach and the 160 m climb that follows. The preview neither spends fuel nor saves a route choice. [Sound](interface.md#railway-sounds) starts muted.
 
 **Decisions.** Both previews use the [crossing player](../src/PassPreview.tsx) with a distance slider and an illustrated fallback. The Alpine film runs for 18 seconds. The alternative view removes the tunnel and shows the bypass sign at the junction, without adding detour kilometres to the approach. The terrain is illustrative. Only the named obstacle charges leg fuel.
 
-**Verification.** The [preview checks](../tests/alpine.spec.ts) in Chromium, Firefox and WebKit exercised all four vehicles, a graphics interruption at km 35, keyboard seeking, the signal, the 320 × 568 layout, automated accessibility and returning to an unchanged trip. Check gestures, audio and graphics recovery on a physical phone before extending the film.
+**Verification.** The [preview checks](../tests/alpine.spec.ts) in Chromium, Firefox and WebKit exercised all four vehicles, a graphics interruption at km 35, keyboard seeking, the signal, the 320 × 568 layout, automated accessibility and returning to an unchanged trip. Check gestures, audio and graphics recovery on a physical phone before release.
 
 ## Preview the last 80 km
 

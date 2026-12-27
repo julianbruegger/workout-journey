@@ -80,6 +80,8 @@ The station is an original illustration. The gable and name board sit inside the
 
 ## Verification
 
+The [full tour check](../tests/replay.spec.ts) identifies the six landscapes in travel order using their distinct accessible descriptions. A raised gate, detour or cow can change the rest of the label in the same region. Counting entire labels produced 13 apparent landscapes in CI. The corrected Chromium check passed and still checks the cow and Narvik station separately.
+
 The [delayed download tests](../tests/miniature.spec.ts) hold the module request until a rider has started the demo and focused **Wait** at Hauenstein. With WebGL the test compares the pixels on arrival of the model and 460 ms later, with and without reduced motion. Without WebGL it checks the fallback. All six cases passed across Chromium, Firefox and WebKit. In each case the saved workout and focus stayed intact.
 
 The [graphics recovery tests](../tests/miniature.spec.ts) passed in Chromium, Firefox and WebKit. At 320 × 568 the tests interrupt the expanded Ride view at Hauenstein, check keyboard focus and recover the red signal. A second interruption leaves **Wait** focused. The train completes the climb in 2D and returns to Ride beyond the signal. Other cases block the 3D module or WebGL itself. A real phone under memory pressure still needs testing.

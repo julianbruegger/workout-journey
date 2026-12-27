@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Added a Portainer Git stack for the Hevy app and Cloudflare Tunnel. Provision the database and two private credential volumes before deploying. Enable polling on main for automatic rebuilds.
+- **Route → Ride all six regions** connects Pilatus Kulm to the Arctic finish in one 3,600 km preview. Jump to a region, station or pass, change speed or continue from Hauenstein. Graphics recovery keeps the current kilometre. Rebuild the app image to serve the new player. Existing trips and the earned night finish are unchanged.
+
+- Added a Portainer Git stack for the Hevy app and Cloudflare Tunnel. Provision the database and two private credential volumes before deploying. Enable polling on main for automatic rebuilds. CI validates the stack and checks the tour's six landscapes independently of changing gate descriptions.
 
 - **Race Your Past Self** compares two fresh journeys on the same vehicle. Try the fictional 117 t race, inspect the fork or share its fixed `/past` invitation and film. Linked riders can compare 28 days, years to date or two months. Rebuild the app image to serve the player and public sample files.
 

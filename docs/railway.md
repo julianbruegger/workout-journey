@@ -10,7 +10,15 @@ The village has a bell tower, six chalets, pitched roofs, chimneys, timber balco
 
 The [Alpine film](../src/miniature/alpineFilm.ts) follows 65 km of the [terrain railway](map.md#railway-through-the-mountains) from Pilatus Kulm to Hauenstein. Watch the sunrise and waterfall above the lake, the wheels on the bend at Lucerne, then the illuminated bore and the view back down the valley. The preview stops before the striped gate. The bypass view omits the bore and replaces the signal with a gold direction board. Both previews end at the same junction. The detour still costs [45 km of rolling power](gameplay.md#movement) on a real trip.
 
-The downhill grade, snow line and height of a bridge are scenery. Only crossing the Hauenstein climb costs 160 m of ascent. This ride covers the first Alpine segment. The Arctic crossing remains a [separate preview](map.md#preview-the-last-80-km).
+The downhill grade, snow line and height of a bridge are scenery. Only crossing the Hauenstein climb costs 160 m of ascent. The short ride ends here. **Continue to Narvik** opens the [through ride](map.md#ride-all-six-regions) at km 65.
+
+### Regional crossings
+
+**Built.** The [full film](../src/miniature/regionalFilm.ts) starts on the Alpine model with the gate rising on approach. At Hauenstein the camera cuts to a [continuous railway](terrain.md) through Basel and all the way to Riksgränsen. Forests, turbines, coastal boats and the Kiruna ore works appear in sequence. The camera turns behind the train for the cut to the existing daylight crossing and terminus. The [landmark guide](landmarks.md#landmarks-on-the-through-ride) lists places to pause.
+
+**Decisions.** The regional line uses the same graded rail survey, viaducts and articulated vehicles at a smaller scale. Treat the ends as film cuts so that each crossing retains its detailed local relief. The six landscapes share one moving camera between those cuts. Its distance, yaw, elevation and lighting depend on the kilometre. Wider framing keeps the freight wagons in shot. The higher Swedish views reveal the boats beyond the bridge.
+
+**Verification.** The [camera checks](../src/miniature/regionalCamera.test.ts) sampled 27,660 combinations of distance, vehicle and aspect ratio on the bundled terrain, including both ends of the connecting track. All carriage corners stayed in frame and sampled sight lines cleared the ground. The lights returned to the same colours on rewind. Reviewed the gate, regional landmarks, both cuts and Narvik in Chromium. Check sustained playback and memory on a physical phone.
 
 ## Decisions
 
@@ -26,6 +34,6 @@ The downhill grade, snow line and height of a bridge are scenery. Only crossing 
 
 Three [Alpine geometry tests](../src/miniature/alpineTrack.test.ts) passed on Node 24. They check the rail path, vehicle and camera clearance through the bore, an open sight line in both directions, switching routes and repeatable shots with all four vehicles at four aspect ratios. The existing crossing, tunnel and relief track suites passed.
 
-A separate check on the bundled Alpine grid sampled 5,240 camera poses across both routes, four vehicles and five aspect ratios. No start or finish was cropped. All 1,460 bounding corners sampled inside the tunnel cleared the walls. A Chromium WebGL review covered the sunrise, lake, wheels, crest, both ends of the tunnel, tram roof, trailing wagons and bypass sign. Physical phone performance and repeated graphics recovery remain unverified.
+A separate check on the bundled Alpine grid sampled 5,240 camera poses across both routes, four vehicles and five aspect ratios. No start or finish was cropped. All 1,460 bounding corners sampled inside the tunnel cleared the walls. A Chromium WebGL review covered the sunrise, lake, wheels, crest, both ends of the tunnel, tram roof, trailing wagons and bypass sign. Performance and repeated graphics recovery on physical phones remain unverified.
 
 An isolated Chromium WebGL review at 1024 × 560 showed the stone and girder bridge variants, chalet details and snowy roofs. A Node check of all six regions verified finite coordinates, unit normals, one mesh per group and matching shadow flags. Downward ray samples hit both rail tops at Y = 0 along each bridge. Horizontal rays passed through every span at Y = −9 and hit the neighbouring piers. The stone bridge has 8,874 triangles, the girder bridge 8,040 and a village 3,864 to 4,032. The model checks do not measure frame rates on physical phones.

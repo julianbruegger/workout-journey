@@ -49,7 +49,7 @@ The [journal](../src/WeeklyJournal.tsx) compares two simulations with the same v
 
 ## Railway sounds
 
-**Built.** Choose **Sound off** on Journey or in **Route → Preview the first 65 km**. Wheels click on movement, Berta’s arrival rings a bell and a chime marks a station. On a device with a local English voice, the conductor also names the stop. The Alpine film adds echoes in the tunnel. **Skip tunnel** takes the open view. All progress and place names are visible with sound muted.
+**Built.** Choose **Sound off** on Journey, in **Route → Preview the first 65 km** or in **[Ride all six regions](map.md#ride-all-six-regions)**. Wheels click on movement, Berta’s arrival rings a bell and a chime marks a station. On a device with a local English voice, the conductor also names the stop. The Alpine film adds echoes in the tunnel. **Skip tunnel** takes the open view. All progress and place names are visible with sound muted.
 
 **Decisions.** Each control starts muted. [Web Audio](../src/RailSound.tsx) synthesises short cues on demand and reads the same journey or preview position as the picture. No recordings, network speech service or listening permission are needed. Closing the player, leaving the tab or hiding the page silences that control. Switch sound back on when you return. Names from the workshop and imported workout details never enter an announcement.
 
