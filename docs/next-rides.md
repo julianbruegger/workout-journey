@@ -1,6 +1,6 @@
 # Narvik or Bust product roadmap
 
-**Local build.** Open Journey for the [last workout](interface.md#demo-controls-and-feedback) or an [in-tab recap](account.md#workout-recap) after a new import. Choose **Race Your Past Self** to compare training periods. The [sample invitation](../public/past-preview.jpg) and [14-second film](../public/past.mp4) show the two riders. Live verification and player tests are still open.
+**[Public build](status.md#public-deployment).** Open Journey for the [last workout](interface.md#demo-controls-and-feedback) or an [in-tab recap](account.md#workout-recap) after a new import. Choose **Race Your Past Self** to compare training periods. The [sample invitation](../public/past-preview.jpg) and [14-second film](../public/past.mp4) show the two riders. Live verification and player tests are still open.
 
 The [release plan](plan.md) still governs Hevy verification, the public build and submission. The milestones below separate local behavior from checks that need a real device, account or player.
 
@@ -63,7 +63,7 @@ These times are a walkthrough target. The sample starts with the current riderâ€
 - [x] **Engine.** [Independent replays](gameplay.md#race-your-past-self) cover all seven checkpoints, four vehicles, clock changes, tied sessions, stationary rides, set expiry, timed bypasses and two arrivals.
 - [x] **Player.** The [parallel viaducts](race-scene.md#race-your-past-self) and illustrated fallback show both riders, the lead and main-line and bypass distances. The player can pause, step, scrub, replay or jump to results.
 - [x] **Personal history.** Opening the race takes a read-only snapshot. A new import appears on reopening. Changing accounts closes it. The invitation always uses a fictional pair.
-- [x] **More periods.** The local linked preview includes year to date and month pairs, with equal elapsed spans and the strongest month marked by lifting volume. Keep 28 days as the default for playtesting.
+- [x] **More periods.** The linked preview includes year to date and month pairs, with equal elapsed spans and the strongest month marked by lifting volume. Keep 28 days as the default for playtesting.
 
 **Pass when** at least four of the first five approved testers can explain the 45 km gap unaided. If they attribute it to heavier lifting, revisit the fork and bypass payment before releasing more period options.
 
@@ -80,7 +80,7 @@ These times are a walkthrough target. The sample starts with the current riderâ€
 
 ## 5. Give the railway a personality
 
-**Built locally.** The [camp](stops.md#the-conductors-camp), muted [railway sounds](interface.md#railway-sounds), [train workshop](models.md#train-workshop), [weekly journal](interface.md#weekly-journal) and [sample invitation and downloads](challenge-card.md#race-your-past-self) are available. The journal stays private. The clip and postcard always show the sample. Friends, public messages and sharing personal data remain outside this build.
+**Built.** The [camp](stops.md#the-conductors-camp), muted [railway sounds](interface.md#railway-sounds), [train workshop](models.md#train-workshop), [weekly journal](interface.md#weekly-journal) and [sample invitation and downloads](challenge-card.md#race-your-past-self) are available. The journal stays private. The clip and postcard always show the sample. Friends, public messages and sharing personal data remain outside this build.
 
 | Priority | Smallest useful release | Boundary |
 | --- | --- | --- |
@@ -96,4 +96,4 @@ These times are a walkthrough target. The sample starts with the current riderâ€
 
 For each build, record decisions in the affected topic guide, update [status](status.md) and the [changelog](../CHANGELOG.md), then run the [repository checks](../README.md#verification). Use the [isolated Docker preview](runtime.md#preview-beside-a-public-deployment). Keep the public Cloudflare deployment separate.
 
-**Verification.** See the [integrated results](status.md) and topic guides above. The local build uses synthetic accounts. Real imports, screen readers, physical phones, native share sheets and the player comprehension thresholds are still open. Check sustained frame rate, memory, audio, touch and graphics recovery on physical phones before the public release of the regional ride.
+**Verification.** See the [integrated results](status.md) and topic guides above. The automated tests use synthetic accounts. Comparison with Hevy, screen readers, physical phones, native share sheets and the player comprehension thresholds are still open. Check sustained frame rate, memory, audio, touch and graphics recovery on physical phones.

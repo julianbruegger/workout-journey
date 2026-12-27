@@ -4,9 +4,9 @@ Turn Hevy workouts into a rail journey from Pilatus Kulm to Narvik. Leg training
 
 [Open the public app](https://workout.jubr.app/). For the Hevy test, choose **Connect Hevy → Continue to Hevy**. After authorization, check the import under **My Hevy** and open **Stats → All time**. The demo remains available without signing in.
 
-**New in the local build.** [Ride all six regions](docs/map.md#ride-all-six-regions) from Pilatus Kulm to Narvik on one timeline. [Watch the 17-second highlights](docs/six-regions.mp4).
+**New on Route.** [Ride all six regions](docs/map.md#ride-all-six-regions) from Pilatus Kulm to Narvik on one timeline. [Watch the 17-second highlights](docs/six-regions.mp4).
 
-[Race Your Past Self](docs/next-rides.md) on two [Alpine viaducts](docs/race-scene.md). Both riders lifted 117 tonnes. Who gets closer to Narvik? [Watch the 14-second sample](public/past.mp4) or [try it locally](http://127.0.0.1:3000/past).
+[Race Your Past Self](docs/next-rides.md) on two [Alpine viaducts](docs/race-scene.md). Both riders lifted 117 tonnes. Who gets closer to Narvik? [Watch the 14-second sample](public/past.mp4) or [try the public race](https://workout.jubr.app/past).
 
 [Watch the 20-second 3D preview](docs/miniature.mp4) · [Ride up the viaduct](docs/screenshots/06-ride.png) · [View the Alpine map](docs/screenshots/04-terrain.png) · [Explore the last pass](docs/screenshots/05-riksgransen.png) · [Jury guide and illustrated trailer](docs/showcase.md) · [Game rules](docs/gameplay.md)
 
@@ -14,9 +14,9 @@ Turn Hevy workouts into a rail journey from Pilatus Kulm to Narvik. Leg training
 
 ## Play locally
 
-For a production deployment, see the [Portainer Git stack](docs/runtime.md#portainer-git-stack) or the [file-based Hevy setup](docs/runtime.md#public-hevy-deployment). Keep [previews](docs/runtime.md#preview-beside-a-public-deployment) separate. Running the default demo in the serving project would disable Hevy.
+The public [Portainer Git stack](docs/runtime.md#portainer-git-stack) checks main every five minutes and builds new commits on the server. A push can go live before CI finishes. Keep [previews](docs/runtime.md#preview-beside-a-public-deployment) and [file-based installations](docs/runtime.md#public-hevy-deployment) separate. Never start a second writer or connector for the same trip database and tunnel.
 
-Run `docker compose up --build -d --wait` and open [Narvik or Bust](http://127.0.0.1:3000/). No account or secrets are needed. Add a demo workout, then try waiting for leg power or taking a detour. Restart resets the demo in this browser. Stop the app with `docker compose down`.
+On the former serving host, use the [isolated preview commands](docs/runtime.md#preview-beside-a-public-deployment) to keep the rollback volume intact. In a fresh checkout on a new host, run `docker compose up --build -d --wait` and open [Narvik or Bust](http://127.0.0.1:3000/). No account or secrets are needed. Add a demo workout, then try waiting for leg power or taking a detour. Restart resets the demo in this browser. Stop the app with `docker compose down`.
 
 On **Journey**, select **Race Your Past Self**. The [sample](public/past-preview.jpg) opens on day three. Watch leg day lift the gate, then select **Race Your Past Self → Start race**. Try **Fork**, **Results** and **Why?**. **Invite** previews the fictional question, link, postcard and film. A linked trip with workouts in both periods opens on [your last 28 days against the preceding 28](docs/gameplay.md#race-your-past-self). Choose **Race periods** for the sample, year to date or two months.
 
@@ -84,7 +84,7 @@ Open **Trip log → Trip workouts** and select a workout. Compare the distance y
 
 Return to a linked trip or reconnect to check for [newly imported workouts](docs/account.md#background-account-checks). Background checks pause in hidden tabs and reuse the workout list in memory until it changes. Choose **My Hevy → Sync now** to request an import from Hevy.
 
-The local build [checks the total with Hevy](docs/hevy.md#decisions) before replacing a trip. If the totals differ, keep exploring the last complete trip. **My Hevy** shows the retry time and the last successful sync. The first import also checks the total when Hevy reports no workouts.
+The worker [checks the total with Hevy](docs/hevy.md#decisions) before replacing a trip. If the totals differ, keep exploring the last complete trip. **My Hevy** shows the retry time and the last successful sync. The first import also checks the total when Hevy reports no workouts.
 
 At Narvik, the arrival ticket shows the workout count, lifting volume, obstacles cleared and actual distance including detours. **Trip log** stops at arrival. **Stats** outside replay includes later training. Switch vehicles to recalculate the full history.
 

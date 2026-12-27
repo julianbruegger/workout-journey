@@ -1,6 +1,6 @@
 # Project status
 
-## Local preview
+## Available in the public app and local demo
 
 - **Route → [Ride all six regions](map.md#ride-all-six-regions)** travels 3,600 km from Pilatus Kulm to Narvik. Choose a chapter, station or pass, change speed and switch between 2D and 3D. Try km 257 for the castle, km 1350 for the lighthouse and km 1840 for the Swedish lake. At Riksgränsen the train continues onto the final viaduct. [Watch the 17-second highlights](six-regions.mp4).
 
@@ -61,11 +61,9 @@ The [default Compose demo](../README.md) keeps Hevy disabled. See the [3D previe
 
 ## Public deployment
 
-The [Portainer Git stack](runtime.md#portainer-git-stack) is configured for independent data and credential volumes. Check the running commit and public origin before treating a push as a successful release.
+The [public app](https://workout.jubr.app/) runs on the [Portainer Git stack](runtime.md#portainer-git-stack) with Hevy, the existing Cloudflare Tunnel, [Next Rides](next-rides.md) and the [six-region preview](map.md#ride-all-six-regions). The stack polls main every five minutes. A second commit was picked up automatically and the new startup command was verified in the running container. CI runs separately. Keep the previous host's app and connector stopped.
 
-The [public app](https://workout.jubr.app/) uses the [Hevy Compose override](runtime.md#public-hevy-deployment) and includes the initial 3D views. [Next Rides](next-rides.md), Beat Berta and its dedicated invitation, the checks on competing choices, last workout summary, full-history race, repeat preview, compressed assets, the first ride loading change, timetable, rest day pass, night ride, crossing preview, new viaducts, three-round challenge, compact account checks, trip highlights, the updated Route view, route comparisons, invitations, the new first screen, choice confirmations, keyboard and text improvements, single-workout replays, freight race, miniature postcards, terrain improvements, graphics recovery, Ride, railway motion, detour progress, decimal corrections, climb profile, obstacle inspector, replay jumps, workout details, session and import changes are local. Keep preview and public projects separate.
-
-Earlier public checks reached Hevy login and verified health, account status, privacy, Stats and callback cancellation. The previous image was retained and a pre-deployment snapshot passed local restore rehearsal. Live authorization, real imports and webhook delivery remain unverified.
+The release passed TypeScript, 295 Node tests, 187 Chromium checks and the documentation job. The first Chromium run counted changes to gate descriptions as distinct landscapes. The [corrected tour test](scenery.md#verification) verifies all six regions in order. After cutover the public site passed health, signed-out account, privacy, OAuth redirect and cancellation, three invitations, image and film checks. Four public Chromium checks covered both first-stop options at phone and desktop sizes. Database integrity, all nine migrations, matching row counts and a successful Hevy refresh were verified. Fresh authorization, independent comparison with Hevy, real webhook delivery, revocation and scheduled off-host backups remain open.
 
 ## Next Rides release checks
 

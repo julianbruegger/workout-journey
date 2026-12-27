@@ -18,13 +18,13 @@ The app includes a local production server, an SQLite readiness endpoint and a C
 
 **Verification.** For an isolated test set `NARVIK_TUNNEL_REPLICAS=0` and use a separate volume prefix, a synthetic database and synthetic credentials. Restore the production prefix and one connector for cutover. Compose validation, a source-only rebuild, the offline account check and the two-volume recovery exercise passed locally. The release candidate migrated a disposable copy of the earlier database through migration 0008 with unchanged row counts and a successful readiness check. Portainer built the Git checkout on a second host and reported a healthy app with synthetic settings, no published ports and no connector. See [status](status.md#public-deployment) for the cutover and remaining checks.
 
+The public stack followed a second main commit without a manual redeploy. The original connector and app stopped before the final snapshot. A read-only mount of the stopped WAL database prevented a comparison on the first attempt. The original services restarted before any production transfer. For the successful move, the comparison used the standalone snapshot. Its restore rehearsal passed. The snapshot and four configuration files matched byte for byte after transfer over certificate-pinned HTTPS. The temporary transfer container used only the destination volumes and had no network. The production app then passed the integrity, foreign key, migration and account, session, choice and workout row-count checks. Cloudflare registered four connections. The previous host retains its stopped containers, volume and pre-move backup. These copies do not include later writes.
+
 ## Public Hevy deployment
 
 For a file-based installation outside Portainer, use the existing tunnel, persistent data volume and the Hevy override. Include both files for service maintenance. Check that installation with `docker compose -f compose.yaml -f compose.hevy.yaml --profile tunnel ps`. Keep the existing encryption key when rebuilding. See [Hevy setup](hevy.md) before changing credentials.
 
-The release used the exact image tested in a separate preview project. The previous image was tagged and the database snapshot passed a restore rehearsal on the host. Replacing only the app kept the connector running and preserved the database. This approach can briefly interrupt requests while the new app starts. The backup and the rehearsal copy share the host.
-
-The deployed app passed public health, signed-out account, privacy, Stats navigation and callback cancellation checks. A fresh browser reached Hevy login. See [status](status.md) for remaining verification.
+The earlier file-based release kept the connector running during app replacement. For the current deployment, use the [Portainer stack](#portainer-git-stack). See [status](status.md#public-deployment) for remaining verification.
 
 ## Start with Docker
 
