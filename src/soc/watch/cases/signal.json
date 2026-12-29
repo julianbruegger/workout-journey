@@ -1,0 +1,218 @@
+[
+  {
+    "id": "signal-1",
+    "major": "signal",
+    "room": "Endpoint Floor",
+    "target": "Network Core",
+    "title": "Silent Signal · Blind spots",
+    "severity": "Major",
+    "summary": "Station screens have stopped reporting to the control room.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "One screen has a disabled reporting agent and an unauthorised administrator change.",
+          "All other screens still report. A new operator is on duty.",
+          "The collector is healthy."
+        ],
+        "lesson": "Use local evidence to distinguish disabled agents from loss of transport.",
+        "responses": [
+          {
+            "text": "Keep local service running and repair the shared uplink.",
+            "grade": "wrong",
+            "why": "Other reports still arrive. Treating this as shared connectivity leaves the altered screen active."
+          },
+          {
+            "text": "Collect local records while requesting a network review.",
+            "grade": "acceptable",
+            "why": "Evidence is protected but Network must still isolate the suspect endpoint."
+          },
+          {
+            "text": "Clear the pending records and wait for new reports.",
+            "grade": "wrong",
+            "why": "This loses evidence of the unauthorised change."
+          },
+          {
+            "text": "Isolate the changed screen and preserve its logs.",
+            "grade": "best",
+            "why": "A single unapproved change explains the gap. Contain it while Network checks the rest of the fleet."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "All twelve reporting agents are running and buffering reports.",
+          "The shared switch lost its uplink. Local screens still work.",
+          "A new operator is on duty."
+        ],
+        "lesson": "Correlated failures often share a dependency. Check the path before rebuilding devices.",
+        "responses": [
+          {
+            "text": "Keep local service running and repair the shared uplink.",
+            "grade": "best",
+            "why": "Local service is intact. Restoring the shared route lets every agent deliver its buffered reports."
+          },
+          {
+            "text": "Collect local records while requesting a network review.",
+            "grade": "acceptable",
+            "why": "Local evidence is retained. Network must still restore the uplink."
+          },
+          {
+            "text": "Clear the pending records and wait for new reports.",
+            "grade": "wrong",
+            "why": "This removes the only buffered record while the route is down."
+          },
+          {
+            "text": "Isolate the changed screen and preserve its logs.",
+            "grade": "wrong",
+            "why": "No altered endpoint is identified. One isolation cannot fix a common route."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "signal-2",
+    "major": "signal",
+    "room": "Network Core",
+    "target": "Server Room",
+    "title": "Silent Signal · The bypass",
+    "severity": "Major",
+    "summary": "A temporary path now connects station screens to the repair service.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The repair ticket permits only the monitoring collector.",
+          "The temporary path also reaches the payroll server. A connection succeeded.",
+          "The switch clock is a second slow."
+        ],
+        "lesson": "Remove access that extends beyond the approved repair boundary.",
+        "responses": [
+          {
+            "text": "Suspend the temporary path until the server team checks it.",
+            "grade": "acceptable",
+            "why": "Suspension stops access but also stops the authorised repair. A server follow-up is needed."
+          },
+          {
+            "text": "Make the path permanent so the screens stay visible.",
+            "grade": "wrong",
+            "why": "Permanent access would preserve the payroll exposure."
+          },
+          {
+            "text": "Keep the narrow repair route until its scheduled expiry.",
+            "grade": "wrong",
+            "why": "The route is broader than approved. Payroll remains reachable."
+          },
+          {
+            "text": "Close excess access now and trace the payroll connection.",
+            "grade": "best",
+            "why": "Remove the unexpected path and hand the confirmed connection to Server Room for review."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The repair ticket permits only the monitoring collector until 03:00.",
+          "The path reaches only that collector. It is 02:20 and automatic expiry is enabled.",
+          "The switch clock is a second slow."
+        ],
+        "lesson": "Confirm actual reachability and expiry before accepting a temporary exception.",
+        "responses": [
+          {
+            "text": "Suspend the temporary path until the server team checks it.",
+            "grade": "acceptable",
+            "why": "This prevents exposure but unnecessarily interrupts a verified repair until Server confirms it."
+          },
+          {
+            "text": "Make the path permanent so the screens stay visible.",
+            "grade": "wrong",
+            "why": "A permanent exception exceeds the approved end time."
+          },
+          {
+            "text": "Keep the narrow repair route until its scheduled expiry.",
+            "grade": "best",
+            "why": "The scope and time match. Verify automatic removal after the repair window."
+          },
+          {
+            "text": "Close excess access now and trace the payroll connection.",
+            "grade": "wrong",
+            "why": "There is no payroll path. Removing the authorised route would interrupt repairs."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "signal-3",
+    "major": "signal",
+    "room": "Server Room",
+    "target": "Endpoint Floor",
+    "title": "Silent Signal · Missing minutes",
+    "severity": "Major",
+    "summary": "The control room needs a complete timeline before the signal can be trusted.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Five minutes of records are missing from the collector.",
+          "The original screens still hold signed local logs for those minutes.",
+          "The station printer is idle."
+        ],
+        "lesson": "Report gaps in evidence honestly. Reconstruct them from independent records where possible.",
+        "responses": [
+          {
+            "text": "Discard records from before the restart.",
+            "grade": "wrong",
+            "why": "That destroys context needed to verify the gap."
+          },
+          {
+            "text": "Deduplicate the matching records while keeping originals.",
+            "grade": "wrong",
+            "why": "There are missing minutes, not duplicate records. Removing entries cannot fill them."
+          },
+          {
+            "text": "Recover and verify the missing interval from local copies.",
+            "grade": "best",
+            "why": "The original signed records can fill the gap. Verify continuity before declaring recovery."
+          },
+          {
+            "text": "Keep the incident open and request another endpoint export.",
+            "grade": "acceptable",
+            "why": "A new export may help but delays verification. The endpoint team must handle the request."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "All minutes are present. A retry delivered the same signed records twice.",
+          "Event IDs and content match exactly. There are no additional events.",
+          "The station printer is idle."
+        ],
+        "lesson": "Compare record identities before treating a duplicate replay as a new incident.",
+        "responses": [
+          {
+            "text": "Discard records from before the restart.",
+            "grade": "wrong",
+            "why": "Dropping original records removes part of the incident timeline."
+          },
+          {
+            "text": "Deduplicate the matching records while keeping originals.",
+            "grade": "best",
+            "why": "Retain both source files but count each matching event once. The complete timeline can now be reviewed."
+          },
+          {
+            "text": "Recover and verify the missing interval from local copies.",
+            "grade": "wrong",
+            "why": "No interval is missing. Reimporting adds more duplicates."
+          },
+          {
+            "text": "Keep the incident open and request another endpoint export.",
+            "grade": "acceptable",
+            "why": "Another copy is safe but unnecessary. Endpoint staff must reconcile the extra export."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@ import {useEffect,useMemo,useRef,useState} from 'react'
 import {ControlRoom} from '../ControlRoom.tsx'
 import {Pixel} from '../Pixel.tsx'
 import {advance,balance,openIncident,respond} from './engine.ts'
-import {assign,briefs,report,type Response} from './briefs.ts'
+import {assign,briefs,report,reveal,type Response} from './briefs.ts'
 import {Monitor,Debrief,type Receipt} from './Monitor.tsx'
 import type {Workout} from '../../game/engine.ts'
 import {assignOpen,validImport,type Import} from './save.ts'
@@ -64,15 +64,23 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const mounted=useRef(false)
   const {watch:s}=session
   const incident=s.open.find(i=>i.id===active)
-  const next=briefs[s.fixes%briefs.length]
+  const room=s.ledger.findLast(item=>item.room)?.room??'Mail Gateway'
+  const next=briefs.filter(b=>b.room===room).sort((a,b)=>(session.counts[a.id]??0)-(session.counts[b.id]??0))[0]
   const handover=s.leave?'On leave. The room will wait. A workout brings you back.':delivery||(s.open.length ? report(session,s.open[0]).brief.summary+' Open a report to check the evidence.' :
-    'Mail is clear. We have '+balance(s)+' credits left. Cache wants his share.')
+    'The building is clear. We have '+balance(s)+' credits left. Cache wants his share.')
   useEffect(()=>{
     if(!mounted.current) {mounted.current=true;return}
     const target=receipt||incident?screen.current:desk.current
     target?.focus({preventScroll:true})
     target?.scrollIntoView({block:'nearest'})
   },[active,receipt])
+  function investigate(id:number) {
+    const copy=structuredClone(session)
+    reveal(copy,id)
+    if(!set(copy)) return
+    inspect(id)
+    show(undefined)
+  }
   function apply(choice:Response) {
     if(!incident) return
     const copy=structuredClone(session)
@@ -115,6 +123,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     const i=openIncident(copy.watch,next.severity,'routine',next.room)
     if(!i) return
     assign(copy,i,next)
+    reveal(copy,i.id)
     if(set(copy)) inspect(i.id)
   }
   return <div className="soc watch">
@@ -137,8 +146,8 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
       <div className="watch-desk" data-reading={!!(receipt||incident)}>
         <section aria-labelledby="watch-desk">
           <h1 id="watch-desk" ref={desk} tabIndex={-1}>Night watch <span>{demo?'Demo':'Hevy'}</span></h1>
-          {s.leave?<div className="watch-quiet">Reports and health are paused.</div>:s.open.map(i=><button key={i.id} className="watch-slip" data-level={i.level} aria-current={i.id===active||undefined} onClick={()=>{inspect(i.id);show(undefined)}}>
-            <Pixel name="inbox"/><span><small>{i.room} · {i.level}</small>{report(session,i).brief.title}</span><Pixel name="right"/>
+          {s.leave?<div className="watch-quiet">Reports and health are paused.</div>:s.open.map(i=><button key={i.id} className="watch-slip" data-level={i.level} aria-current={i.id===active||undefined} onClick={()=>investigate(i.id)}>
+            <Pixel name="inbox"/><span><small>{i.room} · {i.level}{i.level==='Major'?' '+i.stage+'/3':''}</small>{report(session,i).brief.title}</span><Pixel name="right"/>
           </button>)}
           {!s.leave&&!s.open.length&&!receipt&&<div className="watch-quiet"><h2>All clear</h2><p>{s.fixes} resolved this shift.</p>
             {demo&&<button className="bp-key" onClick={()=>{show(undefined);nextCase()}}>Next report <Pixel name="right"/></button>}
@@ -163,7 +172,9 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
           </div>}
         </section>
         <div className="watch-screen" ref={screen} tabIndex={-1}>
-          {receipt?<Debrief receipt={receipt} back={()=>{if(receipt.choice.grade!=='wrong'&&!receipt.continues) inspect(undefined);show(undefined)}}/>:
+          {receipt?<Debrief receipt={receipt} back={()=>{if(receipt.continues&&incident) return investigate(incident.id)
+              if(receipt.choice.grade!=='wrong') inspect(undefined)
+              show(undefined)}}/>:
             incident?<Monitor key={incident.id} session={session} incident={incident} apply={apply} close={()=>inspect(undefined)}/>:
               <div className="watch-quiet"><Pixel name={s.open.length?'inbox':'check'}/><h2>{s.open.length?'Incoming transmission':'Shift log'}</h2>
                 <p>{s.open.length?'Open a report to inspect the evidence for free.':'All reports filed. Enjoy the view.'}</p>

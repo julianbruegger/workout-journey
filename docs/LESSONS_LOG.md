@@ -2,8 +2,17 @@
 
 Newest entry first. Never delete entries.
 
+## L-005 Keep demo report selection local
+- Date, commit: 2026-12-29, package 4 incident catalog
+- Trigger: The existing four-report rotation check failed after adding the remaining rooms.
+- What went wrong: The fifth practice report switched rooms instead of showing a new variant of the first case.
+- Cause (proven or suspected): Proven. Indexing a global catalog by total fixes selected the first case from another room.
+- Fix: Select the least-read report from the active room.
+- Check: `scripts/soc/watch.spec.ts` plays through the first four investigations and verifies the next evidence.
+- Seen: 1
+
 ## L-004 Use the installed parser API
-- Date, commit: 2026-12-29, package 3 imports
+- Date, commit: 2026-12-29, 045c5e2
 - Trigger: Wrong assumption about the TypeScript tool.
 - What went wrong: The source scan could not read the compiler's ScriptTarget.
 - Cause (proven or suspected): Proven. The installed TypeScript 7 package default export provides version information, without the previous compiler API.

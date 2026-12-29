@@ -1,0 +1,289 @@
+[
+  {
+    "id": "bridge",
+    "room": "Network Core",
+    "severity": "High",
+    "title": "The guest bridge",
+    "summary": "A sensor reports a path from passenger Wi-Fi to dispatch.",
+    "target": "Server Room",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "A guest device reached the internal dispatch login page.",
+          "A broad temporary permit expired yesterday but is still active.",
+          "The guest portal changed colour last week."
+        ],
+        "lesson": "Verify effective access across a boundary rather than relying on the name of a rule.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Hide the dispatch page from the portal directory.",
+            "why": "Removing a listing does not remove network access."
+          },
+          {
+            "grade": "best",
+            "text": "Remove the expired permit and verify separation.",
+            "why": "The active exception allows an unintended path. Removing it and testing the boundary restores the intended separation."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close the access alert with the matched denials.",
+            "why": "A guest reached the login page. A denial elsewhere cannot explain that success."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Put the guest network on a temporary hold.",
+            "why": "The hold prevents further guest access. Server staff still need to audit the exposed login."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The alert counts attempted connections, including denials.",
+          "The boundary logs show every attempt denied. The server has no sessions from guests.",
+          "The portal colour changed last week."
+        ],
+        "lesson": "A blocked attempt is evidence of enforcement. Confirm the result at both ends.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Hide the dispatch page from the portal directory.",
+            "why": "A directory change cannot verify a network boundary and leaves the alert unexplained."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove the expired permit and verify separation.",
+            "why": "There is no matching permit. Changing the working boundary can introduce a new gap."
+          },
+          {
+            "grade": "best",
+            "text": "Close the access alert with the matched denials.",
+            "why": "The control blocked the attempts and the server confirms no access. Keep the evidence and monitor recurrence."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Put the guest network on a temporary hold.",
+            "why": "This is safe but unnecessary. Server staff will have to confirm the boundary before service resumes."
+          }
+        ],
+        "falsePositive": true
+      }
+    ]
+  },
+  {
+    "id": "tunnel",
+    "room": "Network Core",
+    "severity": "Medium",
+    "title": "The open passage",
+    "summary": "A contractor tunnel remains in the overnight connections report.",
+    "target": "Server Room",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Approval covers 22:00 to midnight for the clock server only.",
+          "It is 23:15. Only the clock server received traffic from the registered device.",
+          "A separate ticket concerns paper supplies."
+        ],
+        "lesson": "Check the permitted window and actual destination before ending a maintenance session.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Leave the tunnel open until someone complains.",
+            "why": "Automatic expiry matters even for authorised access. Without a check the tunnel could outlive the window."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Restrict the tunnel to the clock server and ask the owner.",
+            "why": "The narrow scope is safe but already in place. Server staff must repeat the approval check."
+          },
+          {
+            "grade": "best",
+            "text": "Close the alert with the approval and check expiry at midnight.",
+            "why": "Time, device and destination are in scope. The expiry check prevents access becoming permanent."
+          },
+          {
+            "grade": "wrong",
+            "text": "End the tunnel and review database activity.",
+            "why": "No database traffic is present. Ending the approved job early disrupts maintenance."
+          }
+        ],
+        "falsePositive": true
+      },
+      {
+        "evidence": [
+          "Approval ended at 21:00. It is 23:15.",
+          "The tunnel is still carrying traffic to a database outside the contract.",
+          "The contractor has a new company logo."
+        ],
+        "lesson": "An expired exception needs removal and a review of the traffic it allowed.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Leave the tunnel open until someone complains.",
+            "why": "The out-of-scope connection continues while the team waits."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Restrict the tunnel to the clock server and ask the owner.",
+            "why": "This blocks the database path but retains an expired exception. Server staff must end it."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close the alert with the approval and check expiry at midnight.",
+            "why": "The approval expired and the destination differs. Waiting until midnight extends exposure."
+          },
+          {
+            "grade": "best",
+            "text": "End the tunnel and review database activity.",
+            "why": "Both time and destination violate the approval. Closing the tunnel limits exposure while the database team checks impact."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lookup",
+    "room": "Network Core",
+    "severity": "Medium",
+    "title": "Wrong platform",
+    "summary": "The destination for the crew portal appears to have changed.",
+    "target": "Server Room",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Only station 3 resolves crew.example.com to 192.0.2.20.",
+          "The authoritative record and other stations agree on 192.0.2.21. The station 3 resolver has an unapproved override.",
+          "The help desk changed shifts at midnight."
+        ],
+        "lesson": "Where clients disagree, find the source of each answer before changing a shared record.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Remove the local override and verify station 3.",
+            "why": "Only station 3 has the bad override. Removing it addresses the difference without disturbing other stations."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Block the incorrect destination until the records are checked.",
+            "why": "A block protects users from the wrong host but leaves the station unable to reach the portal."
+          },
+          {
+            "grade": "wrong",
+            "text": "Make the new address permanent on every laptop.",
+            "why": "This distributes an unapproved destination beyond station 3."
+          },
+          {
+            "grade": "wrong",
+            "text": "Correct the authoritative record and check propagation.",
+            "why": "The authoritative answer is already correct. The local override would continue to win."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "Every station resolves crew.example.com to 192.0.2.20.",
+          "The authoritative zone was accidentally changed to that address. The approved server remains 192.0.2.21.",
+          "The help desk changed shifts at midnight."
+        ],
+        "lesson": "A wrong authoritative record needs correction at its source, followed by cache verification.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Remove the local override and verify station 3.",
+            "why": "No local override is reported. The wrong answer will still arrive from the shared zone."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Block the incorrect destination until the records are checked.",
+            "why": "The block protects users temporarily. Server staff still need to correct the zone."
+          },
+          {
+            "grade": "wrong",
+            "text": "Make the new address permanent on every laptop.",
+            "why": "Hard-coding the incorrect address prevents clients from benefiting from the correction."
+          },
+          {
+            "grade": "best",
+            "text": "Correct the authoritative record and check propagation.",
+            "why": "The common source has the wrong value. Correcting it and checking refreshed caches restores the approved destination."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "freight",
+    "room": "Network Core",
+    "severity": "Low",
+    "title": "The freight spike",
+    "summary": "Outbound traffic doubled at the same minute the last freight train left.",
+    "target": "Server Room",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "A scheduled archive copy ran at the exact time.",
+          "Sender, destination and byte count match the signed backup log. No other transfers are recorded.",
+          "The last train was four minutes late."
+        ],
+        "lesson": "Check source, destination and transfer records before classifying an outbound spike.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Suspend the specific transfer and preserve connection records.",
+            "why": "Halting a verified copy compromises backup coverage without evidence of misuse."
+          },
+          {
+            "grade": "wrong",
+            "text": "Exclude database traffic from future monitoring.",
+            "why": "A normal copy does not make every future database transfer safe."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Limit outbound bandwidth and notify the server team.",
+            "why": "A temporary limit reduces load but delays an authorised copy. Server staff must confirm it again."
+          },
+          {
+            "grade": "best",
+            "text": "Close with the matching archive log.",
+            "why": "The complete transfer matches an approved operation. Retaining the match distinguishes expected traffic from an anomaly."
+          }
+        ],
+        "falsePositive": true
+      },
+      {
+        "evidence": [
+          "There is no scheduled copy. The sender is the dispatch database.",
+          "A transfer is still running to 198.51.100.26, outside the approved destinations.",
+          "The last train was four minutes late."
+        ],
+        "lesson": "An unexplained transfer to a new destination warrants targeted containment and evidence preservation.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Suspend the specific transfer and preserve connection records.",
+            "why": "An active, unapproved flow from the database justifies a targeted stop and an investigation."
+          },
+          {
+            "grade": "wrong",
+            "text": "Exclude database traffic from future monitoring.",
+            "why": "Excluding the source would hide both the current flow and future incidents."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Limit outbound bandwidth and notify the server team.",
+            "why": "A limit slows the transfer, but data can still leave until the server team contains it."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close with the matching archive log.",
+            "why": "There is no matching job. The unapproved transfer continues."
+          }
+        ]
+      }
+    ]
+  }
+]

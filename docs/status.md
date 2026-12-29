@@ -2,7 +2,7 @@
 
 See the [Breach Press audit](soc/AUDIT.md) and [overnight progress](soc/PROGRESS.md) for local work on the management shift. The release below describes the existing station game.
 
-Night watch now supports four Mail Gateway investigations, local saves and a read-only connection to imported summaries. The [import and privacy checks](architecture.md#night-watch) use synthetic data. Remaining rooms and equipment are still in progress.
+Night watch now supports 24 investigations and three major incidents, local saves and a read-only connection to imported summaries. The [import and privacy checks](architecture.md#night-watch) use synthetic data. Room animations and equipment are still in progress.
 
 ## Breach Press release
 

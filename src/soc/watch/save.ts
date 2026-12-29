@@ -1,6 +1,6 @@
 import {readActions} from '../../game/soc.ts'
 import {advance,balance,civilDay,cost,startWatch,type Lift} from './engine.ts'
-import {assign,briefs,type Session} from './briefs.ts'
+import {assign,briefs,catalog,majors,type Session} from './briefs.ts'
 import {prices,rooms,rules} from './rules.ts'
 
 export type Import = {scope:string,lifts:{key:string,at:number,volume:number}[]}
@@ -33,7 +33,7 @@ export function parseSave(raw:string):Save|undefined {
     for(const i of s.open) {
       const a=save.cases[i.id]
       if(!rooms.includes(i.room)||!rooms.includes(i.target)|| !Object.hasOwn(rules.price,i.level)
-        || ![0,1].includes(a.variant)||!briefs.some(b=>b.id===a.brief)) return
+        || ![0,1].includes(a.variant)||!catalog.some(b=>b.id===a.brief)) return
     }
     if(!Array.isArray(s.ledger)||s.ledger[0]?.kind!=='connection'||s.ledger[0].amount!==rules.connection) return
     let sum=0
@@ -52,11 +52,17 @@ export function assignOpen(save:Save) {
     if(!watch.open.some(i=>i.id===Number(id))) delete save.cases[Number(id)]
   }
   for(const i of watch.open) {
-    if(save.cases[i.id]) continue
+    const current=save.cases[i.id]
+    if(i.level==='Major') {
+      const stage=majors[watch.majors%majors.length][i.stage-1]
+      if(current?.brief!==stage.id) assign(save,i,stage)
+      continue
+    }
+    if(current) continue
+    const inUse=new Set(Object.values(save.cases).map(a=>a.brief))
     const pool=briefs.filter(b=>b.room===i.room)
-    const choices=pool.length?pool:briefs
-    const brief=choices.toSorted((a,b)=>(save.counts[a.id]??0)-(save.counts[b.id]??0))[0]
-    assign(save,i,brief)
+    const priority=(b:typeof pool[number])=>Number(inUse.has(b.id))*1e6+(save.counts[b.id]??0)*2+Number(b.severity!==i.level)
+    assign(save,i,pool.sort((a,b)=>priority(a)-priority(b))[0])
   }
 }
 

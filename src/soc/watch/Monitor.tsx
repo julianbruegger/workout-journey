@@ -11,7 +11,7 @@ export function Monitor({session,incident,apply,close}:{
   const price=cost(incident)
   const missing=price-balance(session.watch)
   return <article className="watch-monitor" aria-labelledby="monitor-title" data-level={incident.level}>
-    <div className="watch-meta"><span>{incident.level} · {incident.room}</span><button onClick={close}><Pixel name="left"/>Desk</button></div>
+    <div className="watch-meta"><span>{incident.level}{incident.level==='Major'?' '+incident.stage+'/3':''} · {incident.room}</span><button onClick={close}><Pixel name="left"/>Desk</button></div>
     <h2 id="monitor-title">{brief.title}</h2>
     <p>{brief.summary}</p>
     <h3>Evidence</h3>

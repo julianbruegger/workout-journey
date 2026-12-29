@@ -140,7 +140,8 @@
             "text": "Suppress all forwarding alerts for the sales team.",
             "why": "Friday’s expiry and unrelated changes would both go unchecked."
           }
-        ]
+        ],
+        "falsePositive": true
       }
     ]
   },
@@ -252,7 +253,8 @@
             "text": "Close with the dispatch records and flag the newer notice as current.",
             "why": "Both IDs were issued by dispatch. Marking the correction prevents confusion without blocking future updates."
           }
-        ]
+        ],
+        "falsePositive": true
       },
       {
         "evidence": [

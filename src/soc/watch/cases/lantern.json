@@ -1,0 +1,219 @@
+[
+  {
+    "id": "lantern-1",
+    "major": "lantern",
+    "room": "Mail Gateway",
+    "target": "Identity Vault",
+    "title": "Paper Lantern · The invitation",
+    "severity": "Major",
+    "summary": "A fake shift-swap invitation is circulating among train crews.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Mail trace shows 60 delivered copies. Delivery has finished.",
+          "The real duty office denies the notice. The link asks for account access.",
+          "The canteen menu uses the same lantern logo."
+        ],
+        "lesson": "Determine which messages actually reached people before directing the response.",
+        "responses": [
+          {
+            "text": "Stop release and preserve the queued sample.",
+            "grade": "wrong",
+            "why": "The queue is empty. This leaves the delivered invitations in reach."
+          },
+          {
+            "text": "Block the destination and alert duty staff.",
+            "grade": "acceptable",
+            "why": "Blocking limits access but leaves the invitations in mailboxes. Identity must trace exposure."
+          },
+          {
+            "text": "Allow the mail because the logo matches.",
+            "grade": "wrong",
+            "why": "Copied branding cannot overrule the duty office denial. Crews remain exposed."
+          },
+          {
+            "text": "Pull delivered copies and identify recipients.",
+            "grade": "best",
+            "why": "All 60 copies reached inboxes. Removing them and tracing readers helps Identity assess exposure."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "All 60 copies remain in a held queue. No copies were delivered.",
+          "The real duty office denies the notice. Automatic release is due in two minutes.",
+          "The canteen menu uses the same lantern logo."
+        ],
+        "lesson": "Hold a suspicious campaign before delivery. Preserve a sample for the team checking accounts.",
+        "responses": [
+          {
+            "text": "Stop release and preserve the queued sample.",
+            "grade": "best",
+            "why": "The queue is the remaining delivery path. Keeping a sample helps Identity check related requests."
+          },
+          {
+            "text": "Block the destination and alert duty staff.",
+            "grade": "acceptable",
+            "why": "Blocking helps, but the queue can still release the messages. Identity will need to watch for requests."
+          },
+          {
+            "text": "Allow the mail because the logo matches.",
+            "grade": "wrong",
+            "why": "Release would distribute a denied invitation to 60 people."
+          },
+          {
+            "text": "Pull delivered copies and identify recipients.",
+            "grade": "wrong",
+            "why": "There are no delivered copies. The queue could still release them."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lantern-2",
+    "major": "lantern",
+    "room": "Identity Vault",
+    "target": "Cloud Deck",
+    "title": "Paper Lantern · An extra guest",
+    "severity": "Major",
+    "summary": "Identity checks whether the Lantern app has any approvals.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The Lantern app has an active file-read grant for one dispatcher.",
+          "The dispatcher denies approving it. An access token is active.",
+          "The app uses a stock calendar icon."
+        ],
+        "lesson": "Permission to sign in and permission to use an app are separate. Remove unapproved grants.",
+        "responses": [
+          {
+            "text": "Revoke consent and invalidate the active token.",
+            "grade": "best",
+            "why": "The unwanted grant and live token must both be addressed before Cloud checks past reads."
+          },
+          {
+            "text": "Change the icon and list Lantern as a calendar.",
+            "grade": "wrong",
+            "why": "A label cannot restrict file access."
+          },
+          {
+            "text": "Block the app during a cloud access review.",
+            "grade": "acceptable",
+            "why": "Blocking constrains access but the grant must still be cleaned up by the cloud team."
+          },
+          {
+            "text": "Reject pending consent and look for similar requests.",
+            "grade": "wrong",
+            "why": "No pending request exists. The active permission remains."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The Lantern app has one pending request. There are no grants or tokens.",
+          "The dispatcher denies requesting this app.",
+          "The app uses a stock calendar icon."
+        ],
+        "lesson": "A pending request has no grant to revoke. Deny it before approval and check for related requests.",
+        "responses": [
+          {
+            "text": "Revoke consent and invalidate the active token.",
+            "grade": "wrong",
+            "why": "Nothing has been granted. The pending request stays open."
+          },
+          {
+            "text": "Change the icon and list Lantern as a calendar.",
+            "grade": "wrong",
+            "why": "A familiar label could encourage approval of an unknown app."
+          },
+          {
+            "text": "Block the app during a cloud access review.",
+            "grade": "acceptable",
+            "why": "A block prevents access for now. Cloud staff still have to close the request."
+          },
+          {
+            "text": "Reject pending consent and look for similar requests.",
+            "grade": "best",
+            "why": "Denial prevents the unknown app gaining access. Related requests can be found before anyone approves them."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lantern-3",
+    "major": "lantern",
+    "room": "Cloud Deck",
+    "target": "Mail Gateway",
+    "title": "Paper Lantern · Last light",
+    "severity": "Major",
+    "summary": "The cloud team checks what Lantern could see before the block.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Logs show successful Lantern reads of four private rota files before containment.",
+          "Access is now blocked. The four file owners are known.",
+          "The public blank rota was updated yesterday."
+        ],
+        "lesson": "Scope a confirmed disclosure using successful access logs, not just permission settings.",
+        "responses": [
+          {
+            "text": "Delete the files and remove the access history.",
+            "grade": "wrong",
+            "why": "Deletion cannot recall a copy and loses evidence."
+          },
+          {
+            "text": "Close with the denials and keep monitoring.",
+            "grade": "wrong",
+            "why": "Four successful reads require assessment. Denials after containment do not undo them."
+          },
+          {
+            "text": "Preserve logs and refer the four reads for impact review.",
+            "grade": "best",
+            "why": "The team can identify exactly which files were read and coordinate a proportionate response."
+          },
+          {
+            "text": "Keep access frozen and request another trace.",
+            "grade": "acceptable",
+            "why": "A second trace is safe but delays action on confirmed reads. Mail will need to follow up."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "Complete access logs cover the window. All Lantern requests were denied.",
+          "No grants remain. A monitored test confirms the block.",
+          "The public blank rota was updated yesterday."
+        ],
+        "lesson": "Check the whole exposure window before concluding no data was read.",
+        "responses": [
+          {
+            "text": "Delete the files and remove the access history.",
+            "grade": "wrong",
+            "why": "Deletion removes legitimate files and the evidence needed to explain the incident."
+          },
+          {
+            "text": "Close with the denials and keep monitoring.",
+            "grade": "best",
+            "why": "Complete records and the block test show no successful access. Keep the audit trail for recurrence."
+          },
+          {
+            "text": "Preserve logs and refer the four reads for impact review.",
+            "grade": "wrong",
+            "why": "No successful reads exist. A report of four disclosures would misstate the evidence."
+          },
+          {
+            "text": "Keep access frozen and request another trace.",
+            "grade": "acceptable",
+            "why": "Another trace could confirm the findings but postpones closure and requires a mail follow-up."
+          }
+        ],
+        "falsePositive": true
+      }
+    ]
+  }
+]

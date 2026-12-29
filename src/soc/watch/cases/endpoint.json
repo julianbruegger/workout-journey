@@ -1,0 +1,288 @@
+[
+  {
+    "id": "locker",
+    "room": "Endpoint Floor",
+    "severity": "High",
+    "title": "Names under the door",
+    "summary": "Hundreds of dispatch files have changed names on one laptop.",
+    "target": "Network Core",
+    "technique": "T1486",
+    "variants": [
+      {
+        "evidence": [
+          "Renames are still arriving every second. The files no longer open.",
+          "A shared drive is mounted. An unapproved process has left a payment demand.",
+          "The laptop wallpaper changed yesterday."
+        ],
+        "lesson": "Stop active file damage before starting recovery. Protect independent backups.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Start a verified restore on the clean replacement.",
+            "why": "Damage is still spreading. A restored share could be damaged again before containment."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Restrict share access and escalate to network support.",
+            "why": "The share gains protection but the laptop is still affected. Network support needs to contain it."
+          },
+          {
+            "grade": "best",
+            "text": "Isolate the laptop immediately and preserve evidence.",
+            "why": "Isolation limits further damage to the share. Saved evidence supports a safe recovery decision."
+          },
+          {
+            "grade": "wrong",
+            "text": "Copy the newest damaged folder over the last backup.",
+            "why": "Overwriting the good copy with unreadable files destroys a recovery option."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The endpoint is isolated. Evidence is preserved and the laptop has been rebuilt.",
+          "The incident lead confirms containment. A tested, clean copy predates the encryption.",
+          "The wallpaper was replaced during the rebuild."
+        ],
+        "lesson": "Restore only after containment, using a tested clean copy in a trusted environment.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Start a verified restore on the clean replacement.",
+            "why": "Containment and a clean rebuild are confirmed. Test recovery from the known-good copy before reopening access."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Restrict share access and escalate to network support.",
+            "why": "Keeping access restricted is safe, but network support must still coordinate the pending restore."
+          },
+          {
+            "grade": "wrong",
+            "text": "Isolate the laptop immediately and preserve evidence.",
+            "why": "Isolation and evidence capture are complete. Repeating them leaves the clean replacement empty."
+          },
+          {
+            "grade": "wrong",
+            "text": "Copy the newest damaged folder over the last backup.",
+            "why": "The newest folder is damaged. Replacing the clean backup would remove the tested fallback."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "update",
+    "room": "Endpoint Floor",
+    "severity": "Low",
+    "title": "After-hours installer",
+    "summary": "A package installed on a maintenance tablet outside office hours.",
+    "target": "Identity Vault",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The package signature verifies against the approved vendor.",
+          "Its digest and installation time match the fleet rollout ticket.",
+          "A screen protector is due for replacement."
+        ],
+        "lesson": "Match the installed file to the signed release and the authorised change window.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Isolate the tablet and preserve the installer for review.",
+            "why": "Both file and deployment are verified. Unnecessary isolation removes a working tablet."
+          },
+          {
+            "grade": "wrong",
+            "text": "Approve all installers with this filename.",
+            "why": "A filename can be reused. This exception would allow unverified future files."
+          },
+          {
+            "grade": "best",
+            "text": "Close with the release digest and rollout ticket.",
+            "why": "Independent package and schedule checks match. Documenting them resolves the alert without a blanket exception."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Pause deployment to other tablets and alert the owner.",
+            "why": "A pause is reversible but delays an approved rollout. Identity staff must confirm the installer again."
+          }
+        ],
+        "falsePositive": true
+      },
+      {
+        "evidence": [
+          "The package signature failed verification and the digest differs from the release.",
+          "The rollout owner reports no planned tablet update tonight. The package ran.",
+          "A screen protector is due for replacement."
+        ],
+        "lesson": "A permitted maintenance window does not make an unexpected binary safe.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Isolate the tablet and preserve the installer for review.",
+            "why": "Both the package and the rollout are suspect. Isolation contains the device while evidence is checked."
+          },
+          {
+            "grade": "wrong",
+            "text": "Approve all installers with this filename.",
+            "why": "The unverified file would receive an exception based only on its name."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close with the release digest and rollout ticket.",
+            "why": "The mismatch and missing ticket invalidate this explanation. The device stays exposed."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Pause deployment to other tablets and alert the owner.",
+            "why": "The pause protects other tablets. Identity staff must still investigate the one that ran it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "badge",
+    "room": "Endpoint Floor",
+    "severity": "Medium",
+    "title": "The missing tablet",
+    "summary": "A platform supervisor cannot find the shift tablet.",
+    "target": "Identity Vault",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The tablet was last seen on a departing train. Its screen lock was disabled.",
+          "Device management still reaches it. Dispatch sessions are active.",
+          "A charger was found in the cabinet."
+        ],
+        "lesson": "For missing devices, limit both local access and access through existing sessions.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Issue a replacement and keep the existing login active.",
+            "why": "A replacement leaves the unlocked original signed in."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Suspend dispatch access pending a second custody check.",
+            "why": "Access is partly contained. Identity still needs to deal with existing sessions and the device."
+          },
+          {
+            "grade": "best",
+            "text": "Lock it remotely and revoke dispatch sessions.",
+            "why": "The unlocked device and active sessions need immediate containment while crews trace the tablet."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close the alert with the serial and custody record.",
+            "why": "There is no verified recovery or custody record. A charger cannot locate a tablet."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "A supervisor recovered the locked tablet in the secure cabinet.",
+          "Its serial matches. The custody record accounts for the entire interval and no sessions were active.",
+          "A spare charger is on order."
+        ],
+        "lesson": "Verify the physical device and custody record before ending a loss investigation.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Issue a replacement and keep the existing login active.",
+            "why": "Creating an extra device assignment ignores the verified return and complicates custody."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Suspend dispatch access pending a second custody check.",
+            "why": "A cautious pause avoids exposure but the identity team must undo the unnecessary suspension."
+          },
+          {
+            "grade": "wrong",
+            "text": "Lock it remotely and revoke dispatch sessions.",
+            "why": "The tablet is secured and there are no sessions to revoke. This delays the next shift."
+          },
+          {
+            "grade": "best",
+            "text": "Close the alert with the serial and custody record.",
+            "why": "The recorded handoff and matching serial account for the device. Documenting them resolves the report."
+          }
+        ],
+        "falsePositive": true
+      }
+    ]
+  },
+  {
+    "id": "sensor",
+    "room": "Endpoint Floor",
+    "severity": "Medium",
+    "title": "A quiet carriage",
+    "summary": "A carriage laptop has stopped appearing in the monitoring console.",
+    "target": "Network Core",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "All six laptops on the carriage lost contact at 19:10.",
+          "Each local agent is running. The approved collector route was removed at 19:09.",
+          "A battery was replaced at noon."
+        ],
+        "lesson": "If several devices lose contact together, check the shared route before replacing individual agents.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Isolate this laptop, investigate the change and restore the agent.",
+            "why": "The local agent is healthy. Pulling one laptop leaves the entire carriage disconnected."
+          },
+          {
+            "grade": "best",
+            "text": "Restore the approved collector route and verify all six feeds.",
+            "why": "The route change explains the simultaneous gap. Reinstating that narrow path should restore reporting."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Temporarily restrict the affected devices and collect local logs.",
+            "why": "This preserves visibility during the gap. Network staff still need to restore the shared path."
+          },
+          {
+            "grade": "wrong",
+            "text": "Increase the offline threshold to a full day.",
+            "why": "The console would stay quiet while the carriage remained unobserved."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The other five laptops report normally through the same collector.",
+          "Only this laptop has a stopped agent and an unapproved local policy change.",
+          "A battery was replaced at noon."
+        ],
+        "lesson": "Compare a silent endpoint with its neighbours and investigate unexplained changes to its controls.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Isolate this laptop, investigate the change and restore the agent.",
+            "why": "An unexplained local change warrants containment. Verify reporting after restoring the control."
+          },
+          {
+            "grade": "wrong",
+            "text": "Restore the approved collector route and verify all six feeds.",
+            "why": "The route already works for five peers. A network change leaves the stopped agent unresolved."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Temporarily restrict the affected devices and collect local logs.",
+            "why": "Restriction contains exposure, but the local change still needs investigation before reconnecting."
+          },
+          {
+            "grade": "wrong",
+            "text": "Increase the offline threshold to a full day.",
+            "why": "A longer threshold hides a stopped control and does not repair it."
+          }
+        ]
+      }
+    ]
+  }
+]

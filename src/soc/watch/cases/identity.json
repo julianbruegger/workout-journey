@@ -1,0 +1,287 @@
+[
+  {
+    "id": "push",
+    "room": "Identity Vault",
+    "severity": "High",
+    "title": "The buzzing pocket",
+    "summary": "A dispatcher has had nine sign-in prompts during a single platform change.",
+    "target": "Cloud Deck",
+    "technique": "T1621",
+    "variants": [
+      {
+        "evidence": [
+          "Nine denials followed by a successful approval.",
+          "The dispatcher says they tapped yes by accident.",
+          "The new session is still active. The workstation has a blue case."
+        ],
+        "lesson": "Repeated unsolicited prompts can signal a stolen password. Check the outcome of every request.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "End the newly approved session, then secure its credentials.",
+            "why": "Revocation shuts the unwanted session. A verified password change and factor review address the next attempt."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Suspend sign-in and call the dispatcher.",
+            "why": "A pause blocks new sign-ins. Cloud staff must still check the active session."
+          },
+          {
+            "grade": "wrong",
+            "text": "Reset the password through a verified channel and review factor settings.",
+            "why": "A password change alone may leave the approved session active."
+          },
+          {
+            "grade": "wrong",
+            "text": "Dismiss the prompts after confirming the last denial.",
+            "why": "An approval followed the denials. Its session can still access the account."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "Nine denials. No successful sign-in and no active sessions.",
+          "Password checks passed before each prompt. The dispatcher made none of the attempts.",
+          "The station lift is being inspected."
+        ],
+        "lesson": "A denied challenge can still expose a compromised password. Protect the sign-in before the next attempt.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "End the newly approved session, then secure its credentials.",
+            "why": "There is no new session to terminate. Waiting to find it delays securing the known password."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Suspend sign-in and call the dispatcher.",
+            "why": "The pause buys time. Cloud staff will need to arrange a credential change."
+          },
+          {
+            "grade": "best",
+            "text": "Reset the password through a verified channel and review factor settings.",
+            "why": "No session succeeded. Changing the exposed password and improving prompt checks addresses the immediate risk."
+          },
+          {
+            "grade": "wrong",
+            "text": "Dismiss the prompts after confirming the last denial.",
+            "why": "Denials prevented access, but the correct password was presented nine times."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roster",
+    "room": "Identity Vault",
+    "severity": "Low",
+    "title": "A conductor in two places",
+    "summary": "An alert puts one conductor in two countries within ten minutes.",
+    "target": "Server Room",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Both events carry the same managed device certificate.",
+          "The second address is a documented company VPN exit. The conductor confirms both connections.",
+          "The ticket scanner battery is low."
+        ],
+        "lesson": "A network exit point can be far from the person using it. Verify the device and route.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Close with the VPN record and device match.",
+            "why": "Both events match the same verified device and the approved exit. Keeping the evidence explains the alert."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove travel alerts from all train crews.",
+            "why": "One explained trip does not justify removing protection for other crews."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Hold the account for a second device review.",
+            "why": "This is cautious but disrupts a verified user. Server staff have to release the hold."
+          },
+          {
+            "grade": "wrong",
+            "text": "Contain the unfamiliar session and verify account security.",
+            "why": "The device and route are accounted for. Containment would disrupt verified work."
+          }
+        ],
+        "falsePositive": true
+      },
+      {
+        "evidence": [
+          "The second session comes from an unmanaged device.",
+          "The address is outside the VPN inventory and the conductor denies that session.",
+          "The ticket scanner battery is low."
+        ],
+        "lesson": "Corroborate impossible travel with device and owner evidence before treating it as account theft.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Close with the VPN record and device match.",
+            "why": "Neither the exit nor the device matches. Closing leaves an unrecognised session active."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove travel alerts from all train crews.",
+            "why": "Suppression hides the current problem and future account misuse."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Hold the account for a second device review.",
+            "why": "A hold limits new access, but the server team must still check existing sessions."
+          },
+          {
+            "grade": "best",
+            "text": "Contain the unfamiliar session and verify account security.",
+            "why": "The owner denial and missing device registration support ending access and checking credentials."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keys",
+    "room": "Identity Vault",
+    "severity": "Medium",
+    "title": "Retired key ring",
+    "summary": "An old service account is still listed in the overnight access report.",
+    "target": "Server Room",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Owner confirms the application was retired in May.",
+          "No dependencies or jobs remain. A password login succeeded last night.",
+          "The weekly rota was printed twice."
+        ],
+        "lesson": "Check dependencies before retiring credentials, then verify that the old access stops.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Test the replacement on the job, then switch and retire the key.",
+            "why": "There is no legitimate job left to move. Leaving the login active prolongs exposure."
+          },
+          {
+            "grade": "wrong",
+            "text": "Change the account name to match the new timetable.",
+            "why": "A label change leaves the same access behind."
+          },
+          {
+            "grade": "best",
+            "text": "Disable it now and investigate last night’s login.",
+            "why": "Nothing depends on the retired account. Blocking access and tracing its use addresses the unexpected login."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Restrict access to the documented job runner.",
+            "why": "Restriction narrows exposure, but the server team still needs to retire the account."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The account is the sole reader for the live dispatch schedule.",
+          "Last night’s login matches its documented job. A replacement identity is ready but untested.",
+          "A new kettle arrived in dispatch."
+        ],
+        "lesson": "Replace a live dependency in stages, with an owner, before removing its old credential.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Test the replacement on the job, then switch and retire the key.",
+            "why": "A staged switch protects the schedule while removing the old credential once the reader is verified."
+          },
+          {
+            "grade": "wrong",
+            "text": "Change the account name to match the new timetable.",
+            "why": "Renaming can break the job without replacing its credential."
+          },
+          {
+            "grade": "wrong",
+            "text": "Disable it now and investigate last night’s login.",
+            "why": "The only schedule reader would stop. The recorded login belongs to the running service."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Restrict access to the documented job runner.",
+            "why": "This limits where the credential works. The server team still needs to complete replacement."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "consent",
+    "room": "Identity Vault",
+    "severity": "Medium",
+    "title": "The helpful calendar",
+    "summary": "A calendar add-on wants access to staff mailboxes.",
+    "target": "Cloud Deck",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "An employee approved mailbox read access two hours ago.",
+          "The publisher is unknown. The add-on has read 60 messages.",
+          "The office calendar uses a 24-hour clock."
+        ],
+        "lesson": "Consent can persist after a password change. Check grants and revoke unwanted access.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Change the employee’s password and approve the app.",
+            "why": "A password change does not withdraw the app permission. Approval extends access."
+          },
+          {
+            "grade": "wrong",
+            "text": "Reject the pending request and require narrower permissions.",
+            "why": "Rejection cannot withdraw an active grant. The mailbox remains exposed."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Block this app while Cloud staff review its scope.",
+            "why": "Blocking limits further use. Cloud staff still need to investigate reads and remove the grant."
+          },
+          {
+            "grade": "best",
+            "text": "Revoke the grant, invalidate access and audit reads.",
+            "why": "Consent already led to reads. Revocation and access review address both the continuing exposure and its impact."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The approval queue shows a pending request. No one has consented.",
+          "The publisher is unknown. The add-on needs only free/busy information.",
+          "The office calendar uses a 24-hour clock."
+        ],
+        "lesson": "A pending permission request and a granted permission require different actions.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Change the employee’s password and approve the app.",
+            "why": "Approval creates the excessive permission regardless of the password."
+          },
+          {
+            "grade": "best",
+            "text": "Reject the pending request and require narrower permissions.",
+            "why": "There is no existing grant. Denial prevents a broad permission that the calendar does not need."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Block this app while Cloud staff review its scope.",
+            "why": "Blocking prevents an approval but leaves the request waiting for review."
+          },
+          {
+            "grade": "wrong",
+            "text": "Revoke the grant, invalidate access and audit reads.",
+            "why": "There is no grant to revoke. The pending request remains available for approval."
+          }
+        ]
+      }
+    ]
+  }
+]
