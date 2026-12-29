@@ -8,6 +8,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Package 2 started 2026-12-29 21:46 UTC. Active lesson rules: none.
 - Package 3 started 2026-12-29 21:53 UTC. Active lesson rules: none.
 - Package 4 started 2026-12-29 22:00 UTC. Active lesson rules: none.
+- Package 5 started 2026-12-29 22:08 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -20,13 +21,16 @@ Branch `night/breach-press`. Local clock UTC.
 
 - Package 4. Completed the six-room catalog, three staged stories and unmarked export.
 
+- Package 5. Rendered, inspected and corrected the [sprite sheet](sprites.png) before use. Added the lift, room states, weather, 60 radio lines and 12 events.
+
 ## Next
-- Package 5. Inspect sprites before integration, add room states, navigation, characters, dialogue and G6 coverage.
+- Package 6. Add equipment, achievements and career ranks, prove reachability and rerun G3 with effects.
 
 ## Blocked
 - None.
 
 ## Last gates
+- Package 5 production build, both type checks, 16 focused Node and 21 Chromium tests passed, including G6 at 390 × 844 and 1440 × 900, G4 scenarios and the nine legacy station tests. No skips.
 - Package 4 G5 passed (24 routine, three major, 66 variants). Build, type checks, 15 focused Node and six browser tests passed. Independent blind review is due in package 7.
 - Package 3 production build, type checks, 230 Node tests including G4 scan and route, four G4 browser checks, two G7 comparisons, two privacy browser checks passed. Only synthetic data used.
 - Package 2 production build, type checks, all nine previous SOC browser checks, three Night watch checks and both G7 comparisons passed. Desktop G7 needed a single-worker rerun.

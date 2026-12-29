@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Night watch now shows health, storms, leave and workout arrivals in the room. Take the lift to a report or check in with the crew over the radio. The room supports reduced motion.
+
 - Added 24 Night watch investigations, each with two versions of the evidence, plus three major incidents spanning three rooms each. Use `node scripts/soc/content.ts` to validate the catalog and export unmarked questions.
 
 - Night watch now resumes separately for the demo and linked profiles. Only newly completed workouts pay credits. Rebuild the server and client together to use the read-only local workout feed. **Shift log** includes an option to erase local Night watch saves.

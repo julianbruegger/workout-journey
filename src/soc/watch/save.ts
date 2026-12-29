@@ -86,10 +86,10 @@ export function sync(save:Save,day:number,feed:Import) {
   const grew=s.open.filter(i=>previous.has(i.id)&&previous.get(i.id)!==i.level)
   const added=balance(s)-oldBalance
   return [
-    s.day>oldDay?(s.day-oldDay)+' days later.':'',
-    added>0?'Workouts delivered +'+added+' credits.':'',
+    s.day>oldDay?(s.day-oldDay)+(s.day-oldDay===1?' day later.':' days later.'):'',
+    added>0?'Workout delivery. +'+added+' credits.':'',
     s.helped>oldHelp?'The crew cleared '+(s.helped-oldHelp)+'.':'',
-    s.serial>oldCount?(s.serial-oldCount)+' new reports.':'',
+    s.serial>oldCount?(s.serial-oldCount)+(s.serial-oldCount===1?' new report.':' new reports.'):'',
     ...grew.map(i=>i.room+' is now '+i.level+'.'),
     added>0||s.day>oldDay?s.open.filter(i=>cost(i)<=balance(s)).length+' affordable.':'',
   ].filter(Boolean).join(' ')

@@ -3,7 +3,7 @@
 Newest entry first. Never delete entries.
 
 ## L-005 Keep demo report selection local
-- Date, commit: 2026-12-29, package 4 incident catalog
+- Date, commit: 2026-12-29, 476da89
 - Trigger: The existing four-report rotation check failed after adding the remaining rooms.
 - What went wrong: The fifth practice report switched rooms instead of showing a new variant of the first case.
 - Cause (proven or suspected): Proven. Indexing a global catalog by total fixes selected the first case from another room.

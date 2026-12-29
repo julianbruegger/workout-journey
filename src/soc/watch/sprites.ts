@@ -1,0 +1,131 @@
+// Keep the same indexed colours for the atlas, room lighting and skyline.
+export const palette:Record<string,string>={
+  k:'#0d0d20',n:'#191831',d:'#282440',u:'#353257',v:'#4d4880',m:'#76689e',
+  s:'#abb1d4',w:'#fff5dc',h:'#ffe593',y:'#ffbc54',o:'#ef793d',r:'#b64a3d',
+  b:'#743849',x:'#47283b',p:'#db7197',q:'#8b5392',f:'#ffbb83',a:'#d67b5c',
+  t:'#19334b',e:'#22546a',c:'#278686',g:'#39c9bf',j:'#7cfde2',i:'#6691d8',
+  l:'#aacfff',z:'#ff606d',A:'#e49b77',B:'#876079',C:'#594465',D:'#494575',
+  E:'#302d65',F:'#655597',
+}
+
+export const sprites:Record<string,string[]>={
+  sleep:[
+    'k....k.............','ko..ok.....kkkkk...','kykkykkkkkkooyyokk.','koyoooyoooooyooyook',
+    'kokookoyyyyyyooyook','koffffyoooyyyooook.','.khhhhhhyhhhhhkk...','..kkkkkkkkkkkk.....',
+  ],
+  stare:[
+    '.k......k.......','kok....kok......','koykkkkyok......','kyyyyyyyok......',
+    'kokkyykkok..kk..','kokjyykjok.koyk.','kfffoooffkkkyok.','.kfhhhhhkyyyook.',
+    '..kffyyoyyoyook.','..kfhhyoyyoyok..','..kfhhyooooook..','..kofykkokkkok..','..khhkkkhhkhhk..',
+  ],
+  walk:[
+    'k....k...........kkk','ko..ok...........kyk','kykkyk..........kyok','kyyyyokkkkkkkkkkook.',
+    'kkoykoyyoyoyyyoyok..','kffffoooyoyoyooook..','.khhyoyyyoyooyoook..','..kkkooyyyyyoyook...',
+    '....kookkkkkoyok....','...kook.....kkook...','...khhk......khhk...',
+  ],
+  jump:[
+    '...k....k.........','...ko..ok.........','...kykkyk.........','...kyyyyok........',
+    '...kkoykokkkkk....','kk.kffffoyyoyok...','khhkhhyoyyyoyyok..','kkoyyyoyyyoyooork.',
+    '..kkkkkkkkkkookok.','...........koykkok','..........khhk.kok','...........kk.koyk',
+    '...............kk.',
+  ],
+  pip:[
+    '....kk..kk.....','..kkookkoyk....','..koyyyyyyok...','.koyorrkroook..',
+    'kroyrrumkoyok..','.krbrkuskrokk..','krrkkktkkffk...','kbbkgjggkfkk...',
+    '.kbkjecgkfkk...','..kkgggkffakkk.','...kkkroakkggk.','..kyyooorukkk..',
+    '..koroyyook....','..kobroooork...','..kofkrrkffk...','..khhkuukkk....',
+    '...ktutttk.....','...ktkkktk.....','..kmmkkkmmk....','..kkkkkkkkk....',
+  ],
+  cup:[
+    '..s...s....','...s.s.....','..s...s....','...........','kkkkkkkkk..','kwhhhhhhk..','kybbbbbykkk',
+    'koyyyyyykyk','koyyhhyykyk','koyyhhyykkk','koyyyyyyk..','.kooyyyk...','..kkkkk....',
+  ],
+  note:[
+    '...kkk.....','.kkoyokk...','khhhhhhhhk.','kyyyyyyyyk.','kybbbbbyyk.','kyyyyyyyyk.',
+    'kybbbbbyyk.','kyyyyyyyyk.','kybbbyyyyk.','kyyyyyhwwk.','kyyyyyhwk..','kooooohk...','kkkkkkk....',
+  ],
+  parcel:[
+    '....kkk.kkk....','...kzzkzkzzk...','...kzzzzyzzk...','kkkkkkkkkkkkkkk','khhhhyhhhyhhhhk',
+    'kyyyyzwwyzyyyyk','kkkkkkkkkkkkkkk','.kooozzzzoyyyk.','.kooozzzzoyyyk.','.kooozzzzoyyyk.',
+    '.kooozzzzoyyyk.','.krrrzzzzroook.','.kkkkkkkkkkkkk.',
+  ],
+  mouse:[
+    '....kkk.....','...kmpmk.kk.','..kkmmkkkmmk','.kssssmmmmmk','ksskkssmmmk.',
+    'kpsssssmmmk.','.kkmmmmmkkk.','...kkkkk.mmk',
+  ],
+  plane:[
+    '.........kkk','......kkkwwk','...kkkwwwwsk','kkkwwwwwssk.','.kkwwwsswsk.',
+    '...kkssswk..','...kskswwk..','...kk.ksk...','...k...k....',
+  ],
+  duck:[
+    '..kkkk.....','.khhhyk....','.kykyyk....','kooyyyk..kk','.kkyyykkkyk',
+    '..kyyyyyyok','..kyyhhyyok','..koyyyyok.','...kkkkkk..',
+  ],
+  cake:[
+    '.....y.....','.....o.....','.....k.....','.....w.....','.kkkkkkkkk.',
+    'kwwwwwwwwwk','kpwpwpwpwpk','kqqqqqqqqqk','kwwwwwwwwwk','koooooooook','kkkkkkkkkkk',
+  ],
+  sock:[
+    '....kkkkkk','....kwwwwk','....kppppk','....kwwwwk','...kkppppk',
+    '.kkppwwwwk','kwwppwwkk.','kwwppkk...','.kkkk.....',
+  ],
+  cactus:[
+    '....kkk....','...kjggk...','.kkkjgckkk.','kjgkjgckjgk','kjgkjgkjgck',
+    'kgggjgggck.','.kkkgcckk..','...kgcck...','..kkkkkkk..','..koyyyok..','..krooork..','...kkkkk...',
+  ],
+  bell:[
+    '....kkk....','...koyok...','..khyyyok..','..khyyyok..','..khyyyok..',
+    '.khooyyyok.','koyyyyyyyok','kkkkkkkkkkk','....kok....','.....k.....',
+  ],
+  fish:[
+    '...kkkkk...k.','..kojgjjk.kkk','.kooyyyyykook','khykyyooyoork',
+    'koyyyyyyokoak','.kkoyoook.kkk','...kkkkk...k.',
+  ],
+  star:[
+    '.....k.....','....kyk....','....kyk....','kkkkhyokkkk','khhhyyyyyok',
+    '.koyyyyyok.','..koyyyok..','..kyyyyok..','.khykkyyok.','..kk...kk..',
+  ],
+  trophy:[
+    '.kkkkkkkkk.','koyhhhhhyok','kykyhyyykyk','koyyhyyyyok','.kkoyyykk..',
+    '...koyok...','....kyk....','....kyk....','..kkoyokk..','..kbbbbbk..','..kkkkkkk..',
+  ],
+  book:[
+    '.kkkkkkkkk.','kiiiiiiiilk','kikkkkiiiik','kijjjjiiiik','kiiiiiiiiik',
+    'klllllllllk','kewwwwwwwk.','keswwwwwwwk','.kkkkkzkkk.','......z....',
+  ],
+  spill:[
+    '..kkk........','.koyykkkkkk..','.khyyyyyyyk..','kyoyyyyyooyk.',
+    '.koyyyyyoyyk.','..kkkkkkkkykb','....b...b.bb.','..bb.bbbbbbbb',
+  ],
+  mail:[
+    'jjjjjjjjjjjjj','jg.........gj','j.g.......g.j','j..g.....g..j','j...g...g...j','j....ggg....j','j..gg...gg..j','jgg.......ggj','jjjjjjjjjjjjj',
+  ],
+  identity:[
+    '...jjjjj...','..jg...gj..','.jg.....gj.','.j.......j.','jjjjjjjjjjj','jgggggggggj','jgggkkkgggj','jgggkkkgggj','jggggkggggj','jggggkggggj','jjjjjjjjjjj',
+  ],
+  endpoint:[
+    'jjjjjjjjjjjj','j..........j','j..j.......j','j...j......j','j..j..ggg..j','j..........j','jjjjjjjjjjjj','.....gg.....','...gggggg...',
+  ],
+  network:[
+    '....jjjj....','....j..j....','....jjjj....','.....gg.....','.gggggggggg.','.g...gg...g.','jjj.jjjj.jjj','j.j.j..j.j.j','jjj.jjjj.jjj',
+  ],
+  server:[
+    'jjjjjjjjjjjj','jgggg....g.j','jjjjjjjjjjjj','............','jjjjjjjjjjjj','jgggg....g.j','jjjjjjjjjjjj','............','jjjjjjjjjjjj','jgggg....g.j','jjjjjjjjjjjj',
+  ],
+  cloud:[
+    '.....jjjj....','....jg..gj...','...jg....gj..','.jjj......jj.','jg.........gj','j...........j','jg.........gj','.jjjjjjjjjjj.',
+  ],
+}
+export const emblems=['mail','identity','endpoint','network','server','cloud']
+
+export function stamp(ctx:CanvasRenderingContext2D,name:string,x:number,y:number,size=1,tint?:string,flip=false) {
+  const grid=sprites[name]
+  for(let j=0;j<grid.length;j++) {
+    for(let i=0;i<grid[j].length;i++) {
+      const color=grid[j][i]
+      if(color==='.') continue
+      ctx.fillStyle=tint&&color==='j'?tint:palette[color]
+      ctx.fillRect(x+(flip?grid[j].length-1-i:i)*size,y+j*size,size,size)
+    }
+  }
+}

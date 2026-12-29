@@ -2,6 +2,8 @@
 
 ## Compatibility
 
+A radio visit begins when the player enters Night watch. A separate profile counter advances the crew’s story without changing incident generation, reward state or the ledger. On a browser that denies storage, the game cannot retain the radio position. The building uses real buttons over a cutaway so room names and the number of open reports stay accessible.
+
 Training continues in the most recently worked room. Picking from all rooms by total fix count would break the four-case Mail Gateway rotation. Scheduled incidents still use the affected location. Variant counts advance on first reading to avoid cycling unseen evidence when colleagues close a report.
 
 - Keep the existing station cases available on the same page. Their saved IDs, patch progress, repeatable practice and eight-credit opening are covered by existing tests. The management shift needs a separate balance because changing the value of earlier actions would rewrite old progress. Make entry visible from the existing room and remember the player's choice.

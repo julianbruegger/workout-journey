@@ -4,7 +4,7 @@
 .watch .bp-logo em,.watch small,.watch .bp-dialogue,.watch footer{font-size:14px}
 .watch :is(button,a){min-height:44px}
 .watch .bp-room>div{width:1024px;left:50%}
-.watch .bp-cat{min-height:44px;top:42%;height:26%}
+.watch .bp-cat{min-height:44px;height:26%;transform:translate(-50%,-50%)}
 .watch .bp-dialogue{line-height:1.5}
 .watch-bars,.watch-bars>div,.watch-actions,.watch-meta,.watch-monitor strong,.watch-meter{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap
@@ -64,10 +64,9 @@
 @media(max-width:850px){
   .watch-desk{display:block}
   .watch-desk>section{border-right:0}
-  .watch-desk[data-reading=true]>section,.watch-desk[data-reading=false] .watch-screen{display:none}
+  .watch-desk[data-reading=true]>section{display:none}
   .watch main{width:100%;border-inline:none}
   .watch .bp-room>div{width:512px}
-  .watch .bp-cat{top:36%}
   .watch .watch-monitor,.watch-quiet{padding:10px 16px 20px}
   .watch .watch-actions .bp-primary{width:100%}
   .watch .bp-logo{flex-basis:100%;font-size:34px;gap:8px}
@@ -83,7 +82,9 @@
 }
 @media(max-width:380px){
   .watch-meter{display:none}
-  .watch .bp-room>div{left:40%}
+  .watch .watch-bars{font-size:19px;padding-inline:10px}
+  .watch .watch-bars button{font-size:20px}
+  .watch .bp-room>div{left:calc(50% - 20px)}
 }
 .watch-bars button{margin-left:auto}
 @media(max-width:600px){.watch-bars button{width:100%}}
@@ -95,3 +96,49 @@
 .watch-skip button{color:var(--aqua)}
 .watch .soc-warning{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;color:var(--gold)}
 @media(max-width:600px){.watch-bars button:not(.bp-key){width:auto;margin:0}}
+.watch-radio{padding:15px 20px;font-size:15px;line-height:1.5;color:var(--fg);border-top:1px solid var(--line)}
+.watch-radio b{display:flex;gap:10px;color:var(--aqua);font:600 14px/1.35 var(--mono);margin-bottom:6px}
+.watch .bp-dialogue{font-size:14px}
+.watch .watch-map{padding:18px 0 0}
+.watch-map h2{text-align:center;font-size:26px;color:var(--sub);margin-bottom:10px}
+.watch-map p{font-size:15px;text-align:center;margin:12px 20px 18px}
+.watch-building{position:relative;width:592px;margin:auto}
+.watch-building canvas{display:block;width:100%;image-rendering:pixelated}
+.watch-building>div{display:grid;position:absolute;inset:0;grid-template-columns:1fr 1fr;gap:0 64px;grid-auto-rows:1fr}
+.watch-building button{justify-content:center;padding-top:51px;font-size:24px;position:relative}
+.watch-building button[aria-current]{color:var(--gold)}
+.watch-building button:hover:not(:disabled){outline:2px solid var(--gold);outline-offset:-2px}
+.watch-building button:disabled{color:var(--sub)}
+.watch-building button strong{
+  color:#191831;background:var(--gold);font:700 14px/20px var(--mono);position:absolute;
+  top:14px;right:16px;width:22px;box-shadow:2px 2px #0d0d20
+}
+@media(max-width:970px) and (min-width:851px),(max-width:616px){
+  .watch-building{width:296px}
+  .watch-building>div{column-gap:32px}
+  .watch-building button{font-size:18px;padding-top:26px}
+  .watch-building button strong{top:6px;right:6px;width:18px;line-height:18px}
+}
+@media(max-width:850px){
+  .watch-desk[data-reading=false]{display:flex;flex-direction:column}
+  .watch-desk[data-reading=false]>section{display:contents}
+  .watch-map{border-top:2px solid var(--line)}
+  .watch-radio,.watch-log,.watch-skip{order:1}
+  .watch .bp-room>div{left:calc(50% - 24px)}
+  .watch .watch-map{padding-top:12px}
+  .watch .bp-dialogue{font-family:'DM Sans Variable',sans-serif;font-weight:600}
+  .watch .bp-cat{min-width:54px}
+}
+@media(max-width:600px){
+  .watch .watch-bars .bp-key{width:auto}
+  .watch .watch-bars{display:grid;grid-template-columns:1fr auto;column-gap:6px;padding:10px 16px}
+  .watch-bars>div+div{justify-self:end}
+  .watch-bars button{justify-content:flex-start}
+  .watch .bp-logo{flex-basis:auto}
+  .watch>header{padding:10px}
+  .watch>header button{margin-left:0;order:0}
+  .watch .bp-logo{flex-basis:100%}
+  .watch>header{padding-bottom:0}
+  .watch .watch-slip{padding:12px 16px}
+  .watch h1{padding:12px 16px}
+}

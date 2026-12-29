@@ -1,5 +1,8 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
-import {ControlRoom} from '../ControlRoom.tsx'
+import {Building,Studio} from './World.tsx'
+import {radio} from './radio.ts'
+import {rooms,rules,type Room} from './rules.ts'
+import type {Scene} from './studio.ts'
 import {Pixel} from '../Pixel.tsx'
 import {advance,balance,openIncident,respond} from './engine.ts'
 import {assign,briefs,report,reveal,type Response} from './briefs.ts'
@@ -48,6 +51,21 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const demo=feed.scope==='demo'
   const {session,set,delivery,received,warning:storageWarning}=useSave(feed,demo?feed.lifts.length:0)
   const [active,inspect]=useState<number>()
+  const [floor,move]=useState<Room>()
+  const [visit,arrive]=useState(0)
+  const visited=useRef(false)
+  useEffect(()=>{
+    if(visited.current) return
+    visited.current=true
+    try {
+      const key='narvik.watch.v1.radio.'+feed.scope
+      const index=Number(localStorage.getItem(key))
+      if(!Number.isSafeInteger(index)||index<0) return
+      arrive(index)
+      localStorage.setItem(key,String(index+1))
+    } catch { /* The main save supplies the storage warning. */ }
+  },[feed.scope])
+  const broadcast=radio(visit)
   const [receipt,show]=useState<Receipt>()
   const [pet,setPet]=useState(false)
   const [erase,confirmErase]=useState(false)
@@ -64,10 +82,20 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const mounted=useRef(false)
   const {watch:s}=session
   const incident=s.open.find(i=>i.id===active)
-  const room=s.ledger.findLast(item=>item.room)?.room??'Mail Gateway'
+  const queue=s.open.toSorted((a,b)=>rules.loss[b.level]-rules.loss[a.level])
+  const major=queue.find(i=>i.level==='Major')
+  const priority=queue[0]
+  const room=floor??priority?.room??s.ledger.findLast(item=>item.room)?.room??'Mail Gateway'
+  const scene:Scene={
+    state:s.leave?'leave':major?'storm':s.health<50?'dim':s.health<80?'busy':'warm',
+    focus:rooms.indexOf(major?.room??room),clear:rooms.map(r=>s.open.every(i=>i.room!==r)),
+    weather:s.duty%3===1?'snow':s.duty%3===2?'rain':'clear',
+    delivery:delivery.includes('+'),pet,cheer:!!receipt&&receipt.choice.grade!=='wrong',prop:broadcast.prop,
+  }
   const next=briefs.filter(b=>b.room===room).sort((a,b)=>(session.counts[a.id]??0)-(session.counts[b.id]??0))[0]
-  const handover=s.leave?'On leave. The room will wait. A workout brings you back.':delivery||(s.open.length ? report(session,s.open[0]).brief.summary+' Open a report to check the evidence.' :
-    'The building is clear. We have '+balance(s)+' credits left. Cache wants his share.')
+  const tip=priority?(priority.level==='Major'?'Major alert at '+priority.room+'. ':report(session,priority).brief.summary+' ')+
+    'Open a report for free.':'All clear. '+balance(s)+' credits left. Cache wants his share.'
+  const handover=s.leave?'On leave. The room will wait. A workout brings you back.':delivery?delivery+' '+(major?'Major alert at '+major.room+'.':priority?'Check '+priority.room+' first.':'All clear.'):tip
   useEffect(()=>{
     if(!mounted.current) {mounted.current=true;return}
     const target=receipt||incident?screen.current:desk.current
@@ -78,6 +106,8 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     const copy=structuredClone(session)
     reveal(copy,id)
     if(!set(copy)) return
+    move(s.open.find(i=>i.id===id)?.room)
+    setPet(false)
     inspect(id)
     show(undefined)
   }
@@ -98,11 +128,15 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     advance(copy.watch,day,[{key:'demo-'+day,day,volume:100}])
     assignOpen(copy)
     if(!set(copy)) return
-    received('Demo workout delivered. +'+(balance(copy.watch)-balance(s))+' credits. '+copy.watch.open.length+' open.')
+    setPet(false)
+    const helped=copy.watch.helped-s.helped
+    received('Demo workout delivered. +'+(balance(copy.watch)-balance(s))+' credits. '+
+      (helped?'Crew cleared '+helped+'. ':'')+copy.watch.open.length+' open.')
   }
   function toggleLeave() {
     const copy=structuredClone(session)
     copy.watch.leave=!s.leave
+    setPet(false)
     if(!set(copy)) return
     inspect(undefined)
     show(undefined)
@@ -111,6 +145,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   function skip(days:number) {
     const copy=structuredClone(session)
     advance(copy.watch,s.day+days)
+    setPet(false)
     assignOpen(copy)
     if(!set(copy)) return
     inspect(undefined)
@@ -133,7 +168,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
       <a href="/" aria-label="Back to Journey"><Pixel name="left"/>Journey</a>
     </header>
     <main>
-      <ControlRoom secured={[!s.open.length]} mood={pet?'cat':receipt&&receipt.choice.grade!=='wrong'?'fixed':'watch'} pet={()=>setPet(!pet)}/>
+      <Studio scene={scene} pet={()=>setPet(!pet)}/>
       <div className="bp-dialogue"><b><Pixel name="phone"/>Pip</b><span role="status">{pet?'That’s Cache. He handles mouse incidents.':handover}</span></div>
       {warning}
       {storageWarning&&<p className="soc-warning" role="alert">{storageWarning}</p>}
@@ -146,12 +181,13 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
       <div className="watch-desk" data-reading={!!(receipt||incident)}>
         <section aria-labelledby="watch-desk">
           <h1 id="watch-desk" ref={desk} tabIndex={-1}>Night watch <span>{demo?'Demo':'Hevy'}</span></h1>
-          {s.leave?<div className="watch-quiet">Reports and health are paused.</div>:s.open.map(i=><button key={i.id} className="watch-slip" data-level={i.level} aria-current={i.id===active||undefined} onClick={()=>investigate(i.id)}>
+          {s.leave?<div className="watch-quiet">Reports and health are paused.</div>:queue.map(i=><button key={i.id} className="watch-slip" data-level={i.level} aria-current={i.id===active||undefined} onClick={()=>investigate(i.id)}>
             <Pixel name="inbox"/><span><small>{i.room} · {i.level}{i.level==='Major'?' '+i.stage+'/3':''}</small>{report(session,i).brief.title}</span><Pixel name="right"/>
           </button>)}
-          {!s.leave&&!s.open.length&&!receipt&&<div className="watch-quiet"><h2>All clear</h2><p>{s.fixes} resolved this shift.</p>
+          {!s.leave&&!s.open.length&&!receipt&&<div className="watch-quiet"><h2>All clear</h2><p>{s.fixes} resolved in total.</p>
             {demo&&<button className="bp-key" onClick={()=>{show(undefined);nextCase()}}>Next report <Pixel name="right"/></button>}
           </div>}
+          {!s.leave&&<aside className="watch-radio"><b><Pixel name="phone"/>{broadcast.speaker}</b>{broadcast.line}</aside>}
           <details className="watch-log">
             <summary>Shift log · {s.fixes} resolved</summary>
             <p>{session.trainingCases} station repairs carried over · {Object.keys(s.seen).length} workouts seen</p>
@@ -176,9 +212,11 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
               if(receipt.choice.grade!=='wrong') inspect(undefined)
               show(undefined)}}/>:
             incident?<Monitor key={incident.id} session={session} incident={incident} apply={apply} close={()=>inspect(undefined)}/>:
-              <div className="watch-quiet"><Pixel name={s.open.length?'inbox':'check'}/><h2>{s.open.length?'Incoming transmission':'Shift log'}</h2>
-                <p>{s.open.length?'Open a report to inspect the evidence for free.':'All reports filed. Enjoy the view.'}</p>
-              </div>}
+              <Building room={room} watch={s} go={target=>{
+                move(target)
+                const ticket=queue.find(i=>i.room===target)
+                if(ticket) investigate(ticket.id)
+              }}/>}
         </div>
       </div>
     </main>

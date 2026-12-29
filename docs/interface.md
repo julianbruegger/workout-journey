@@ -29,9 +29,11 @@ Give the race its own button beside the workout on an empty demo. Both stack on 
 
 **Built.** Select **Night watch** below the control room or open `/soc#watch`. **Log demo workout** supplies invented volume. Open the first report, compare the evidence, pick one of four radio buttons and use **Apply response**. The result explains the effect and the cost. **Try again** leaves the same evidence on the monitor. **Station cases** returns to the existing queue.
 
-**Decisions.** Desktop keeps the reports beside the monitor. On phones the monitor replaces the list and **Desk** returns to it. Each choice displays the same price. Keyboard focus moves to the report, the explanation and back to the desk.
+Watch Pip’s coffee, the alert beacon, the notes on the screens and Cache’s hiding place. A workout brings a parcel. **Take leave** leaves the chair to Cache. Use the building lift to visit any room, read where a failure would spread or open that room’s first report. A radio exchange follows Liv, Bo and Ida as they reopen the platform café. [Twelve desk props](../src/soc/watch/sprites.ts) appear during the story.
 
-**Verification.** [Playwright](../scripts/soc/watch.spec.ts) covers the sample, response prices and text width, keyboard retry, explanation and station return at 390 × 844 and 1440 × 900. Both evidence views passed the automated accessibility scan in Chromium. Manual assistive technology testing is still open.
+**Decisions.** Desktop keeps the reports beside the monitor. On phones the monitor replaces the list and **Desk** returns to it. Each choice displays the same price. Keyboard focus moves to the report, the explanation and back to the desk. The [room](../src/soc/watch/studio.ts) separates the moving railway and weather from the eight-pose-per-second desk layer. Both stop when hidden or when motion is reduced. The [lift](../src/soc/watch/World.tsx) uses a 296 × 162 canvas, at 1× on phones and 2× where space allows.
+
+**Verification.** [Playwright](../scripts/soc/watch.spec.ts) covers the sample, response prices and text width, keyboard retry, explanation and station return at 390 × 844 and 1440 × 900. The [return tests](../scripts/soc/play.spec.ts) exercised each room state, the lift, leave, comeback, palette and target size at both viewports. Both evidence views and both opening views passed the automated accessibility scan in Chromium. The [story check](../src/game/watchRadio.test.ts) covers all 60 lines, 12 events and the wraparound. Manual assistive technology testing is still open.
 
 ### Station cases
 

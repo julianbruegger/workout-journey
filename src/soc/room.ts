@@ -4,11 +4,18 @@ const ink='#0d0d20', dark='#17152e', steel='#333253', edge='#616089'
 const gold='#ffc451', glow='#ffed96', mint='#76ffe0', cyan='#35cbc9', red='#ff5260'
 export type Mood = 'watch'|'alarm'|'fixed'|'cat'
 
-export function drawRoom(ctx: CanvasRenderingContext2D, tick: number, mood: Mood, secured: boolean[]) {
+// Night watch separates the city so weather can move between character frames.
+// Station cases still paint the original single layer.
+export type RoomLayer = {
+  colour:(c:string)=>string, window:()=>void, desk:()=>void, pip:()=>void,
+  leave:boolean, worried:boolean, typing:boolean, drinking:boolean, cheering:boolean,
+}
+
+export function drawRoom(ctx: CanvasRenderingContext2D, tick: number, mood: Mood, secured: boolean[], layer?:RoomLayer) {
   let seed=91
   const rand=(n:number)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
   function box(x:number,y:number,w:number,h:number,c:string) {
-    ctx.fillStyle=c
+    ctx.fillStyle=layer?layer.colour(c):c
     ctx.fillRect(x,y,w,h)
   }
   function line(x:number,y:number,u:number,v:number,c:string,w=1) {
@@ -22,6 +29,7 @@ export function drawRoom(ctx: CanvasRenderingContext2D, tick: number, mood: Mood
     }
   }
   function halo(x:number,y:number,r:number,c:string) {
+    if(layer) return
     const g=ctx.createRadialGradient(x,y,0,x,y,r)
     g.addColorStop(0,c);g.addColorStop(1,c.slice(0,7)+'00')
     ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)
@@ -78,14 +86,17 @@ export function drawRoom(ctx: CanvasRenderingContext2D, tick: number, mood: Mood
   box(0,85,512,9,ink)
   for(let x=1;x<512;x+=27) box(x,82,2,8,dark)
   box(0,82,512,1,dark)
-  const train=534-((tick*3+64)%800)
-  for(let j=0;j<4;j++){
-    const x=train+j*43
-    box(x,74,42,11,dark);box(x+1,73,40,1,'#edb7a7');box(x+1,74,40,8,'#877ca8')
-    box(x+1,78,40,3,'#e18779')
-    for(let i=0;i<8;i++) {box(x+2+5*i,75,4,4,'#423964');box(x+2+5*i,76,3,2,glow)}
+  if(layer) layer.window()
+  else {
+    const train=534-((tick*3+64)%800)
+    for(let j=0;j<4;j++){
+      const x=train+j*43
+      box(x,74,42,11,dark);box(x+1,73,40,1,'#edb7a7');box(x+1,74,40,8,'#877ca8')
+      box(x+1,78,40,3,'#e18779')
+      for(let i=0;i<8;i++) {box(x+2+5*i,75,4,4,'#423964');box(x+2+5*i,76,3,2,glow)}
+    }
+    box(train,81,3,1,glow);halo(train,81,9,'#ffb7838a')
   }
-  box(train,81,3,1,glow);halo(train,81,9,'#ffb7838a')
   // Window reveals, wall panels and the cable runs above the workstation.
   for(const x of [124,206,301,351,447,502]){
     box(x,0,7,97,ink);box(x+1,0,3,96,'#292344');box(x,0,1,96,'#503e6a')
@@ -226,16 +237,19 @@ export function drawRoom(ctx: CanvasRenderingContext2D, tick: number, mood: Mood
     box(442-j,41+j,4,1,'#ff9860')
   }
   box(430,51,24,3,'#ffd78a');box(437,53,10,2,glow)
-  for(let j=0;j<48;j++)box(431-j,54+j,22+j+Math.floor(j/3),1,'#ff983922')
+  if(!layer) for(let j=0;j<48;j++)box(431-j,54+j,22+j+Math.floor(j/3),1,'#ff983922')
   halo(441,55,46,'#ff924f60')
-  const tail=Math.round(Math.sin(tick*.3)*2)
-  line(411,80,417,79,'#a44a42',4);line(417,79,420,74+tail,'#ffad5d',3)
   const p=mood==='cat'
-  sprite(379,p?66:69,[
-    'k....k............','ko..ok...kkkkk....','kyooykkkkooyyokk..','koooooooooyooyook.',
-    'koooooyyyyyooyook.','koyyyyyooyyyooook.','.khhhhhhyhhhhhkk..','..kkkkkkkkkkkk....'
-  ],{k:ink,o:'#da7049',y:'#ffa955',h:'#ffd88d'},2)
-  box(382,79-(p?4:0),p?2:3,p?3:1,ink);box(389,79-(p?4:0),p?2:3,p?3:1,ink)
+  if(layer) layer.desk()
+  else {
+    const tail=Math.round(Math.sin(tick*.3)*2)
+    line(411,80,417,79,'#a44a42',4);line(417,79,420,74+tail,'#ffad5d',3)
+    sprite(379,p?66:69,[
+      'k....k............','ko..ok...kkkkk....','kyooykkkkooyyokk..','koooooooooyooyook.',
+      'koooooyyyyyooyook.','koyyyyyooyyyooook.','.khhhhhhyhhhhhkk..','..kkkkkkkkkkkk....'
+    ],{k:ink,o:'#da7049',y:'#ffa955',h:'#ffd88d'},2)
+    box(382,79-(p?4:0),p?2:3,p?3:1,ink);box(389,79-(p?4:0),p?2:3,p?3:1,ink)
+  }
   // A pair of plates waits on the desk.
   for(const x of [104,113,125,135]) {
     box(x,87,6,15,ink);box(x+1,88,4,12,steel);box(x+1,89,3,1,edge)
@@ -246,54 +260,70 @@ export function drawRoom(ctx: CanvasRenderingContext2D, tick: number, mood: Mood
   ctx.translate(-24,0)
   const up=tick%24<9?1:0
   const hair={k:ink,n:'#322037',s:'#763845',b:'#b54b38',r:'#ed753c',g:'#ffad53',h:'#ffe594',d:'#cf7051',f:'#ffbc78',l:'#ffdaa0',c:cyan,w:mint,t:'#45658a',m:'#1b3457',a:'#9fa5bd'}
-  const bob=mood==='fixed'?3:up
-  const hand=tick%5<2?1:0
-  // far hand
-  line(247,93,258,101,ink,8);box(258,99-hand,12,5,ink);box(260,98-hand,8,4,'#ffa26c')
-  // jacket and arms
-  sprite(190,85-bob,[
-    '.......kkkkkkkkkk...........','.....kkbbrggggrrbkk.........','....kbrrgggggggrrbbkk.......',
-    '...kbbrggggggrrrbbrrgk......','..kbbsbbrrrrrbssbrrrghk.....','..ksrbssbbbbbssrrrggrghk....',
-    '.ksrrbbssssssbrrrgggrgrk....','.kbrgbbrrbrrbbbsbrrrgrbbk...','.kbrbssbbbbssssksbbrgrrbk...',
-    'kbrbsmmmmmmmmmmkkssbrrrbk...','ksbsmtttttttttmkksbrrrggrkkk','kssmtmmmmmmmmmmkksbrggggggrb',
-    'kmmmtmmmmmmmmmmkkbsbrrrrrrrb','kmmmtmmmmmmmmmmmkkbsbbbbbbss','kmmmmmmmmmmmmmmmnkksssssssss',
-    'kmmmmmmmmmmmmmmmnk.kkkkkkkkk',
-  ],hair,3)
-  line(270,118-bob,284,107+hand,ink,10);line(270,118-bob,284,107+hand,'#f4894a',7)
-  box(281,103+hand,11,10,ink);box(283,103+hand,9,7,'#cc7851')
-  box(285,100+hand,13,7,'#ffb477');box(288,99+hand,12,4,'#ffdc96')
-  // side profile with a bright edge facing the monitors
-  const head=49-bob
-  sprite(189,head,[
-    '.......kk.....kk........','...kkk.kbkkkkkgrkk......','...kbbkbbrggggrrrrkkk...',
-    '....kbbrgggggggggggrk...','..kkbbrgrrrrggrgggrgkk..','.kbbrgrrbbrrbbrrrgggghk.',
-    '..kbrrbbbrrrbbbrrrrrkkk.','.kbbrbbbbbbbbbbbbrrgk...','kkbbrbbbsbbbbbbbbrrrkk..',
-    '.kbrbbssssbbbbbbrbbrrhk.','.kbbbsssbbsbbbbbrdbkkk..','kbbsbsbbssssbbbsbdfllk..',
-    '.kbsbbssssssbsssdffflk..','.ksssssssssssssdfffflk..','..kbsssnsnsssssdffffflk.',
-    '.kkssnnnnnnsssdddffflkk.','..ksnnsnnnnnsddddffflk..','...knknnnnnnsdddddfflk..',
-    '....k.knnnnnkddddfflk...','.......kkksdkkkddkkk....','.........kkdffkkk.......'
-  ],hair,3)
-  box(248,head+34,6,2,ink)
-  box(249,head+38,4,tick%35===2?1:7,ink)
-  box(244,head+46,5,2,'#ee8968')
-  box(254,head+38,1,6,mint)
-  // Headband, pads, ear cup and microphone boom.
-  for(let j=0;j<13;j++){
-    const x=212+Math.round((j-12)**2*.1)
-    box(x,head+7+2*j,10,3,ink);box(x+2,head+7+2*j,6,2,'#415677');box(x+6,head+7+2*j,2,2,'#9db7c4')
+  const bob=layer?.cheering?4+up*3:mood==='fixed'?3:up
+  const hand=(!layer||layer.typing)&&tick%5<2?1:0
+  if(!layer?.leave) {
+    // far hand
+    line(247,93,258,101,ink,8);box(258,99-hand,12,5,ink);box(260,98-hand,8,4,'#ffa26c')
+    // jacket and arms
+    sprite(190,85-bob,[
+      '.......kkkkkkkkkk...........','.....kkbbrggggrrbkk.........','....kbrrgggggggrrbbkk.......',
+      '...kbbrggggggrrrbbrrgk......','..kbbsbbrrrrrbssbrrrghk.....','..ksrbssbbbbbssrrrggrghk....',
+      '.ksrrbbssssssbrrrgggrgrk....','.kbrgbbrrbrrbbbsbrrrgrbbk...','.kbrbssbbbbssssksbbrgrrbk...',
+      'kbrbsmmmmmmmmmmkkssbrrrbk...','ksbsmtttttttttmkksbrrrggrkkk','kssmtmmmmmmmmmmkksbrggggggrb',
+      'kmmmtmmmmmmmmmmkkbsbrrrrrrrb','kmmmtmmmmmmmmmmmkkbsbbbbbbss','kmmmmmmmmmmmmmmmnkksssssssss',
+      'kmmmmmmmmmmmmmmmnk.kkkkkkkkk',
+    ],hair,3)
+    if(!layer?.drinking&&!layer?.cheering) {
+      line(270,118-bob,284,107+hand,ink,10);line(270,118-bob,284,107+hand,'#f4894a',7)
+      box(281,103+hand,11,10,ink);box(283,103+hand,9,7,'#cc7851')
+      box(285,100+hand,13,7,'#ffb477');box(288,99+hand,12,4,'#ffdc96')
+    }
+    // side profile with a bright edge facing the monitors
+    const head=49-bob
+    sprite(189,head,[
+      '.......kk.....kk........','...kkk.kbkkkkkgrkk......','...kbbkbbrggggrrrrkkk...',
+      '....kbbrgggggggggggrk...','..kkbbrgrrrrggrgggrgkk..','.kbbrgrrbbrrbbrrrgggghk.',
+      '..kbrrbbbrrrbbbrrrrrkkk.','.kbbrbbbbbbbbbbbbrrgk...','kkbbrbbbsbbbbbbbbrrrkk..',
+      '.kbrbbssssbbbbbbrbbrrhk.','.kbbbsssbbsbbbbbrdbkkk..','kbbsbsbbssssbbbsbdfllk..',
+      '.kbsbbssssssbsssdffflk..','.ksssssssssssssdfffflk..','..kbsssnsnsssssdffffflk.',
+      '.kkssnnnnnnsssdddffflkk.','..ksnnsnnnnnsddddffflk..','...knknnnnnnsdddddfflk..',
+      '....k.knnnnnkddddfflk...','.......kkksdkkkddkkk....','.........kkdffkkk.......'
+    ],hair,3)
+    if(layer?.worried) line(246,head+32,252,head+35,ink,2)
+    else box(248,head+34,6,2,ink)
+    box(249,head+38,4,tick%35===2?1:7,ink)
+    box(244,head+46,5,2,'#ee8968')
+    box(254,head+38,1,6,mint)
+    // Headband, pads, ear cup and microphone boom.
+    for(let j=0;j<13;j++){
+      const x=212+Math.round((j-12)**2*.1)
+      box(x,head+7+2*j,10,3,ink);box(x+2,head+7+2*j,6,2,'#415677');box(x+6,head+7+2*j,2,2,'#9db7c4')
+    }
+    disc(220,head+37,14,ink);disc(219,head+36,11,'#456486');disc(219,head+37,9,'#182c4b')
+    disc(219,head+37,7,cyan);disc(219,head+37,5,'#173751')
+    box(216,head+36,6,2,mint);box(218,head+34,2,6,mint)
+    line(230,head+42,241,head+51,ink,2);box(241,head+51,12,2,ink);box(251,head+49,6,5,ink)
+    box(254,head+49,2,1,mint)
+    if(layer?.drinking || layer?.cheering) {
+      const x=layer.drinking?273:281
+      const y=layer.drinking?100-bob:92-bob-up*4
+      line(267,117-bob,x,y,ink,12)
+      line(269,117-bob,x+2,y+2,'#cc7851',8)
+      line(271,117-bob,x+3,y+3,'#f4894a',4)
+      box(x-1,y-5,14,12,ink);box(x+1,y-3,10,8,'#ffb477')
+      box(x+1,y-3,10,2,'#ffdc96')
+      if(layer.cheering) box(x-3,y-9,5,9,'#ffdc96')
+      else layer.pip()
+    }
   }
-  disc(220,head+37,14,ink);disc(219,head+36,11,'#456486');disc(219,head+37,9,'#182c4b')
-  disc(219,head+37,7,cyan);disc(219,head+37,5,'#173751')
-  box(216,head+36,6,2,mint);box(218,head+34,2,6,mint)
-  line(230,head+42,241,head+51,ink,2);box(241,head+51,12,2,ink);box(251,head+49,6,5,ink)
-  box(254,head+49,2,1,mint)
   // The back of the chair.
   box(171,112,65,32,ink);box(175,108,56,5,ink);box(174,114,58,30,'#273152')
   box(176,111,53,3,'#566183');box(176,115,53,29,'#1a1e39');box(229,115,3,29,'#15162b')
   for(let i=0;i<3;i++)box(182,120+6*i,38,2,'#282b49')
   box(180,143,40,1,ink)
   ctx.restore()
-  if (p || mood==='fixed') {
+  if (!layer && (p || mood==='fixed')) {
     sprite(p?389:173,(p?44:22)-up,[
       '.##.##.','#hh####','#h#####','.#####.','..###..','...#...'
     ],{'#':'#ff6479',h:'#ffd6ab'},3)
