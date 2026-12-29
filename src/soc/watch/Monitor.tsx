@@ -1,0 +1,48 @@
+import {useState} from 'react'
+import {Pixel} from '../Pixel.tsx'
+import {balance,cost,type Incident} from './engine.ts'
+import {report,type Session,type Response} from './briefs.ts'
+
+export function Monitor({session,incident,apply,close}:{
+  session:Session,incident:Incident,apply:(choice:Response)=>void,close:()=>void
+}) {
+  const [selected,select]=useState<Response>()
+  const {brief,details}=report(session,incident)
+  const price=cost(incident)
+  const missing=price-balance(session.watch)
+  return <article className="watch-monitor" aria-labelledby="monitor-title" data-level={incident.level}>
+    <div className="watch-meta"><span>{incident.level} · {incident.room}</span><button onClick={close}><Pixel name="left"/>Desk</button></div>
+    <h2 id="monitor-title">{brief.title}</h2>
+    <p>{brief.summary}</p>
+    <h3>Evidence</h3>
+    <ol>{details.evidence.map(line=><li key={line}>{line}</li>)}</ol>
+    <fieldset>
+      <legend>Choose a response</legend>
+      {details.responses.map((response,index)=><label key={response.text}>
+        <input type="radio" name="response" value={index} checked={response===selected} onChange={()=>select(response)}/>
+        <b aria-hidden="true">{'ABCD'[index]}</b>
+        <span>{response.text}</span>
+        <strong><Pixel name="bolt"/>{price}</strong>
+      </label>)}
+    </fieldset>
+    <p>Wrong choices cost 25% and leave the incident open.</p>
+    <div className="watch-actions">
+      <span>{missing>0?missing+' more credits needed':balance(session.watch)+' credits available'}</span>
+      <button className="bp-primary" disabled={!selected||missing>0} onClick={()=>selected&&apply(selected)}>Apply response <Pixel name="right"/></button>
+    </div>
+  </article>
+}
+
+export type Receipt={choice:Response,lesson:string,spent:number,delta:number,follow:string,continues:boolean}
+export function Debrief({receipt,back}:{receipt:Receipt,back:()=>void}) {
+  const {choice,lesson,spent,delta,follow,continues}=receipt
+  return <article className="watch-monitor watch-result" aria-labelledby="result-title">
+    <div className="watch-meta">After action · −{spent} credits {delta>0?' · +'+delta+' health':''}</div>
+    <h2 id="result-title">{choice.grade==='wrong'?'Still open':continues?'Stage complete':choice.grade==='best'?'Incident resolved':'Contained for now'}</h2>
+    <p><b>{choice.text}</b></p>
+    <p>{choice.why}</p>
+    {choice.grade==='acceptable'&&<p>Expect a low incident in {follow} in 3 to 6 days.</p>}
+    {choice.grade!=='wrong'&&<blockquote><Pixel name="star"/>{lesson}</blockquote>}
+    <button className="bp-primary" onClick={back}>{choice.grade==='wrong'?'Try again':continues?'Next stage':'Return to desk'} <Pixel name="right"/></button>
+  </article>
+}

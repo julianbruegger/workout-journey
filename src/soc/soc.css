@@ -16,7 +16,7 @@ body:has(.soc){background:#100f20}
 .soc small{font-size:13px;color:var(--sub)}
 .soc :is(button,a){color:inherit;font:400 23px/1 var(--game);padding:0;gap:9px;min-height:42px;text-decoration:none;display:flex;align-items:center}
 .soc :is(button,a):hover{color:var(--gold)}
-.soc :focus-visible,.soc fieldset label:has(:focus-visible){outline:2px solid var(--gold);outline-offset:-2px}
+.soc :focus-visible,.soc:where(:not(.watch)) fieldset label:has(:focus-visible){outline:2px solid var(--gold);outline-offset:-2px}
 .soc :is(h1,h2):focus{outline:none}
 .bp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bp-pixel{width:18px;height:18px;flex:none}
@@ -84,14 +84,14 @@ body:has(.soc){background:#100f20}
 .bp-meta{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--sub);font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
 .bp-meta span{border-left:2px solid var(--line);padding-left:12px}
 .soc .bp-case p{line-height:1.5}
-.soc fieldset{border:0;margin:18px 0 16px;padding:0;min-width:0}
+.soc:where(:not(.watch)) fieldset{border:0;margin:18px 0 16px;padding:0;min-width:0}
 .soc legend,.soc h3{color:var(--aqua);font:400 22px/1.15 var(--game);padding:0}
-.soc fieldset label{display:flex;align-items:center;padding:9px 12px;margin-top:7px;gap:12px;position:relative;border:1px solid #47496b;background:var(--layer);font-size:14px;cursor:pointer}
-.soc fieldset label span{color:var(--sub);font:400 21px/1 var(--game);width:24px;text-align:center;background:#18182f;box-shadow:0 2px #111021;flex:none}
-.soc fieldset input{position:absolute;opacity:0;width:1px;height:1px}
-.soc fieldset label:hover{border-color:#a4a2d0}
-.soc fieldset label:has(:checked){background:#193944;border-color:var(--aqua)}
-.soc fieldset label:has(:checked) span{background:var(--aqua);color:#122a3a}
+.soc:where(:not(.watch)) fieldset label{display:flex;align-items:center;padding:9px 12px;margin-top:7px;gap:12px;position:relative;border:1px solid #47496b;background:var(--layer);font-size:14px;cursor:pointer}
+.soc:where(:not(.watch)) fieldset label span{color:var(--sub);font:400 21px/1 var(--game);width:24px;text-align:center;background:#18182f;box-shadow:0 2px #111021;flex:none}
+.soc:where(:not(.watch)) fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+.soc:where(:not(.watch)) fieldset label:hover{border-color:#a4a2d0}
+.soc:where(:not(.watch)) fieldset label:has(:checked){background:#193944;border-color:var(--aqua)}
+.soc:where(:not(.watch)) fieldset label:has(:checked) span{background:var(--aqua);color:#122a3a}
 .soc-actions span{color:var(--sub);font-size:14px}
 .soc-empty{padding:30px;text-align:center}
 .soc-empty button{margin:auto;color:var(--aqua)}
@@ -230,4 +230,11 @@ body:has(.soc dialog[open]){overflow:hidden}
   .soc .soc-station{padding:12px}
   .soc .soc-station strong{font-size:23px}
   .soc .bp-dialogue{font-size:12px}
+}
+
+.soc .bp-watch{min-height:44px;white-space:nowrap;margin-left:auto}
+@media(max-width:690px){
+  .bp-dialogue:has(.bp-watch){flex-wrap:wrap}
+  .bp-dialogue:has(.bp-watch) span{flex:1 1 70%}
+  .soc .bp-watch{width:100%}
 }

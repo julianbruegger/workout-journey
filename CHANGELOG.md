@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Open **Night watch** from Breach Press to play a Mail Gateway investigation with four priced responses, evidence, credit consequences and a debrief. The 48 station cases stay available under **Station cases**.
+
 - Added the Breach Press management rules engine and a 52-week simulation. Run `node scripts/soc/balance.ts` with Node 24. The existing station case balances are unchanged.
 
 - Added a desktop and phone Journey regression check for visits to Breach Press. The check uses a disposable database and requires a local build.

@@ -22,6 +22,8 @@ On the former serving host, use the [isolated preview commands](docs/runtime.md#
 
 **[Breach Press](http://127.0.0.1:3000/soc)** · *Lift heavy. Patch often.*
 
+Select **[Night watch](http://127.0.0.1:3000/soc#watch)** to try a [Mail Gateway investigation](docs/interface.md#night-watch). Choose **Log demo workout**, open the report and read the evidence before deciding. **Station cases** returns to the original game.
+
 Select **Breach Press** in Journey to join Pip in the [night control room](docs/screenshots/24-soc.png). [Watch the room in motion](docs/night-shift.gif) or try petting Cache under the desk lamp. Open **Patch collection → Dock Watch** to help the Hamburg crew track its equipment. Choose the first incident, read the report, pick a response and select **Apply fix**. Use **Next fix** to continue. The eight starting credits cover the [entire Hamburg patch](docs/screenshots/25-dock-watch.png).
 
 [Journey workouts earn repair credits](docs/gameplay.md#breach-press). To practice without workout history, choose **Workouts → Use sample workout**. To try the [standby calls](docs/screenshots/26-standby.png) in a fresh Journey demo, select **Add demo workout → Wait → Skip 8 demo days**, then open Breach Press. Answer any call for free. Repairs and practice leave your trip and Hevy unchanged.
@@ -108,7 +110,7 @@ Hevy account linking is opt-in. Read the [operator checklist](docs/hevy.md) and 
 
 ## Verification
 
-For the [Breach Press audit](docs/soc/AUDIT.md), run `npm ci`, `npm run build` and `npx playwright test --config scripts/soc/playwright.config.ts scripts/soc/narvik.spec.ts`. Leave port 3000 free. Playwright starts and stops an isolated local app with Hevy disabled. Use the installed Linux Chromium, set `SOC_CHROMIUM` to the browser executable or install Chromium with `npx playwright install chromium`.
+For the [Breach Press audit](docs/soc/AUDIT.md), run `npm ci`, `npm run build` and `npx playwright test --config scripts/soc/playwright.config.ts scripts/soc/narvik.spec.ts --workers=1`. Leave port 3000 free. Playwright starts and stops an isolated local app with Hevy disabled. Use the installed Linux Chromium, set `SOC_CHROMIUM` to the browser executable or install Chromium with `npx playwright install chromium`.
 
 With an isolated demo running, use `node scripts/regional-film.mjs --proof` to check eight shots in `test-results/regions`. Run without `--proof` with FFmpeg on PATH to regenerate the [six-region highlights](docs/six-regions.mp4). The script uses Playwright Chromium, defaults to the loopback preview on port 3127 and accepts a local `JOURNEY_URL`. It supplies an empty account and blocks off-site requests.
 

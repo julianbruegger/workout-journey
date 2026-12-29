@@ -2,8 +2,26 @@
 
 Newest entry first. Never delete entries.
 
+## L-003 Run frozen Journey comparisons in isolation
+- Date, commit: 2026-12-29, package 2 Mail Gateway
+- Trigger: Previously green G7 timed out on desktop in a combined browser run.
+- What went wrong: Playwright could not capture the desktop image in five seconds. No pixel comparison completed for that image.
+- Cause (proven or suspected): Suspected rendering contention between two browser workers. The same build passed alone at both sizes.
+- Fix: Give G7 a dedicated single-worker run with the same timeout and pixel budget.
+- Check: `scripts/soc/narvik.spec.ts` with `--workers=1`.
+- Seen: 1
+
+## L-002 Check the actual width of answer text
+- Date, commit: 2026-12-29, package 2 Mail Gateway
+- Trigger: The phone screenshot showed broken answers despite a document with no horizontal overflow.
+- What went wrong: The text ran down a 24 px column.
+- Cause (proven or suspected): Proven. A station-case selector for a letter badge also matched the entire answer in Night watch.
+- Fix: Scope station fieldset styles to the station view and allow answer text to fill the row.
+- Check: `scripts/soc/watch.spec.ts` checks the rendered width of every response at both viewports.
+- Seen: 1
+
 ## L-001 Type the expected location before mutating a major incident
-- Date, commit: 2026-12-29, package 1 rules engine
+- Date, commit: 2026-12-29, 02cc29d
 - Trigger: Type check failed after the new major-stage test passed in Node.
 - What went wrong: TypeScript reported TS7022 for the expected target in the stage loop.
 - Cause (proven or suspected): Suspected circular inference from the assertion narrowing a property on the same mutable record.

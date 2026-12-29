@@ -25,6 +25,16 @@ Give the race its own button beside the workout on an empty demo. Both stack on 
 
 ## Security operations center
 
+### Night watch
+
+**Built.** Select **Night watch** below the control room or open `/soc#watch`. **Log demo workout** supplies invented volume. Open the first report, compare the evidence, pick one of four radio buttons and use **Apply response**. The result explains the effect and the cost. **Try again** leaves the same evidence on the monitor. **Station cases** returns to the existing queue.
+
+**Decisions.** Desktop keeps the reports beside the monitor. On phones the monitor replaces the list and **Desk** returns to it. Each choice displays the same price. Keyboard focus moves to the report, the explanation and back to the desk.
+
+**Verification.** [Playwright](../scripts/soc/watch.spec.ts) covers the sample, response prices and text width, keyboard retry, explanation and station return at 390 × 844 and 1440 × 900. Both evidence views passed the automated accessibility scan in Chromium. Manual assistive technology testing is still open.
+
+### Station cases
+
 **Built.** Open **Breach Press** or `/soc` to join Pip in the [pixel-art control room](screenshots/24-soc.png). A red beacon and Pip’s message announce [standby calls](gameplay.md#breach-press). Answer them for free, use workout credits to repair the six systems, or pet Cache under the lamp. **Inbox** shows incoming calls and one priority case per unfinished system. The selected case appears alongside the list on desktop and opens in a dialog on screens up to 780 px wide. For permanent repairs, **Next fix** stays within the current system and active filters. For standby calls it opens the next matching call.
 
 **Case files** supports search by title, case number, asset, system and station. **Systems** shows the six missions and remaining severities. **Patch collection** lists the cost of each crew’s outstanding repairs and suggests the cheapest affordable patch. **Activity log** lists completed repairs, sample workouts and the number of calls answered. **Workouts** shows credits and the standby rule. **Reset Breach Press** restarts the shift and clears repairs, patches, samples and calls for this browser profile.

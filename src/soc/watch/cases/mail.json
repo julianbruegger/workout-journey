@@ -1,0 +1,289 @@
+[
+  {
+    "id": "payslip",
+    "room": "Mail Gateway",
+    "severity": "Low",
+    "title": "The midnight payslip",
+    "summary": "Four drivers got a payroll link just after the last train.",
+    "target": "Identity Vault",
+    "technique": "T1566.002",
+    "variants": [
+      {
+        "evidence": [
+          "From payroll@northrail.example · display name North Rail",
+          "The staff directory lists payroll@example.com.",
+          "Payroll confirms no run tonight. The gateway reports zero clicks.",
+          "The logo matches last month’s payslip."
+        ],
+        "lesson": "Compare sender domains and verify unusual requests through a separate, trusted channel.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Trust the familiar logo and release the mail.",
+            "why": "Copied artwork proves nothing. Releasing the messages leaves four drivers exposed."
+          },
+          {
+            "grade": "best",
+            "text": "Quarantine all copies and warn the drivers.",
+            "why": "Payroll ruled out a real run. Removing every copy blocks the lure before anyone follows it."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Hold the sender and alert the identity team.",
+            "why": "Future mail stops, but four delivered links still need a sweep. Identity will follow up."
+          },
+          {
+            "grade": "wrong",
+            "text": "Reset all four passwords and leave the mail in place.",
+            "why": "No clicks were seen. Resetting passwords leaves the suspicious links in the inboxes."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "Payroll confirms it sent the message from payroll@example.com.",
+          "The displayed link says benefits.example.com. The destination is benefits-pay.example.",
+          "One driver confirms entering a password on the unfamiliar page.",
+          "The gateway clock is two seconds slow."
+        ],
+        "lesson": "A genuine sender can still distribute a dangerous link. Contain the exposed account as well as the message.",
+        "responses": [
+          {
+            "grade": "acceptable",
+            "text": "Remove all copies and open a ticket for the driver.",
+            "why": "The link disappears but a disclosed password can still be used. Identity needs to act."
+          },
+          {
+            "grade": "wrong",
+            "text": "Allow the link because payroll confirms the sender.",
+            "why": "Sender confirmation does not establish who controls the destination. The exposed account remains at risk."
+          },
+          {
+            "grade": "wrong",
+            "text": "Change the displayed link to match its destination.",
+            "why": "Renaming a link cannot make a suspicious destination safe or protect the exposed account."
+          },
+          {
+            "grade": "best",
+            "text": "Pull the mail, secure the driver’s account and investigate payroll.",
+            "why": "One password was disclosed. Resetting it and revoking sessions limits access while payroll checks how the link changed."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "relay",
+    "room": "Mail Gateway",
+    "severity": "Medium",
+    "title": "A detour for receipts",
+    "summary": "The sales mailbox is forwarding receipts to an unfamiliar address.",
+    "target": "Identity Vault",
+    "technique": "T1114.003",
+    "variants": [
+      {
+        "evidence": [
+          "Rule added at 02:12 by a new session from 192.0.2.19.",
+          "Receipts now go to returns@parcel-bin.example.",
+          "The owner denies creating the rule. The office printer is offline."
+        ],
+        "lesson": "Remove unauthorised forwarding and investigate the session that created it.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Preserve the rule details, disable it and contain the session.",
+            "why": "The owner denied the rule. Stopping it limits disclosure while session containment prevents another change."
+          },
+          {
+            "grade": "wrong",
+            "text": "Add the recipient to the trusted contacts.",
+            "why": "Trusting an address does not establish permission. Receipts will keep leaving the organisation."
+          },
+          {
+            "grade": "wrong",
+            "text": "Restart the relay to clear the queue.",
+            "why": "A persistent forwarding rule survives a restart and will send the next receipt."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Disable the rule and notify sales.",
+            "why": "Forwarding stops for now. The unknown session could restore it, so Identity will investigate."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "Ticket 42 authorises an internal forwarding pilot until Friday.",
+          "Destination returns@example.com matches the signed ticket.",
+          "Sales confirms the rule in a directory callback. Today is Thursday.",
+          "The office printer is offline."
+        ],
+        "lesson": "Match the approved scope, destination and expiry before dismissing an alert.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Disable forwarding across every mailbox.",
+            "why": "The rule fits the pilot. A blanket change interrupts sales without resolving an unauthorised transfer."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Suspend the rule until Identity checks the approval.",
+            "why": "This limits forwarding but interrupts a confirmed pilot. Identity must restore the agreed access."
+          },
+          {
+            "grade": "best",
+            "text": "Close with the ticket and retain Friday’s expiry check.",
+            "why": "The owner, address and dates match. Documenting the evidence keeps the pilot bounded."
+          },
+          {
+            "grade": "wrong",
+            "text": "Suppress all forwarding alerts for the sales team.",
+            "why": "Friday’s expiry and unrelated changes would both go unchecked."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parcel",
+    "room": "Mail Gateway",
+    "severity": "High",
+    "title": "Parcel at platform six",
+    "summary": "A freight clerk reports a delivery attachment that the mail filter missed.",
+    "target": "Identity Vault",
+    "technique": "T1566.001",
+    "variants": [
+      {
+        "evidence": [
+          "The manifest arrived from dispatch@crate-line.example.",
+          "The freight company denies sending a file. Three copies were delivered.",
+          "No open events were recorded. One clerk uses a new keyboard."
+        ],
+        "lesson": "A delivered attachment calls for a mailbox search even when nobody reports opening it.",
+        "responses": [
+          {
+            "grade": "acceptable",
+            "text": "Pull the reported copy and alert the team.",
+            "why": "The clerk is covered, but two copies remain. Identity must check the other recipients."
+          },
+          {
+            "grade": "best",
+            "text": "Quarantine all copies and check for earlier opens.",
+            "why": "The sender denies the file. A full sweep limits exposure and a trace checks whether someone already opened it."
+          },
+          {
+            "grade": "wrong",
+            "text": "Block the sender only for future deliveries.",
+            "why": "A sender block leaves all three files available to open."
+          },
+          {
+            "grade": "wrong",
+            "text": "Trust the attachment because the gateway allowed it.",
+            "why": "The sender contradicts the message. Filtering can miss a file and does not prove it is safe."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "Quarantine confirms all three messages have already been removed.",
+          "One recipient opened the file before removal. Their laptop reports unexpected execution.",
+          "The freight company denies sending a file. The keyboard is new."
+        ],
+        "lesson": "Removing mail does not undo an action that already happened on the recipient’s computer.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Rescan the empty mail queue and close the case.",
+            "why": "The queue is clear but the laptop alert remains unexplained."
+          },
+          {
+            "grade": "wrong",
+            "text": "Change the sender’s display name in the address book.",
+            "why": "A label change cannot stop activity already running on the laptop."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Disconnect the laptop and queue an identity review.",
+            "why": "Isolation limits spread but the session history still needs review. Identity will check it."
+          },
+          {
+            "grade": "best",
+            "text": "Isolate the laptop, preserve evidence and check the user’s sessions.",
+            "why": "Execution after opening the file justifies device containment and a review of possible account exposure."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "schedule",
+    "room": "Mail Gateway",
+    "severity": "Low",
+    "title": "Double timetable",
+    "summary": "Two timetable notices have the same subject and different departure times.",
+    "target": "Identity Vault",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The first notice is from schedules@example.com.",
+          "The dispatcher confirms a correction from that same mailbox.",
+          "Both message IDs match the dispatch log. The station clock is fast."
+        ],
+        "lesson": "A correction can be legitimate. Match both messages to the issuing system.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Delete both notices from every inbox.",
+            "why": "Both notices are genuine. Deleting them leaves crews without the corrected schedule."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Hold both notices for an additional sender check.",
+            "why": "The hold prevents confusion but delays an approved correction. Identity must clear the sender again."
+          },
+          {
+            "grade": "wrong",
+            "text": "Block future mail from the dispatcher.",
+            "why": "This will hide genuine changes while the two notices remain unexplained."
+          },
+          {
+            "grade": "best",
+            "text": "Close with the dispatch records and flag the newer notice as current.",
+            "why": "Both IDs were issued by dispatch. Marking the correction prevents confusion without blocking future updates."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The correction is from schedules@examp1e.example.",
+          "Dispatch denies the change and lists only the first message ID.",
+          "The correction requests a fresh login. The platform clock is fast."
+        ],
+        "lesson": "A near-match in the sender address warrants a check against the authoritative record.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Withdraw the correction and check who followed its login link.",
+            "why": "The sender and log disagree. Removing the imitation and checking exposure protects the original timetable."
+          },
+          {
+            "grade": "wrong",
+            "text": "Forward the correction to every driver.",
+            "why": "Dispatch cannot verify it. Forwarding spreads an untrusted login request."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Warn drivers to use the original timetable.",
+            "why": "The warning helps but leaves a login link in circulation. Identity will check recipients."
+          },
+          {
+            "grade": "wrong",
+            "text": "Trust whichever notice is newer.",
+            "why": "Arrival order cannot authenticate the sender. The unsupported correction remains active."
+          }
+        ]
+      }
+    ]
+  }
+]
