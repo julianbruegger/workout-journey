@@ -463,7 +463,7 @@ function App() {
     const loading=<main className="soc-loading" role="status">Loading Breach Press…</main>
     if(session==='checking') return loading
     return <Suspense fallback={loading}>
-      <Soc key={account.view??'demo'} workouts={workouts} live={!!live} demoTime={live?0:endTime} unavailable={unavailable}/>
+      <Soc key={account.view??'demo'} view={account.view} workouts={workouts} live={!!live} demoTime={live?0:endTime} unavailable={unavailable}/>
     </Suspense>
   }
   if(session==='checking') return <>

@@ -6,6 +6,18 @@ The [runtime](runtime.md) serves the [demo](interface.md) and checks database re
 
 ## Security operations simulator
 
+### Night watch
+
+**Built.** Opening Night watch uses the current Journey session. A signed-in client reads `GET /api/soc/workouts` with its current view header. The [route](../server/hevy/routes.ts) checks the session, refuses a stale view and reads only the imported local rows. It returns timestamps, combined volume and opaque matching codes. It sends no request to Hevy. The ordinary Journey account response stays unchanged.
+
+**Decisions.** A separate code per linked profile and per workout survives sign-out and subsequent sign-in. The [local save](../src/soc/watch/save.ts) stores matching codes, a connection instant, day-based ledger, incident and variant progress and station repair count. No exercise details, raw IDs, credentials or workout weights go in the save. The first open of Night watch in this browser establishes the credit cutoff. A new device or deliberate local reset starts a new game. Historical workouts count for the career and reference volume. The original station saves remain accessible and are never spent in the new economy. A failed import cannot replace a linked save with an empty demo.
+
+Storage events propagate changes between tabs. Before writing, check whether the previously read value is still current. This detects stale views, but simultaneous cross-process local storage writes are not atomic. Unreadable data stays intact and temporary play displays a warning.
+
+**Verification.** The [route test](../server/hevy/watch.test.ts) uses a synthetic in-memory database, two profiles and multiple sessions. [Browser fixtures](../scripts/soc/import.spec.ts) exercise duplicate, edited, missing and removed imports, retries, persistence and migration. The [source scan](../scripts/soc/read-only.test.mjs) checks direct network calls. Live Hevy remains untested.
+
+### Station cases
+
 **Built.** Hono serves the Breach Press title, tagline and description at `/soc`. The app runs its existing session check and loads the [control room](../src/soc/Soc.tsx) on demand. It reads workout history and the demo clock. A changed account view remounts the game. The [case catalog](../src/game/socFindings.ts) and [standby reports](../src/game/shift.ts) are fictional. The game has no target connection, scanner, account write or trip save.
 
 **Decisions.** Keep `narvik.soc.v1` for the ordered repair IDs and sample entries so earlier repairs count toward the six patches. The [model](../src/game/soc.ts) derives the open cases, patches and credit balance on each render. History corrections can reduce the balance without reopening completed work.

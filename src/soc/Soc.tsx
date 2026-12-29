@@ -25,7 +25,7 @@ function load() {
 }
 const narrow='(max-width: 780px)'
 type Panel='help'|'workouts'|'reset'|'patches'
-type Props={workouts:Workout[],live:boolean,demoTime:number,unavailable:boolean}
+type Props={view?:string,workouts:Workout[],live:boolean,demoTime:number,unavailable:boolean}
 
 function ActivityLog({actions,earned,answered,inspect}:{actions:Action[],earned:number,answered:number,inspect:(f:Finding)=>void}) {
   return <section className="soc-history">
@@ -53,14 +53,23 @@ function CaseList({rows,current,inspect,modal}:{rows:Finding[],current?:Finding,
 }
 
 export default function Soc(props:Props) {
-  const [watch,enter]=useState(()=>location.hash==='#watch')
+  const [watch,enter]=useState(()=>{
+    if(location.hash) return location.hash==='#watch'
+    try {return localStorage.getItem('narvik.soc.mode')==='watch'} catch {return false}
+  })
   useEffect(()=>{
     const change=()=>enter(location.hash==='#watch')
     window.addEventListener('hashchange',change)
     return ()=>window.removeEventListener('hashchange',change)
   },[])
+  useEffect(()=>{
+    try {
+      if(watch) localStorage.setItem('narvik.soc.mode','watch')
+      else if(location.hash==='#stations') localStorage.removeItem('narvik.soc.mode')
+    } catch { /* The desk will show its own storage warning. */ }
+  },[watch])
   return watch?<Suspense fallback={<main className="soc-loading" role="status">Opening the night watch…</main>}>
-    <WatchRoom exit={()=>{location.hash='stations'}}/>
+    <WatchRoom {...props} exit={()=>{location.hash='stations'}}/>
   </Suspense>:<Stations {...props}/>
 }
 

@@ -2,8 +2,17 @@
 
 Newest entry first. Never delete entries.
 
+## L-004 Use the installed parser API
+- Date, commit: 2026-12-29, package 3 imports
+- Trigger: Wrong assumption about the TypeScript tool.
+- What went wrong: The source scan could not read the compiler's ScriptTarget.
+- Cause (proven or suspected): Proven. The installed TypeScript 7 package default export provides version information, without the previous compiler API.
+- Fix: Parse TypeScript and TSX with Vite's existing parseSync export and verify parse results before inspecting calls.
+- Check: `scripts/soc/read-only.test.mjs`
+- Seen: 1
+
 ## L-003 Run frozen Journey comparisons in isolation
-- Date, commit: 2026-12-29, package 2 Mail Gateway
+- Date, commit: 2026-12-29, 6ef241c
 - Trigger: Previously green G7 timed out on desktop in a combined browser run.
 - What went wrong: Playwright could not capture the desktop image in five seconds. No pixel comparison completed for that image.
 - Cause (proven or suspected): Suspected rendering contention between two browser workers. The same build passed alone at both sizes.
@@ -12,7 +21,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-002 Check the actual width of answer text
-- Date, commit: 2026-12-29, package 2 Mail Gateway
+- Date, commit: 2026-12-29, 6ef241c
 - Trigger: The phone screenshot showed broken answers despite a document with no horizontal overflow.
 - What went wrong: The text ran down a 24 px column.
 - Cause (proven or suspected): Proven. A station-case selector for a letter badge also matched the entire answer in Night watch.

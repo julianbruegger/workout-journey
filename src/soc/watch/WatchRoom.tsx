@@ -1,31 +1,71 @@
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useMemo,useRef,useState} from 'react'
 import {ControlRoom} from '../ControlRoom.tsx'
 import {Pixel} from '../Pixel.tsx'
-import {advance,balance,civilDay,openIncident,respond,startWatch} from './engine.ts'
-import {assign,briefs,report,type Response,type Session} from './briefs.ts'
+import {advance,balance,openIncident,respond} from './engine.ts'
+import {assign,briefs,report,type Response} from './briefs.ts'
 import {Monitor,Debrief,type Receipt} from './Monitor.tsx'
+import type {Workout} from '../../game/engine.ts'
+import {assignOpen,validImport,type Import} from './save.ts'
+import {useSave} from './useSave.ts'
 import './watch.css'
 
-function training():Session {
-  const watch=startWatch(civilDay(new Date()),91)
-  const session={watch,counts:{},cases:{}}
-  assign(session,watch.open[0],briefs[0])
-  return session
+type Props = {workouts:Workout[],view?:string,live:boolean,unavailable:boolean,exit:()=>void}
+
+export default function WatchRoom({workouts,view,live,unavailable,exit}:Props) {
+  const [linked,link]=useState<Import>()
+  const [failed,fail]=useState(false)
+  const [retry,refresh]=useState(0)
+  const demo=useMemo(()=>({scope:'demo',lifts:live?[]:workouts.map((w,index)=>({
+    key:'trip-'+index,volume:w.legs+w.other,at:w.at,
+  }))}),[live,workouts])
+  useEffect(()=>{
+    if(!live||!view) return
+    const controller=new AbortController()
+    async function read() {
+      try {
+        const response=await fetch('/api/soc/workouts',{cache:'no-store',
+          headers:{'X-Journey-View':view!},signal:AbortSignal.any([controller.signal,AbortSignal.timeout(15000)])})
+        if(!response.ok) throw Error()
+        const data:unknown=await response.json()
+        if(!validImport(data)) throw Error()
+        if(!controller.signal.aborted) {link(data);fail(false)}
+      } catch {if(!controller.signal.aborted) fail(true)}
+    }
+    void read()
+    return ()=>controller.abort()
+  },[workouts,live,view,retry])
+  const feed=live?linked:demo
+  const warning=(failed||unavailable||(live&&!view))&&<div className="soc-warning" role="alert">
+    Workout import unavailable. Your save is intact.
+    <button className="bp-key" onClick={()=>live&&view&&!unavailable?refresh(n=>n+1):location.reload()}>Retry import</button>
+  </div>
+  if(!feed) return <div className="soc watch"><main>{warning||<p role="status">Reading workout credits…</p>}
+    <button onClick={exit}>Station cases</button></main></div>
+  return <Desk key={feed.scope} feed={feed} exit={exit} warning={warning}/>
 }
 
-export default function WatchRoom({exit}:{exit:()=>void}) {
-  const [session,set]=useState(training)
+function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.ReactNode}) {
+  const demo=feed.scope==='demo'
+  const {session,set,delivery,received,warning:storageWarning}=useSave(feed,demo?feed.lifts.length:0)
   const [active,inspect]=useState<number>()
   const [receipt,show]=useState<Receipt>()
   const [pet,setPet]=useState(false)
+  const [erase,confirmErase]=useState(false)
+  function clearWatches() {
+    try {
+      for(const key of Object.keys(localStorage)) {
+        if(key.startsWith('narvik.watch.v1.')||key==='narvik.soc.mode') localStorage.removeItem(key)
+      }
+      exit()
+    } catch {received('Storage is unavailable. Could not clear local saves.')}
+  }
   const screen=useRef<HTMLDivElement>(null)
   const desk=useRef<HTMLHeadingElement>(null)
   const mounted=useRef(false)
   const {watch:s}=session
   const incident=s.open.find(i=>i.id===active)
   const next=briefs[s.fixes%briefs.length]
-  const [delivery,received]=useState('')
-  const handover=delivery||(s.open.length ? report(session,s.open[0]).brief.summary+' Open a report to check the evidence.' :
+  const handover=s.leave?'On leave. The room will wait. A workout brings you back.':delivery||(s.open.length ? report(session,s.open[0]).brief.summary+' Open a report to check the evidence.' :
     'Mail is clear. We have '+balance(s)+' credits left. Cache wants his share.')
   useEffect(()=>{
     if(!mounted.current) {mounted.current=true;return}
@@ -37,23 +77,37 @@ export default function WatchRoom({exit}:{exit:()=>void}) {
     if(!incident) return
     const copy=structuredClone(session)
     if(!respond(copy.watch,incident.id,choice.grade)) return
+    assignOpen(copy)
+    if(!set(copy)) return
     received('')
     show({choice,lesson:report(session,incident).details.lesson,spent:balance(s)-balance(copy.watch),
       delta:copy.watch.health-s.health,follow:incident.target,
       continues:choice.grade!=='wrong'&&copy.watch.open.some(i=>i.id===active)})
-    set(copy)
   }
   function workout() {
     const copy=structuredClone(session)
     const day=s.day+Number(s.day===s.lastWorkout)
     advance(copy.watch,day,[{key:'demo-'+day,day,volume:100}])
-    for(const i of copy.watch.open) {
-      if(copy.cases[i.id]) continue
-      i.room='Mail Gateway'
-      assign(copy,i,next)
-    }
-    set(copy)
+    assignOpen(copy)
+    if(!set(copy)) return
     received('Demo workout delivered. +'+(balance(copy.watch)-balance(s))+' credits. '+copy.watch.open.length+' open.')
+  }
+  function toggleLeave() {
+    const copy=structuredClone(session)
+    copy.watch.leave=!s.leave
+    if(!set(copy)) return
+    inspect(undefined)
+    show(undefined)
+    received('')
+  }
+  function skip(days:number) {
+    const copy=structuredClone(session)
+    advance(copy.watch,s.day+days)
+    assignOpen(copy)
+    if(!set(copy)) return
+    inspect(undefined)
+    show(undefined)
+    received(days+' demo days later. '+copy.watch.open.length+' open.')
   }
   function nextCase() {
     received('')
@@ -61,8 +115,7 @@ export default function WatchRoom({exit}:{exit:()=>void}) {
     const i=openIncident(copy.watch,next.severity,'routine',next.room)
     if(!i) return
     assign(copy,i,next)
-    set(copy)
-    inspect(i.id)
+    if(set(copy)) inspect(i.id)
   }
   return <div className="soc watch">
     <header>
@@ -73,19 +126,40 @@ export default function WatchRoom({exit}:{exit:()=>void}) {
     <main>
       <ControlRoom secured={[!s.open.length]} mood={pet?'cat':receipt&&receipt.choice.grade!=='wrong'?'fixed':'watch'} pet={()=>setPet(!pet)}/>
       <div className="bp-dialogue"><b><Pixel name="phone"/>Pip</b><span role="status">{pet?'That’s Cache. He handles mouse incidents.':handover}</span></div>
+      {warning}
+      {storageWarning&&<p className="soc-warning" role="alert">{storageWarning}</p>}
       <div className="watch-bars">
         <div><Pixel name="bolt"/>{balance(s)} credits</div>
         <div><span className="watch-meter" aria-hidden="true">{Array.from({length:10},(_,n)=><i key={n} data-lit={s.health>n*10}/>)}</span>Health {s.health}</div>
-        <button className="bp-key" onClick={workout}>Log demo workout</button>
+        <button onClick={toggleLeave}>{s.leave?'End leave':'Take leave'}</button>
+        {demo&&<button className="bp-key" onClick={workout}>Log demo workout</button>}
       </div>
       <div className="watch-desk" data-reading={!!(receipt||incident)}>
         <section aria-labelledby="watch-desk">
-          <h1 id="watch-desk" ref={desk} tabIndex={-1}>Night watch <span>Demo</span></h1>
-          {s.open.map(i=><button key={i.id} className="watch-slip" data-level={i.level} aria-current={i.id===active||undefined} onClick={()=>{inspect(i.id);show(undefined)}}>
+          <h1 id="watch-desk" ref={desk} tabIndex={-1}>Night watch <span>{demo?'Demo':'Hevy'}</span></h1>
+          {s.leave?<div className="watch-quiet">Reports and health are paused.</div>:s.open.map(i=><button key={i.id} className="watch-slip" data-level={i.level} aria-current={i.id===active||undefined} onClick={()=>{inspect(i.id);show(undefined)}}>
             <Pixel name="inbox"/><span><small>{i.room} · {i.level}</small>{report(session,i).brief.title}</span><Pixel name="right"/>
           </button>)}
-          {!s.open.length&&!receipt&&<div className="watch-quiet"><h2>All clear</h2><p>{s.fixes} resolved this shift.</p>
-            <button className="bp-key" onClick={()=>{show(undefined);nextCase()}}>Next report <Pixel name="right"/></button>
+          {!s.leave&&!s.open.length&&!receipt&&<div className="watch-quiet"><h2>All clear</h2><p>{s.fixes} resolved this shift.</p>
+            {demo&&<button className="bp-key" onClick={()=>{show(undefined);nextCase()}}>Next report <Pixel name="right"/></button>}
+          </div>}
+          <details className="watch-log">
+            <summary>Shift log · {s.fixes} resolved</summary>
+            <p>{session.trainingCases} station repairs carried over · {Object.keys(s.seen).length} workouts seen</p>
+            <p>Only new workouts earn credits. One per day, with the last eight weeks as your reference.</p>
+            <ol>{s.ledger.toReversed().map((item,index)=><li key={index}>
+              <span>Day {item.day-s.started+1} · {item.kind} {item.room}</span>
+              <strong>{item.amount>0?'+':''}{item.amount}</strong>
+            </li>)}</ol>
+            {erase?<div>
+              <p>Erase all Night watch saves on this browser, including other profiles? Station cases and Journey stay intact.</p>
+              <button onClick={()=>confirmErase(false)}>Cancel</button>
+              <button className="bp-key" onClick={clearWatches}>Confirm erase</button>
+            </div>:<button onClick={()=>confirmErase(true)}>Erase Night watch saves</button>}
+          </details>
+          {demo&&<div className="watch-skip">
+            <button onClick={()=>skip(1)}>Skip a day</button>
+            <button onClick={()=>skip(7)}>Skip a week</button>
           </div>}
         </section>
         <div className="watch-screen" ref={screen} tabIndex={-1}>
@@ -97,6 +171,6 @@ export default function WatchRoom({exit}:{exit:()=>void}) {
         </div>
       </div>
     </main>
-    <footer>Simulation · No changes to Journey or Hevy.</footer>
+    <footer>Simulation · No changes to Journey or Hevy. Saves stay in this browser.</footer>
   </div>
 }
