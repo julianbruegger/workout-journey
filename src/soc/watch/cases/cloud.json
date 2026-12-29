@@ -82,7 +82,7 @@
     "variants": [
       {
         "evidence": [
-          "A signed change authorises a one-off conversion with a fixed spend ceiling.",
+          "A signed change authorises a one-off conversion. The scheduler enforces its spending cap separately from budget alerts.",
           "The owner confirms the job ID. It is below the ceiling and scheduled to end in ten minutes.",
           "The billing contact has a new email signature."
         ],
@@ -91,12 +91,12 @@
           {
             "grade": "best",
             "text": "Close with the job ID and monitor the approved ceiling.",
-            "why": "The signed request and owner confirm the cost. Monitoring the ceiling keeps the exception bounded."
+            "why": "The owner confirmed the approved job. The scheduler limits its cost. Watch for completion within that limit."
           },
           {
             "grade": "wrong",
             "text": "Raise the budget and turn off notices until morning.",
-            "why": "Removing the limit invalidates the approval conditions."
+            "why": "Budget alerts warn about spending. Silencing them hides changes and leaves the scheduler’s cap in place."
           },
           {
             "grade": "wrong",
@@ -114,7 +114,7 @@
       {
         "evidence": [
           "The owner denies launching the job. It is still scaling.",
-          "An unfamiliar session created the job under a retired role. No conversion is scheduled.",
+          "An unfamiliar session created the job under a retired role and is still active. No conversion is scheduled.",
           "The billing contact has a new email signature."
         ],
         "lesson": "An unexplained running workload needs containment and an identity review as well as a cost alert.",
@@ -127,7 +127,7 @@
           {
             "grade": "wrong",
             "text": "Raise the budget and turn off notices until morning.",
-            "why": "A larger limit increases possible loss and silence obscures further activity."
+            "why": "Changing notifications lets the job and the session continue without a timely spending warning."
           },
           {
             "grade": "best",
@@ -186,7 +186,7 @@
       {
         "evidence": [
           "The alerts have different delivery IDs. The first recipient is correct.",
-          "The second invoice went to a different customer. A new routing rule is still active.",
+          "The trace shows a new routing rule sent a copy to a different customer. That rule is still active.",
           "The PDF uses a new typeface."
         ],
         "lesson": "Check recipients as well as message counts. A second copy sent to the wrong address is a disclosure.",

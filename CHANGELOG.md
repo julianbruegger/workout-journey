@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Night watch now quotes a repair within budget, explains overnight damage and marks the selected response in forced colours. Corrected evidence in 17 variants and separated the blind questions from technical references.
+
 - Added `npm run soc:verify` and `npm run soc:done` for local release checks. Run `npm ci` to install the pinned linter. Night watch now caches scenery, railway cars and character poses for smoother animation.
 
 - Added the Night watch equipment shelf and career wall. Buy 12 visible items, earn eight ranks through decisions and collect 20 permanent pins, including two for recovery.

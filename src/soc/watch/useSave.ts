@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {changes,type Update} from './handover.ts'
 import {civilDay} from './engine.ts'
 import {fresh,parseSave,saveKey,sync,type Import,type Save} from './save.ts'
 
@@ -21,7 +22,7 @@ export function useSave(feed:Import,demoStart:number) {
   const key=saveKey(feed.scope)
   const [state,update]=useState(()=>load(key,demoStart))
   const current=useRef(state)
-  const [delivery,received]=useState('')
+  const [delivery,received]=useState<Update>()
   function publish(next:typeof state) {
     current.current=next
     update(next)
@@ -33,7 +34,7 @@ export function useSave(feed:Import,demoStart:number) {
       try {
         if(localStorage.getItem(key)!==raw) {
           publish(load(key,demoStart))
-          received('Another tab changed this shift. Review the new state and try again.')
+          received({external:true,text:'Another tab changed this shift. Review the new state and try again.'})
           return false
         }
         const text=JSON.stringify(session)
@@ -46,14 +47,16 @@ export function useSave(feed:Import,demoStart:number) {
   }
   useEffect(()=>{
     function refresh() {
-      const copy=structuredClone(current.current.session)
-      const message=sync(copy,civilDay(new Date()),feed)
+      const before=current.current.session
+      const copy=structuredClone(before)
+      sync(copy,civilDay(new Date()),feed)
+      const message=changes(before.watch,copy.watch)
       if(set(copy)&&message) received(message)
     }
     function storage(e:StorageEvent) {
       if(e.key!==key&&e.key!==null) return
       publish(load(key,demoStart))
-      received('Shift updated in another tab.')
+      received({external:true,text:'Shift updated in another tab.'})
     }
     refresh()
     window.addEventListener('storage',storage)

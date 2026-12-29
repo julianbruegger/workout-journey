@@ -15,10 +15,10 @@ try {
   const dir=root+'reviews/'
   const files=existsSync(dir)?readdirSync(dir).sort():[]
   const reports=files.filter(f=>/^\d+\.md$/.test(f)).map(f=>({id:f.slice(0,-3),text:read(dir+f)}))
-  missing.push(...reviewGaps(reports,read(root+'REVIEWS.md'),read('docs/LESSONS_LOG.md')))
+  const content=files.filter(f=>/^content-\d+\.md$/.test(f)).map(f=>({id:f.slice(0,-3),text:read(dir+f)}))
+  missing.push(...reviewGaps(reports,read(root+'REVIEWS.md'),read('docs/LESSONS_LOG.md'),content))
   const {catalog}=await import('../../src/soc/watch/briefs.ts')
-  const blind=files.filter(f=>/^content-\d+\.md$/.test(f)).at(-1)
-  missing.push(...contentGaps(catalog,blind?read(dir+blind):''))
+  missing.push(...contentGaps(catalog,content.at(-1)?.text??''))
   missing.push(...projectGaps(read(root+'PROGRESS.md'),read(root+'MORNING_REPORT.md')))
   const verification=JSON.parse(read('test-results/watch-verify/result.json')||'{}')
   if(!verification.complete||verification.source!==sourceId()||verification.commit!==head||

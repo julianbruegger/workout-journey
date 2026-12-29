@@ -2,8 +2,80 @@
 
 Newest entry first. Never delete entries.
 
+## L-017 Keep a control’s description outside its label
+- Date, commit: 2026-12-29, round 1 repairs
+- Trigger: Both evidence views failed their previously green accessibility scan after adding the next-day warning.
+- What went wrong: The button’s visible text included the warning while its programmatic name omitted it.
+- Cause (proven or suspected): Proven. The fixed aria-label overrode the extra visible child text.
+- Fix: Place the warning beside the button and reference it with aria-describedby. Use the visible button text as its name.
+- Check: `scripts/soc/watch.spec.ts` runs Axe at both sizes and `scripts/soc/play.spec.ts` checks the actual description.
+- Seen: 1
+
+## L-016 Keep the selected response and confirmation visible
+- Date, commit: 2026-12-29, round 1 repairs
+- Trigger: P2 R01-F4 and R01-F5
+- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label.
+- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge.
+- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text.
+- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen.
+- Seen: 1
+
+## L-015 Explain advancing the demo clock before spending a day
+- Date, commit: 2026-12-29, round 1 repairs
+- Trigger: P2 R01-F3 and the related wording in R01-F6
+- What went wrong: The second workout advanced time silently. A day's incident damage looked like a penalty for lifting.
+- Cause (proven or suspected): Proven. The demo reported only the deposit and report count.
+- Fix: Name the next-day action, the current day and the cause of health loss. Distinguish a single workout in the log.
+- Check: `scripts/soc/play.spec.ts` verifies two deposits with an open report.
+- Seen: 1
+
+## L-014 Recalculate spending advice after every purchase
+- Date, commit: 2026-12-29, round 1 repairs
+- Trigger: P1 R01-F1 and P2 R01-F2
+- What went wrong: Pip offered a repair at zero balance and implied that all five expensive repairs could be funded at once.
+- Cause (proven or suspected): Proven. The saved announcement included a stale count of individually affordable reports. Priority ignored credit availability.
+- Fix: Keep past changes separate from the current repair advice. Quote the highest-priority affordable price or the smallest shortfall.
+- Check: `src/game/watchHandover.test.ts` covers partial budgets. `scripts/soc/play.spec.ts` spends the entire balance and confirms evidence is still free.
+- Seen: 1
+
+## L-013 Match defensive claims to the evidence actually shown
+- Date, commit: 2026-12-29, first content corrections
+- Trigger: P2 C01-F2, C01-F3, C01-F4, C01-F5, C01-F8 and C01-F9. Related details C01-F6, C01-F7 and C01-F10.
+- What went wrong: Several debriefs implied capabilities, counts, enforcement or causal links beyond the supplied facts.
+- Cause (proven or suspected): Proven. The first source audit found gaps even though all blind decisions matched the key.
+- Fix: Align the event counts and effective scope, spell out relevant capabilities and distinguish observed events from inferences. Review technical statements separately from the evidence-only exercise.
+- Check: `scripts/soc/content.ts` produces the ungraded claims. `scripts/soc/readiness.mjs` requires current catalog evidence for every variant and checks finding triggers from both reviews.
+- Seen: 1
+
+## L-012 Scope technique references to each variant
+- Date, commit: 2026-12-29, first content corrections
+- Trigger: P2 C01-F1 and a new check that detected a verified notice missing its benign marker.
+- What went wrong: A shared topic-level reference could either omit a technique or assign it to a verified benign event.
+- Cause (proven or suspected): Proven. The original structure had a single mapping for two different sets of evidence.
+- Fix: Allow an explicit variant mapping, including an empty one. Withhold mappings until after the blind choices.
+- Check: `scripts/soc/content.ts` checks benign variants, mail links and the separation of the two exports.
+- Seen: 1
+
+## L-011 Verify sources before declaring the content ready
+- Date, commit: 2026-12-29, first independent review
+- Trigger: Direct requests for official technique and certificate pages were denied. Three suggested mobile-device documentation paths and a later optional mail reference returned 404.
+- What went wrong: A known publication or product name was insufficient to establish the specific technical claims.
+- Cause (proven or suspected): Proven HTTP 403 and 404 responses. The hosts' reasons for denying access are unknown.
+- Fix: Use published official structured records or official implementation documentation. Keep unresolved claims open.
+- Check: `scripts/soc/readiness.mjs` requires an independent source verdict for each variant of the current catalog.
+- Seen: 2
+
+## L-010 A working WebGL context does not guarantee a timely first frame
+- Date, commit: 2026-12-29, 0c24952
+- Trigger: G1 missed the same 3D deadline on three attempts.
+- What went wrong: Beat Berta still displayed the illustrated view when its graphics-loss test required 3D.
+- Cause (proven or suspected): Suspected software-rendering latency. The alternate shell supported WebGL 2 but still missed the deadline with one worker.
+- Fix: Unresolved. Record the blocker and leave the Journey implementation and assertion intact.
+- Check: `tests/berta.spec.ts` still runs in every `soc:verify`.
+- Seen: 1
+
 ## L-009 Preserve the browser path in fixture overrides
-- Date, commit: 2026-12-29, package 7 verification
+- Date, commit: 2026-12-29, 0c24952
 - Trigger: Three enlarged-text browser launches failed and the official headless shell download was denied.
 - What went wrong: The tests looked in an empty default browser cache even though system Chromium was available.
 - Cause (proven or suspected): Proven. The fixture replaced the configured launch options, discarding the installed executable path. The download host returned HTTP 403.
@@ -12,7 +84,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-008 Forward every canvas overload in the frame probe
-- Date, commit: 2026-12-29, package 7 verification
+- Date, commit: 2026-12-29, 0c24952
 - Trigger: The type check rejected a new measurement wrapper that ran successfully in Chromium.
 - What went wrong: The wrapper’s argument tuple required nine parameters even for a three-parameter canvas call.
 - Cause (proven or suspected): Proven. TypeScript Parameters picked the last drawImage overload.
@@ -21,7 +93,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-007 Cache static artwork between character frames
-- Date, commit: 2026-12-29, package 7 verification
+- Date, commit: 2026-12-29, 0c24952
 - Trigger: The first production speed measurement returned 41.64 fps.
 - What went wrong: Stepped character frames repeatedly painted the whole city and desk.
 - Cause (proven or suspected): Suspected excessive canvas work. A repeat measurement after caching showed a median of 55.03 fps.

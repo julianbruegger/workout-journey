@@ -10,8 +10,18 @@ Each reviewer owns a numbered file in `reviews/`. The reviewer plays the built g
 
 ## Content evidence
 
-The independent checker sees the ungraded export without access to the source cases. It records all choices before the technical review. The latest `reviews/content-NN.md` must identify the catalog digest and include one row per variant, with the variant ID, chosen letter A–D, verdict and source evidence. A source review must say `Official sources: checked` only after checking the actual claims and techniques. A disagreement or missing source remains open until independently resolved.
+The independent checker sees the ungraded export without access to the source cases. It records all choices before the technical review. Every file includes a `## Findings` section and uses C-prefixed IDs for content findings. The latest `reviews/content-NN.md` must identify the catalog digest and include one row per variant, with the variant ID, chosen letter A–D, verdict and source evidence. A source review must say `Official sources: checked` only after checking the actual claims and techniques. A disagreement or missing source remains open until independently resolved.
 
 ## Rounds
 
-Pending the first combined run.
+### Round 1
+
+[Review 01](reviews/01.md) played the production bundle at `0c24952`. The total was **40/45**, mean **4.44**. One P1, four P2s and one P3.
+
+| Return | Decisions | Learning | World | Pixel art | Progress | Fairness | Humour | Mobile |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 4 | 5 | 5 | 5 | 5 | 4 | 5 | 4 |
+
+Return was weakest. Replaced the count with a currently affordable repair or a shortfall. Added report prices, advance notice of demo time changes and the reason for lost health. Marked selected answers in forced colours, brought the action into view on a phone and fixed the single-workout wording. The next round needs a new reviewer.
+
+Opened all 37 game screenshots from the verification run on `0c24952`, including both sizes of the equipment shelf, career wall, return states and investigation, plus all nine major story stages. The 30-day desk offered five High repairs as affordable when only one fit the balance. The first [blind check](reviews/content-01.md) matched the key on 66 of 66 choices before the source audit. The checker then flagged 17 variants. Updated the evidence, explanations and variant-specific mappings for all ten findings. The [fresh check](reviews/content-02.md) used separate ungraded questions and technical claims. All 66 choices matched again. All 66 source verdicts passed, including 330 statements and 13 technique labels.

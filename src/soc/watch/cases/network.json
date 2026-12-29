@@ -54,7 +54,7 @@
           {
             "grade": "wrong",
             "text": "Remove the expired permit and verify separation.",
-            "why": "There is no matching permit. Changing the working boundary can introduce a new gap."
+            "why": "The logs show denials. No expired permit was identified. An unverified change could introduce a new gap."
           },
           {
             "grade": "best",
@@ -83,8 +83,8 @@
       {
         "evidence": [
           "Approval covers 22:00 to midnight for the clock server only.",
-          "It is 23:15. Only the clock server received traffic from the registered device.",
-          "A separate ticket concerns paper supplies."
+          "It is 23:15. The registered device contacted only the clock server.",
+          "Effective access permits only the clock server. A separate ticket concerns paper supplies."
         ],
         "lesson": "Check the permitted window and actual destination before ending a maintenance session.",
         "responses": [

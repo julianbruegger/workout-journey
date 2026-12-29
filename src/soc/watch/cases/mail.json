@@ -141,7 +141,8 @@
             "why": "Friday’s expiry and unrelated changes would both go unchecked."
           }
         ],
-        "falsePositive": true
+        "falsePositive": true,
+        "technique": null
       }
     ]
   },
@@ -260,7 +261,7 @@
         "evidence": [
           "The correction is from schedules@examp1e.example.",
           "Dispatch denies the change and lists only the first message ID.",
-          "The correction requests a fresh login. The platform clock is fast."
+          "The correction links to an unfamiliar sign-in page. The platform clock is fast."
         ],
         "lesson": "A near-match in the sender address warrants a check against the authoritative record.",
         "responses": [
@@ -284,7 +285,8 @@
             "text": "Trust whichever notice is newer.",
             "why": "Arrival order cannot authenticate the sender. The unsupported correction remains active."
           }
-        ]
+        ],
+        "technique": "T1566.002"
       }
     ]
   }

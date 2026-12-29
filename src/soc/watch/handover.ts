@@ -1,0 +1,57 @@
+import {balance,cost,type Incident,type Watch} from './engine.ts'
+import {rules} from './rules.ts'
+import {report,type Session} from './briefs.ts'
+
+const plural=(n:number,word:string)=>n+' '+word+(n===1?'':'s')
+export type Update={text:string,parcel?:boolean,external?:boolean}
+
+// Describe what changed once. Recalculate what the player can afford on
+// every render, including when a shelf purchase changes the available cash.
+export function changes(before:Watch,after:Watch):Update|undefined {
+  const days=after.day-before.day
+  const paid=after.ledger.slice(before.ledger.length).filter(t=>t.kind==='full'||t.kind==='reduced')
+  const credits=paid.reduce((n,t)=>n+t.amount,0)
+  const crew=after.helped-before.helped
+  const fresh=after.open.filter(i=>i.id>before.serial)
+  const escalated=after.open.filter(i=>before.open.some(old=>old.id===i.id&&rules.loss[old.level]<rules.loss[i.level]))
+  const health=after.health-before.health
+  const text=[
+    days?plural(days,'day')+' later.':'',
+    paid.length?plural(paid.length,'workout')+' delivered +'+credits+' credits.':'',
+    after.comebacks>before.comebacks?'Welcome back.':'',
+    crew?'Crew cleared '+crew+'.':'',
+    fresh.length?plural(fresh.length,'new report')+'.':'',
+    escalated.length===1?escalated[0].room+' rose to '+escalated[0].level+'.':
+      escalated.length?plural(escalated.length,'report')+' escalated.':'',
+    health?'Health '+(health>0?'+'+health+'.':'−'+Math.abs(health)+' from open reports.'):'',
+  ].filter(Boolean).join(' ')
+  if(text) return {text,parcel:paid.length>0}
+}
+
+export const byUrgency=(a:Incident,b:Incident)=>rules.loss[b.level]-rules.loss[a.level]||a.id-b.id
+
+export function handover(session:Session,queue:Incident[],update?:Update) {
+  const s=session.watch
+  if(s.leave) return 'On leave. The room will wait. A workout brings you back.'
+  const cash=balance(s)
+  const lead=queue.find(i=>cost(i)<=cash)??queue.toSorted((a,b)=>cost(a)-cost(b))[0]
+  const timeline=update?.text?update.text+' ':''
+  if(!lead) return timeline+'All clear. '+cash+' credits left. Cache wants his share.'
+  const major=queue.find(i=>i.level==='Major')
+  const alert=major?'Major alert at '+major.room+'. ':''
+  const hook=!timeline&&!alert?report(session,lead).brief.summary+' ':''
+  const price=cost(lead)
+  const job=lead.level==='Major'?'Stage '+lead.stage:lead.room+' fix'
+  const cue=price<=cash?job+' costs '+price+' credits.':
+    'Read for free. '+job+' needs '+(price-cash)+' more credits.'
+  return timeline+alert+hook+(!timeline&&price<=cash?'Read for free. ':'')+cue
+}
+
+export function timing(s:Watch,i:Incident) {
+  if(i.level==='Major') return 'Each stage costs '+cost(i)+' credits. An open major costs '+rules.loss.Major+' health per day.'
+  const high=i.level==='High'
+  const delay=(high?rules.highSpread:rules.escalate)-(s.duty-i.since)
+  const effect=i.spread?'Spread triggered for '+i.target+'.':
+    (high?'Spreads to '+i.target:'Rises to '+(i.level==='Low'?'Medium':'High'))+' in '+plural(delay,'day')+'.'
+  return effect+' Daily loss '+rules.loss[i.level]+' health. All routine reports together cost at most '+rules.routineCap+'.'
+}

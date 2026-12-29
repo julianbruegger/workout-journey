@@ -7,7 +7,7 @@
     "title": "Paper Lantern · The invitation",
     "severity": "Major",
     "summary": "A fake shift-swap invitation is circulating among train crews.",
-    "technique": null,
+    "technique": "T1566.002",
     "variants": [
       {
         "evidence": [
@@ -35,14 +35,14 @@
           {
             "text": "Pull delivered copies and identify recipients.",
             "grade": "best",
-            "why": "All 60 copies reached inboxes. Removing them and tracing readers helps Identity assess exposure."
+            "why": "Remove the 60 delivered copies. Give Identity the recipient list so they can check for clicks and approvals."
           }
         ]
       },
       {
         "evidence": [
           "All 60 copies remain in a held queue. No copies were delivered.",
-          "The real duty office denies the notice. Automatic release is due in two minutes.",
+          "The duty office denies the notice. Its link asks for account access. Automatic release is due in two minutes.",
           "The canteen menu uses the same lantern logo."
         ],
         "lesson": "Hold a suspicious campaign before delivery. Preserve a sample for the team checking accounts.",
@@ -60,7 +60,7 @@
           {
             "text": "Allow the mail because the logo matches.",
             "grade": "wrong",
-            "why": "Release would distribute a denied invitation to 60 people."
+            "why": "Release would distribute 60 copies of the imitation invitation."
           },
           {
             "text": "Pull delivered copies and identify recipients.",
@@ -130,9 +130,9 @@
             "why": "A familiar label could encourage approval of an unknown app."
           },
           {
-            "text": "Block the app during a cloud access review.",
+            "text": "Pause Lantern sign-in outside the consent queue.",
             "grade": "acceptable",
-            "why": "A block prevents access for now. Cloud staff still have to close the request."
+            "why": "The pause limits use for now. Cloud staff still need to reject the pending request in the consent queue."
           },
           {
             "text": "Reject pending consent and look for similar requests.",

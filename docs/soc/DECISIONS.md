@@ -33,6 +33,10 @@ The enlarged-text fixture supplied its own launch options, which discarded the c
 
 ## Independent evidence
 
+Grade the independent answers only after the checker records them. Use two exports. The first contains only titles, locations, summaries, clues and unmarked choices. The second groups the explanations, lesson and technique by variant without option letters or grades. A per-variant mapping can clear a topic’s default technique when a report is benign. Only display a mapping after completing the response. The check for mail links exposed a verified revision that lacked a benign marker. The corrected case now explicitly records closure with evidence.
+
+Pip reports past changes separately from current purchasing power. Choose one affordable action by severity and age. If nothing is affordable, quote the smallest shortfall. A shelf purchase changes the advice without replaying the workout. Phone selection scrolls only enough to reveal the confirmation when the selected option will stay visible. This avoids covering evidence with a fixed toolbar.
+
 The public ATT&CK HTML page rejected requests from this environment. The checker can instead read the unmodified entries for the five referenced IDs from the [official MITRE Enterprise STIX data](https://github.com/mitre-attack/attack-stix-data/tree/master/enterprise-attack) and the [NIST SP 800-53 Rev. 5.2.0 controls](https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-53/rev5/json). Keep public source downloads outside the repository. Missing or ambiguous evidence stays open.
 
 ## Connection and migration

@@ -11,29 +11,30 @@ Branch `night/breach-press`. Local clock UTC.
 - Package 5 started 2026-12-29 22:08 UTC. Active lesson rules: none.
 - Package 6 started 2026-12-29 22:21 UTC. Active lesson rules: none.
 - Package 7 and review round 1 started 2026-12-29 22:27 UTC. Active lesson rules: none.
+- Review round 2 starts 2026-12-29 23:48 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
 - Package 0. Audited the existing game and captured both views at both sizes. See [audit](AUDIT.md).
 - Package 1. Added the calendar, ledger, incident rules and five-profile simulation.
-
 - Package 2. Added a playable Night watch loop with four Mail Gateway scenarios.
-
 - Package 3. Added local profile saves, carryover of station repair counts, synthetic demo, leave and authenticated reads of local imports.
-
 - Package 4. Completed the six-room catalog, three staged stories and unmarked export.
-
 - Package 5. Rendered, inspected and corrected the [sprite sheet](sprites.png) before use. Added the lift, room states, weather, 60 radio lines and 12 events.
-
 - Package 6. Added 12 visible upgrades, eight ranks and 20 permanent pins. Rendered, inspected and corrected the equipment sheet before use.
+- Package 7. [Round 1](REVIEWS.md#round-1) corrected all six gameplay findings and completed the independent source check.
 
 ## Next
-- Package 7. Run the combined gates, inspect both viewports, obtain independent reviews, address the findings and write the morning report.
+- Run the combined gates on the repairs, inspect both viewports, get a fresh independent review, continue polish and write the morning report.
 
 ## Blocked
-- None.
+- Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
+- G1. The existing Beat Berta graphics-loss test at `tests/berta.spec.ts:203` still showed its illustrated view at the five-second 3D deadline. The default two-worker run, an isolated one-worker rerun and the one-worker Chromium 158 headless run all failed. Stop repair attempts under rule 8. Keep the check in every combined run. No change to Journey, its timeouts or the assertion.
 
 ## Last gates
+- Round 1 repairs. G5, lint, types, production build, 27 focused Node tests and 26 of 28 browser checks passed. Two accessibility checks flagged the new next-day label. After correcting it, all ten return and investigation checks passed at both sizes.
+- G5 passed the revised catalog. The [fresh blind audit](reviews/content-02.md) passed all 66 variants. All 66 choices matched, with 330 statements and 13 technique labels checked.
+- Round 1 recheck on `0c24952`. G2 through G8 passed, including exact Journey screenshots and G8 medians of 2.261 s and 57.68 fps. G1 is blocked. The existing suite finished with 195 passing and one failure, Beat Berta. No skips.
 - Round 1 repairs. Both G7 images match after verifying scene readiness. A targeted one-worker rerun passed 9 of the 15 remaining tests including reflow. Six legacy tests still timed out. Next attempt uses the Linux headless shell for the existing suite.
 - Round 1 first combined run. G1 failed in the existing Chromium suite (181 passed, 12 timeouts and three browser launch failures). G2 to G6 passed. G7 phone passed. Desktop capture timed out before comparing pixels. G8 passed at 2.795 s and 56.35 fps. All 330 Node tests passed. G3 and G5 also passed.
 - Package 6 build, type checks, 20 focused Node tests and 14 Chromium tests passed. G3 with equipment passed all five profiles, including completion in week 32 at three workouts per week. One deterministic player also reached all ranks and all pins.

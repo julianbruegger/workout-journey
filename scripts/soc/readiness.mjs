@@ -6,6 +6,12 @@ function section(md,label) {
   return md.split('## '+label+'\n')[1]?.split('\n## ')[0].trim()
 }
 
+function findingIds(findings) {
+  const lines=(findings??'').split('\n').filter(line=>/^\s*[-*]\s+P[12]\b/.test(line))
+  const issues=lines.map(line=>line.match(/^- P[12] ([RC]\d+-F\d+)\b/)?.[1]).filter(Boolean)
+  return {issues,complete:!!findings&&issues.length===lines.length&&new Set(issues).size===issues.length}
+}
+
 export function reviewStatus({id,text}) {
   const scores=rows(section(text,'Scores')??'')
   const values=lines.map(line=>{
@@ -17,13 +23,13 @@ export function reviewStatus({id,text}) {
   const repeated=section(text,'Repeat check')
   const reviewer=text.match(/^Reviewer: (\S+)/m)?.[1]
   const mean=values.reduce((n,v)=>n+v,0)/lines.length
-  const issues=[...(findings??'').matchAll(/^- (P[12]) (R\d+-F\d+)\b/gm)].map(m=>m[2])
+  const {issues,complete}=findingIds(findings)
   return {id,reviewer,mean,values,issues,clear:!!reviewer&&!!repeated&&!!findings&&!/\bP[12]\b/.test(findings),
     scored:Math.min(...values)>=4&&mean>=4.5,
-    complete:!!findings&&issues.length===((findings??'').match(/^- P[12]\b/gm)??[]).length}
+    complete}
 }
 
-export function reviewGaps(reports,index,lessons) {
+export function reviewGaps(reports,index,lessons,contentReports=[]) {
   const missing=[]
   const reviews=reports.map(reviewStatus)
   const last=reviews.slice(-2)
@@ -31,7 +37,8 @@ export function reviewGaps(reports,index,lessons) {
     missing.push('Two consecutive independent reviews without P1 or P2 findings')
   if(last.length!==2||!last.every(r=>r.scored)) missing.push('Two reviews with all scores ≥4 and means ≥4.5')
   const log=lessons.replace(/```[\s\S]*?```/g,'')
-  for(const item of reviews) {
+  const independent=contentReports.map(({id,text})=>({id,...findingIds(section(text,'Findings'))}))
+  for(const item of [...reviews,...independent]) {
     if(!index.includes('(reviews/'+item.id+'.md)')||!item.complete) missing.push('Review record '+item.id)
     for(const code of item.issues) {
       if(!log.split('\n').some(line=>line.startsWith('- Trigger:')&&line.split(/[^\w-]+/).includes(code)))

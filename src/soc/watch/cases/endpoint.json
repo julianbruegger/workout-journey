@@ -154,7 +154,7 @@
       {
         "evidence": [
           "The tablet was last seen on a departing train. Its screen lock was disabled.",
-          "Device management still reaches it. Dispatch sessions are active.",
+          "Dispatch sessions are active. Management can force a remote lock and confirm its status.",
           "A charger was found in the cabinet."
         ],
         "lesson": "For missing devices, limit both local access and access through existing sessions.",
@@ -172,7 +172,7 @@
           {
             "grade": "best",
             "text": "Lock it remotely and revoke dispatch sessions.",
-            "why": "The unlocked device and active sessions need immediate containment while crews trace the tablet."
+            "why": "Verify that the forced lock took effect. Revoking active sessions also protects dispatch while crews trace the missing tablet."
           },
           {
             "grade": "wrong",

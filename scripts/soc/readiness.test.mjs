@@ -37,3 +37,15 @@ test('only documented access gaps may remain and a report is mandatory',()=>{
   assert.ok(projectGaps(progress.replace('None.','More work'),'Hand-off').length)
   assert.ok(projectGaps(progress,'').length)
 })
+
+test('lesson triggers include blind reviewers and reject duplicate or missing finding IDs',()=>{
+  const reviews=[make('01','first'),make('02','second')]
+  const audit=[{id:'content-01',text:'## Findings\n- P2 C01-F1 Ambiguous\n## Repeat check\nCompared.'}]
+  const index=links+' [Audit](reviews/content-01.md)'
+  const linked=log.replace('R01-F1','R01-F1 C01-F1')
+  assert.deepEqual(reviewGaps(reviews,index,linked,audit),[])
+  assert.deepEqual(reviewGaps(reviews,index,log,audit),['Lesson trigger C01-F1'])
+  assert.deepEqual(reviewGaps(reviews,links,linked,audit),['Review record content-01'])
+  for(const defect of ['- P1 Missing ID','- P2 R01-F1 Issue\n- P2 R01-F1 Again','* P1 Wrong format'])
+    assert.equal(reviewGaps([make('00','early',5,defect),...reviews],index+' [Early](reviews/00.md)',linked,audit).length,1)
+})

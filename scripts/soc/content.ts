@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {isIPv4} from 'node:net'
-import {briefs,catalog,majors,type Brief} from '../../src/soc/watch/briefs.ts'
+import {briefs,catalog,majors,technique,techniqueNames,type Brief} from '../../src/soc/watch/briefs.ts'
 import {connections,rooms,rules} from '../../src/soc/watch/rules.ts'
 
 function fictional(text:string) {
@@ -32,6 +32,13 @@ function schema(b:Brief) {
     assert.ok(v.evidence.length>=3&&v.evidence.length<=5,b.id)
     assert.equal(new Set(v.evidence).size,v.evidence.length)
     v.evidence.forEach(prose)
+    const mapping=technique(b,v)
+    if(mapping!==null) assert.match(mapping,/^T\d{4}(?:\.\d{3})?$/)
+    if(mapping!==null) assert.ok(Object.hasOwn(techniqueNames,mapping),b.id+' needs a verified technique name')
+    if(v.falsePositive) assert.equal(mapping,null,b.id+' has a benign variant')
+    if(v.evidence.some(line=>/\blink(?:s)?\b/i.test(line))&&!v.falsePositive&&b.room==='Mail Gateway') {
+      assert.equal(mapping,'T1566.002',b.id+' needs a mail link mapping')
+    }
     prose(v.lesson)
     assert.ok(v.lesson.trim().split(/\s+/).length<=25,b.id)
     assert.deepEqual(v.responses.map(r=>r.grade).sort(),['acceptable','best','wrong','wrong'])
@@ -71,10 +78,17 @@ assert.ok(longest.length<variants.length/2)
 // options. Keep the graded key, lessons and follow-up text out of this file.
 const blind=catalog.flatMap(b=>b.variants.map((v,index)=>({
   id:b.id+'/'+(index+1),room:b.room,title:b.title,summary:b.summary,
-  evidence:v.evidence,options:v.responses.map(r=>r.text),technique:b.technique,
+  evidence:v.evidence,options:v.responses.map(r=>r.text),
 })))
-assert.doesNotMatch(JSON.stringify(blind),/"(grade|why|falsePositive|lesson|target)":/)
+assert.doesNotMatch(JSON.stringify(blind),/"(grade|why|falsePositive|lesson|target|technique)":/)
 mkdirSync('test-results/watch-content',{recursive:true})
 writeFileSync('test-results/watch-content/blind.json',JSON.stringify(blind,null,2)+'\n')
+// Only after the checker has recorded all decisions, supply the technical
+// claims and mappings separately, without option letters or grades.
+const claims=catalog.flatMap(b=>b.variants.map((v,index)=>({
+  id:b.id+'/'+(index+1),technique:technique(b,v),statements:[v.lesson,...v.responses.map(r=>r.why)].sort(),
+})))
+assert.doesNotMatch(JSON.stringify(claims),/"(grade|options|falsePositive|responses|target)":/)
+writeFileSync('test-results/watch-content/claims.json',JSON.stringify(claims,null,2)+'\n')
 console.log(briefs.length,'routine,',majors.length,'major,',variants.length,'evidence sets,',changed.length,'routine answers change')
 console.log('Best positions',positions,'longest',longest.length,'unmarked entries',blind.length)

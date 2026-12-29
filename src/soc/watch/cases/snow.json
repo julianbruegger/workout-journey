@@ -100,7 +100,7 @@
             "why": "This removes warning signs while passing on the disputed link."
           },
           {
-            "text": "Release the confirmed revision and record the approval.",
+            "text": "Close with the signed approval and release the revision.",
             "grade": "wrong",
             "why": "The sender is disputed. Release would send a false sign-in request to staff."
           },
@@ -109,7 +109,8 @@
             "grade": "best",
             "why": "The denial and unusual sign-in justify removal. Identify any readers for the identity team."
           }
-        ]
+        ],
+        "technique": "T1566.002"
       },
       {
         "evidence": [
@@ -117,6 +118,7 @@
           "The signed duty log and a callback confirm this exact message ID and private link.",
           "The approved notice contains a snowflake."
         ],
+        "falsePositive": true,
         "lesson": "Match a critical revision to the duty log and destination before releasing it.",
         "responses": [
           {
@@ -130,7 +132,7 @@
             "why": "Crews lose the verified context they need to recognise the revision."
           },
           {
-            "text": "Release the confirmed revision and record the approval.",
+            "text": "Close with the signed approval and release the revision.",
             "grade": "best",
             "why": "Independent confirmation covers both message and destination. The verified revision can reach crews."
           },

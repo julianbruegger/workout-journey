@@ -40,7 +40,7 @@
       },
       {
         "evidence": [
-          "The restore log stops at insufficient scratch space.",
+          "The log reports insufficient scratch space. The workspace and retained archives use separate volumes.",
           "The archive passed verification and restored successfully on a larger isolated host.",
           "A cleaning reminder appeared on the console."
         ],
@@ -187,7 +187,7 @@
           "The second event records a crash after an incompatible release. Clients are disconnected. A tested rollback is available.",
           "The console uses a new font."
         ],
-        "lesson": "A repeated crash after a deployment calls for recovery and investigation, even during maintenance.",
+        "lesson": "A crash after deployment calls for recovery and investigation, even during maintenance.",
         "responses": [
           {
             "grade": "best",
@@ -233,7 +233,7 @@
           {
             "grade": "wrong",
             "text": "Hide the folder name from search results.",
-            "why": "Search visibility does not determine access. Anyone with a saved link could still read it."
+            "why": "Hiding a folder leaves its permissions in place. Staff can still read the files through saved links."
           },
           {
             "grade": "acceptable",
@@ -248,7 +248,7 @@
           {
             "grade": "best",
             "text": "Remove the broad inherited read grant and audit prior access.",
-            "why": "All staff can read restricted documents. Narrowing the inherited grant stops exposure and the audit assesses impact."
+            "why": "The parent grant gives staff access. Remove it, verify each child’s effective permissions and check the logs for past exposure."
           }
         ]
       },

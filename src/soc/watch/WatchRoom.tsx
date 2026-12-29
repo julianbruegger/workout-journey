@@ -6,8 +6,9 @@ import type {Scene} from './studio.ts'
 import {Pixel} from '../Pixel.tsx'
 import {Progression} from './Progression.tsx'
 import {awards,position} from './career.ts'
-import {advance,balance,buy,openIncident,respond} from './engine.ts'
-import {assign,briefs,report,reveal,type Response} from './briefs.ts'
+import {byUrgency,changes,handover} from './handover.ts'
+import {advance,balance,buy,cost,openIncident,respond} from './engine.ts'
+import {assign,briefs,report,reveal,technique,type Response} from './briefs.ts'
 import {Monitor,Debrief,type Receipt} from './Monitor.tsx'
 import type {Workout} from '../../game/engine.ts'
 import {assignOpen,validImport,type Import} from './save.ts'
@@ -77,14 +78,32 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
         if(key.startsWith('narvik.watch.v1.')||key==='narvik.soc.mode') localStorage.removeItem(key)
       }
       exit()
-    } catch {received('Storage is unavailable. Could not clear local saves.')}
+    } catch {received({text:'Storage is unavailable. Could not clear local saves.'})}
   }
   const screen=useRef<HTMLDivElement>(null)
   const desk=useRef<HTMLHeadingElement>(null)
   const mounted=useRef(false)
   const {watch:s}=session
   const incident=s.open.find(i=>i.id===active)
-  const queue=s.open.toSorted((a,b)=>rules.loss[b.level]-rules.loss[a.level])
+  // A second tab can progress a major without changing its incident ID.
+  // Never carry a selected response or a receipt into that different stage.
+  useEffect(()=>{
+    if(!delivery?.external) return
+    inspect(undefined)
+    show(undefined)
+    move(undefined)
+    setPet(false)
+    confirmErase(false)
+  },[delivery])
+  useEffect(()=>{
+    if(active!==undefined&&!incident&&(!receipt||receipt.choice.grade==='wrong')) {
+      inspect(undefined)
+      show(undefined)
+    }
+  },[active,incident,receipt])
+  const credits=balance(s)
+  const sessions=Object.keys(s.seen).length
+  const queue=s.open.toSorted(byUrgency)
   const major=queue.find(i=>i.level==='Major')
   const priority=queue[0]
   const room=floor??priority?.room??s.ledger.findLast(item=>item.room)?.room??'Mail Gateway'
@@ -93,12 +112,9 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     equipment:s.equipment,rank:position(s).rank,
     focus:rooms.indexOf(major?.room??room),clear:rooms.map(r=>s.open.every(i=>i.room!==r)),
     weather:s.duty%3===1?'snow':s.duty%3===2?'rain':'clear',
-    delivery:delivery.includes('+'),pet,cheer:!!receipt&&receipt.choice.grade!=='wrong',prop:broadcast.prop,
+    delivery:!!delivery?.parcel,pet,cheer:!!receipt&&receipt.choice.grade!=='wrong',prop:broadcast.prop,
   }
   const next=briefs.filter(b=>b.room===room).sort((a,b)=>(session.counts[a.id]??0)-(session.counts[b.id]??0))[0]
-  const tip=priority?(priority.level==='Major'?'Major alert at '+priority.room+'. ':report(session,priority).brief.summary+' ')+
-    'Open a report for free.':'All clear. '+balance(s)+' credits left. Cache wants his share.'
-  const handover=s.leave?'On leave. The room will wait. A workout brings you back.':delivery?delivery+' '+(major?'Major alert at '+major.room+'.':priority?'Check '+priority.room+' first.':'All clear.'):tip
   useEffect(()=>{
     if(!mounted.current) {mounted.current=true;return}
     const target=receipt||incident?screen.current:desk.current
@@ -124,11 +140,12 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     if(!respond(copy.watch,incident.id,choice.grade)) return
     assignOpen(copy)
     if(!set(copy)) return
-    received('')
+    received(undefined)
     const prior=awards(s)
     const gains=awards(copy.watch).filter((a,n)=>a.earned&&!prior[n].earned).map(a=>a.name)
     const promotion=position(copy.watch).rank>scene.rank?position(copy.watch).title:undefined
-    show({choice,gains,promotion,lesson:report(session,incident).details.lesson,spent:balance(s)-balance(copy.watch),
+    const {brief,details}=report(session,incident)
+    show({choice,gains,promotion,lesson:details.lesson,mapping:technique(brief,details),spent:credits-balance(copy.watch),
       delta:copy.watch.health-s.health,follow:incident.target,
       continues:choice.grade!=='wrong'&&copy.watch.open.some(i=>i.id===active)})
   }
@@ -139,9 +156,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     assignOpen(copy)
     if(!set(copy)) return
     setPet(false)
-    const helped=copy.watch.helped-s.helped
-    received('Demo workout delivered. +'+(balance(copy.watch)-balance(s))+' credits. '+
-      (helped?'Crew cleared '+helped+'. ':'')+copy.watch.open.length+' open.')
+    received(changes(s,copy.watch))
   }
   function toggleLeave() {
     const copy=structuredClone(session)
@@ -150,7 +165,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     if(!set(copy)) return
     inspect(undefined)
     show(undefined)
-    received('')
+    received(undefined)
   }
   function skip(days:number) {
     const copy=structuredClone(session)
@@ -160,10 +175,10 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     if(!set(copy)) return
     inspect(undefined)
     show(undefined)
-    received(days+' demo days later. '+copy.watch.open.length+' open.')
+    received(changes(s,copy.watch))
   }
   function nextCase() {
-    received('')
+    received(undefined)
     const copy=structuredClone(session)
     const i=openIncident(copy.watch,next.severity,'routine',next.room)
     if(!i) return
@@ -179,21 +194,30 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     </header>
     <main>
       <Studio scene={scene} pet={()=>setPet(!pet)}/>
-      <div className="bp-dialogue"><b><Pixel name="phone"/>Pip</b><span role="status">{pet?'That’s Cache. He handles mouse incidents.':handover}</span></div>
+      <div className="bp-dialogue"><b><Pixel name="phone"/>Pip</b><span role="status">{pet?'That’s Cache. He handles mouse incidents.':handover(session,queue,delivery)}</span></div>
       {warning}
       {storageWarning&&<p className="soc-warning" role="alert">{storageWarning}</p>}
       <div className="watch-bars">
-        <div><Pixel name="bolt"/>{balance(s)} credits</div>
+        <div><Pixel name="bolt"/>{credits} credits</div>
         <div><span className="watch-meter" aria-hidden="true">{Array.from({length:10},(_,n)=><i key={n} data-lit={s.health>n*10}/>)}</span>Health {s.health}</div>
         <button onClick={toggleLeave}>{s.leave?'End leave':'Take leave'}</button>
-        {demo&&<button className="bp-key" onClick={workout}>Log demo workout</button>}
+        {demo&&<span className="watch-demo-action">
+          <button className="bp-key" onClick={workout} aria-describedby={s.day===s.lastWorkout?'watch-next-day':undefined}>Log demo workout</button>
+          {s.day===s.lastWorkout&&<small id="watch-next-day">Advances one day</small>}
+        </span>}
       </div>
       <Progression watch={s} install={install}/>
       <div className="watch-desk" data-reading={!!(receipt||incident)}>
         <section aria-labelledby="watch-desk">
-          <h1 id="watch-desk" ref={desk} tabIndex={-1}>Night watch <span>{demo?'Demo':'Hevy'}</span></h1>
+          <h1 id="watch-desk" ref={desk} tabIndex={-1}>Night watch <span>{demo?'Demo':'Hevy'} · Day {s.day-s.started+1}</span></h1>
           {s.leave?<div className="watch-quiet">Reports and health are paused.</div>:queue.map(i=><button key={i.id} className="watch-slip" data-level={i.level} aria-current={i.id===active||undefined} onClick={()=>investigate(i.id)}>
-            <Pixel name="inbox"/><span><small>{i.room} · {i.level}{i.level==='Major'?' '+i.stage+'/3':''}</small>{report(session,i).brief.title}</span><Pixel name="right"/>
+            <Pixel name="inbox"/>
+            <span>
+              <small>{i.room} · {i.level}{i.level==='Major'?' '+i.stage+'/'+rules.majorStages:''}</small>
+              {report(session,i).brief.title}
+              <span className="watch-price">{cost(i)} credits{cost(i)>credits?' · '+(cost(i)-credits)+' short':''}</span>
+            </span>
+            <Pixel name="right"/>
           </button>)}
           {!s.leave&&!s.open.length&&!receipt&&<div className="watch-quiet"><h2>All clear</h2><p>{s.fixes} resolved in total.</p>
             {demo&&<button className="bp-key" onClick={()=>{show(undefined);nextCase()}}>Next report <Pixel name="right"/></button>}
@@ -201,7 +225,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
           {!s.leave&&<aside className="watch-radio"><b><Pixel name="phone"/>{broadcast.speaker}</b>{broadcast.line}</aside>}
           <details className="watch-log">
             <summary>Shift log · {s.fixes} resolved</summary>
-            <p>{session.trainingCases} station repairs carried over · {Object.keys(s.seen).length} workouts seen</p>
+            <p>{session.trainingCases} station repairs carried over · {sessions} {sessions===1?'workout':'workouts'} seen</p>
             <p>Only new workouts earn credits. One per day, with the last eight weeks as your reference.</p>
             <ol>{s.ledger.toReversed().map((item,index)=><li key={index}>
               <span>Day {item.day-s.started+1} · {item.kind} {item.room}</span>
@@ -222,7 +246,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
           {receipt?<Debrief receipt={receipt} back={()=>{if(receipt.continues&&incident) return investigate(incident.id)
               if(receipt.choice.grade!=='wrong') inspect(undefined)
               show(undefined)}}/>:
-            incident?<Monitor key={incident.id} session={session} incident={incident} apply={apply} close={()=>inspect(undefined)}/>:
+            incident?<Monitor key={[incident.id,incident.stage,incident.level,session.cases[incident.id].variant].join('-')} session={session} incident={incident} apply={apply} close={()=>inspect(undefined)}/>:
               <Building room={room} watch={s} go={target=>{
                 move(target)
                 const ticket=queue.find(i=>i.room===target)

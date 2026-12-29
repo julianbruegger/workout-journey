@@ -1,5 +1,5 @@
 import {readActions} from '../../game/soc.ts'
-import {advance,balance,civilDay,cost,startWatch,type Lift} from './engine.ts'
+import {advance,civilDay,startWatch,type Lift} from './engine.ts'
 import {assign,briefs,catalog,majors,type Session} from './briefs.ts'
 import {prices,rooms,rules} from './rules.ts'
 
@@ -70,8 +70,6 @@ export function assignOpen(save:Save) {
 // count. Use the exact connection time even for a workout earlier today.
 export function sync(save:Save,day:number,feed:Import) {
   const s=save.watch
-  const oldBalance=balance(s), oldHelp=s.helped, oldCount=s.serial, oldDay=s.day
-  const previous=new Map(s.open.map(i=>[i.id,i.level]))
   const history:Lift[]=feed.lifts.map(({key,at,volume},index)=>{
     if(feed.scope==='demo') {
       const offset=index-save.demoStart
@@ -83,16 +81,6 @@ export function sync(save:Save,day:number,feed:Import) {
   })
   advance(s,Math.max(day,s.day),history)
   assignOpen(save)
-  const grew=s.open.filter(i=>previous.has(i.id)&&previous.get(i.id)!==i.level)
-  const added=balance(s)-oldBalance
-  return [
-    s.day>oldDay?(s.day-oldDay)+(s.day-oldDay===1?' day later.':' days later.'):'',
-    added>0?'Workout delivery. +'+added+' credits.':'',
-    s.helped>oldHelp?'The crew cleared '+(s.helped-oldHelp)+'.':'',
-    s.serial>oldCount?(s.serial-oldCount)+(s.serial-oldCount===1?' new report.':' new reports.'):'',
-    ...grew.map(i=>i.room+' is now '+i.level+'.'),
-    added>0||s.day>oldDay?s.open.filter(i=>cost(i)<=balance(s)).length+' affordable.':'',
-  ].filter(Boolean).join(' ')
 }
 
 const token=/^[A-Za-z0-9_-]{43}$/

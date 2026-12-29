@@ -11,7 +11,7 @@ import type {Incident, Outcome, Watch} from './engine.ts'
 import type {Room,Severity} from './rules.ts'
 
 export type Response = {grade:Outcome, text:string, why:string}
-export type Evidence = {falsePositive?:boolean, evidence:string[], lesson:string, responses:Response[]}
+export type Evidence = {falsePositive?:boolean, technique?:string|null, evidence:string[], lesson:string, responses:Response[]}
 export type Brief = {
   id:string, major?:string, room:Room, target:Room, severity:Severity, title:string,
   summary:string, technique:string|null, variants:Evidence[]
@@ -19,6 +19,20 @@ export type Brief = {
 export const briefs = [...mail,...identity,...endpoint,...network,...server,...cloud] as Brief[]
 export const majors = [lantern,signal,snow] as Brief[][]
 export const catalog = [...briefs,...majors.flat()]
+export const techniqueNames:Readonly<Record<string,string>>={
+  'T1566.002':'Spearphishing Link',
+  'T1566.001':'Spearphishing Attachment',
+  'T1114.003':'Email Forwarding Rule',
+  T1621:'Multi-Factor Authentication Request Generation',
+  T1486:'Data Encrypted for Impact',
+}
+
+// A lookalike link in one variant can be a verified notice in the other.
+// An explicit null keeps a benign variant out of the technique mapping.
+export function technique(brief:Brief,details:Evidence) {
+  return details.technique===undefined?brief.technique:details.technique
+}
+
 export type Assignment = {brief:string,variant:number,unread?:boolean}
 export type Session = {
   watch:Watch, counts:Record<string,number>, cases:Record<number,Assignment>

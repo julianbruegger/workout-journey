@@ -10,7 +10,7 @@
     "variants": [
       {
         "evidence": [
-          "Nine denials followed by a successful approval.",
+          "Eight denials followed by one approval.",
           "The dispatcher says they tapped yes by accident.",
           "The new session is still active. The workstation has a blue case."
         ],
@@ -44,7 +44,7 @@
           "Password checks passed before each prompt. The dispatcher made none of the attempts.",
           "The station lift is being inspected."
         ],
-        "lesson": "A denied challenge can still expose a compromised password. Protect the sign-in before the next attempt.",
+        "lesson": "The password checks succeeded despite nine denied prompts. Someone else knows the password. Secure it before the next attempt.",
         "responses": [
           {
             "grade": "wrong",
@@ -272,8 +272,8 @@
           },
           {
             "grade": "acceptable",
-            "text": "Block this app while Cloud staff review its scope.",
-            "why": "Blocking prevents an approval but leaves the request waiting for review."
+            "text": "Pause app sign-in and leave consent pending.",
+            "why": "Pausing sign-in limits use for now. The approval queue still needs a decision on mailbox access."
           },
           {
             "grade": "wrong",

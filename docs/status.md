@@ -2,7 +2,7 @@
 
 See the [Breach Press audit](soc/AUDIT.md) and [overnight progress](soc/PROGRESS.md) for local work on the management shift. The release below describes the existing station game.
 
-Night watch now supports 24 investigations and three major incidents, local saves and a read-only connection to imported summaries. The [import and privacy checks](architecture.md#night-watch) use synthetic data. The [room and lift](interface.md#night-watch) now show events and six locations. The [career wall and equipment shelf](gameplay.md#management-shift-rules) are playable. All simulation profiles reached their targets with equipment. The combined verification command and independent reviews are still pending.
+Night watch now supports 24 investigations and three major incidents, local saves and a read-only connection to imported summaries. The [import and privacy checks](architecture.md#night-watch) use synthetic data. The [room and lift](interface.md#night-watch) now show events and six locations. The [career wall and equipment shelf](gameplay.md#management-shift-rules) are playable. All simulation profiles reached their targets with equipment. In the first [combined run after repairs](soc/PROGRESS.md), G2–G8 passed. G1 failed the five-second 3D check in Beat Berta, the only failure among 196 existing browser tests. The [blind content check](soc/reviews/content-02.md) passed after evidence corrections. The first [gameplay review](soc/REVIEWS.md) found budget and accessibility problems. Independent sign-off remains open.
 
 ## Breach Press release
 
