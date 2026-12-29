@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `npm run soc:verify` and `npm run soc:done` for local release checks. Run `npm ci` to install the pinned linter. Night watch now caches scenery, railway cars and character poses for smoother animation.
+
 - Added the Night watch equipment shelf and career wall. Buy 12 visible items, earn eight ranks through decisions and collect 20 permanent pins, including two for recovery.
 
 - Night watch now shows health, storms, leave and workout arrivals in the room. Take the lift to a report or check in with the crew over the radio. The room supports reduced motion.

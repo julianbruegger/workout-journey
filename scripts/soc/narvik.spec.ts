@@ -27,6 +27,11 @@ for (const [width,height] of [[390,844],[1440,900]]) {
     await page.getByRole('link',{name:'Back to Journey'}).click()
     await expect(button('Add leg workout')).toBeVisible()
     expect(await saved()).toBe(fixture)
+    // The illustrated trip is interactive while WebGL is still loading.
+    // Both reference images show the 3D scene at the closed signal.
+    const signal=page.locator('.scene[data-mode=on] canvas')
+    await signal.waitFor()
+    await expect(signal).toHaveAttribute('data-signal','65')
     await page.evaluate(()=>document.fonts.ready)
     await expect(page).toHaveScreenshot('narvik-'+width+'.png',{animations:'disabled',maxDiffPixels:0})
     await button('Add leg workout').click()

@@ -10,11 +10,12 @@ Branch `night/breach-press`. Local clock UTC.
 - Package 4 started 2026-12-29 22:00 UTC. Active lesson rules: none.
 - Package 5 started 2026-12-29 22:08 UTC. Active lesson rules: none.
 - Package 6 started 2026-12-29 22:21 UTC. Active lesson rules: none.
+- Package 7 and review round 1 started 2026-12-29 22:27 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
 - Package 0. Audited the existing game and captured both views at both sizes. See [audit](AUDIT.md).
-- Package 1. Added the calendar, ledger, incident rules and five-profile simulation. Equipment effects are due in package 6.
+- Package 1. Added the calendar, ledger, incident rules and five-profile simulation.
 
 - Package 2. Added a playable Night watch loop with four Mail Gateway scenarios.
 
@@ -33,6 +34,8 @@ Branch `night/breach-press`. Local clock UTC.
 - None.
 
 ## Last gates
+- Round 1 repairs. Both G7 images match after verifying scene readiness. A targeted one-worker rerun passed 9 of the 15 remaining tests including reflow. Six legacy tests still timed out. Next attempt uses the Linux headless shell for the existing suite.
+- Round 1 first combined run. G1 failed in the existing Chromium suite (181 passed, 12 timeouts and three browser launch failures). G2 to G6 passed. G7 phone passed. Desktop capture timed out before comparing pixels. G8 passed at 2.795 s and 56.35 fps. All 330 Node tests passed. G3 and G5 also passed.
 - Package 6 build, type checks, 20 focused Node tests and 14 Chromium tests passed. G3 with equipment passed all five profiles, including completion in week 32 at three workouts per week. One deterministic player also reached all ranks and all pins.
 - Package 5 production build, both type checks, 16 focused Node and 21 Chromium tests passed, including G6 at 390 × 844 and 1440 × 900, G4 scenarios and the nine legacy station tests. No skips.
 - Package 4 G5 passed (24 routine, three major, 66 variants). Build, type checks, 15 focused Node and six browser tests passed. Independent blind review is due in package 7.

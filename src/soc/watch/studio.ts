@@ -1,4 +1,4 @@
-import {drawRoom} from '../room.ts'
+import {drawRoom,type RoomLayer} from '../room.ts'
 import {gear} from './rules.ts'
 import {palette as p,emblems,stamp,sprites} from './sprites.ts'
 
@@ -29,12 +29,9 @@ function rect(ctx:Context,c:string,x:number,y:number,w:number,h:number) {
   ctx.fillRect(x,y,w,h)
 }
 
-function outside(ctx:Context,scene:Scene,time:number) {
-  const storm=scene.state==='storm'
-  const rain=storm||scene.weather==='rain'
-  const train=524-(Math.floor(time*.036)+115)%630
+function railway(ctx:Context) {
   for(let j=0;j<4;j++){
-    const x=train+j*43
+    const x=j*43
     rect(ctx,p.n,x,74,42,11)
     rect(ctx,p.f,x+1,73,40,1)
     rect(ctx,p.m,x+1,74,40,8)
@@ -44,7 +41,14 @@ function outside(ctx:Context,scene:Scene,time:number) {
       rect(ctx,p.h,x+2+5*i,76,3,2)
     }
   }
-  rect(ctx,p.w,train,81,3,1)
+  rect(ctx,p.w,0,81,3,1)
+}
+
+function outside(ctx:Context,scene:Scene,time:number,cars:HTMLCanvasElement) {
+  const storm=scene.state==='storm'
+  const rain=storm||scene.weather==='rain'
+  const train=524-(Math.floor(time*.036)+115)%630
+  ctx.drawImage(cars,train,0)
   if(!rain&&scene.weather==='clear') {
     const x=464-Math.floor(time*.12)%1400
     for(let a=0;a<8;a++) rect(ctx,a<2?p.w:p.i,x+2*a,8+Math.floor((464-x)/3)-a,2,1)
@@ -183,7 +187,8 @@ export function makeStudio(ctx:Context,scene:Scene) {
     canvas.height=144
     return canvas.getContext('2d')!
   }
-  const city=layer(),front=layer()
+  const city=layer(),front=layer(),base=layer(),actor=layer(),cars=layer()
+  railway(cars)
   let last=-1
   const {state,delivery,cheer}=scene
   const worried=state==='dim'||state==='storm'
@@ -194,26 +199,73 @@ export function makeStudio(ctx:Context,scene:Scene) {
     if((worried||leave)&&!delivery) return darker[value]??value
     return delivery&&value===p.u?p.v:value
   }
+  let bob=0
+  const props:RoomLayer={
+    colour,leave,worried,cheering:false,drinking:false,typing:state==='busy'||worried,
+    window() {
+      city.drawImage(actor.canvas,0,0)
+      actor.clearRect(0,0,512,144)
+    },
+    desk(){workstation(actor,scene,0)},
+    pip(){stamp(actor,'cup',253,80-bob,2)},
+  }
+  const paintPip=drawRoom(actor,0,state==='storm'?'alarm':'watch',scene.clear,props)
+  base.drawImage(actor.canvas,0,0)
+  // Keep just the changing character region, keyed by the independent
+  // drink/celebrate, breathing, typing and blinking cycles.
+  const poses=new Map<number,HTMLCanvasElement>()
+  function pip(tick:number) {
+    props.cheering=(cheer||delivery)&&tick<18
+    props.drinking=state==='warm'&&!props.cheering&&tick%47<14
+    bob=Number(tick%24<9)
+    const key=16*Number(props.cheering)+8*Number(props.drinking)+4*bob+
+      2*Number(props.typing&&tick%5<2)+Number(tick%35===2)
+    let pose=poses.get(key)
+    if(!pose) {
+      actor.clearRect(0,0,512,144)
+      paintPip(tick)
+      pose=document.createElement('canvas')
+      pose.width=140
+      pose.height=112
+      pose.getContext('2d')!.drawImage(actor.canvas,-144,-32)
+      poses.set(key,pose)
+    }
+    front.drawImage(pose,144,32)
+  }
+  function signals(tick:number) {
+    for(let n=0;n<7;n++) {
+      const blink=(tick+n*3)%9<4
+      if(worried) rect(front,blink?p.z:p.b,7,12+17*n,22,6)
+      else rect(front,blink?p.j:p.k,32,14+17*n,2,1)
+    }
+    if(leave) return
+    for(let i=0;i<5;i++) {
+      rect(front,(tick+i)%8<4?p.j:p.t,254+4*i,69,2,1)
+      if(state==='storm') rect(front,(tick+i)%8<4?p.z:p.r,215+15*i,20,12,2)
+    }
+    if(state==='storm') rect(front,tick%10<6?p.h:p.o,279,11,6,4)
+    if(state==='warm') {
+      rect(front,tick%12<7?p.h:p.y,437,53,10,2)
+      for(let x=314;x<360;x+=4) {
+        const h=5+Math.round(4*Math.sin(x*2.3+tick*.18))
+        rect(front,p.t,x,66,3,10)
+        rect(front,x%8?p.g:p.i,x,76-h,3,h)
+      }
+    }
+  }
   return function render(time:number,reduced:boolean) {
     const tick=Math.floor(time/125)
     if(tick!==last) {
       last=tick
-      const cheering=(cheer||delivery)&&tick<18
-      const drinking=state==='warm'&&!cheering&&tick%47<14
-      drawRoom(front,tick,state==='storm'?'alarm':'watch',scene.clear,{
-        colour,leave,worried,cheering,drinking,typing:state==='busy'||worried,
-        window() {
-          city.drawImage(front.canvas,0,0)
-          front.clearRect(0,0,512,144)
-        },
-        desk(){workstation(front,scene,tick)},
-        pip(){stamp(front,'cup',253,80-(tick%24<9?1:0),2)},
-      })
+      front.clearRect(0,0,512,144)
+      front.drawImage(base.canvas,0,0)
+      signals(tick)
+      pip(tick)
       cat(front,scene,tick)
       if(cheer) stamp(front,'star',165,24+tick%3,2)
     }
     ctx.drawImage(city.canvas,0,0)
-    outside(ctx,scene,time)
+    outside(ctx,scene,time,cars.canvas)
     ctx.drawImage(front.canvas,0,0)
     if(delivery) {
       const drop=reduced?0:Math.round(125*Math.max(0,1-time/850)**2)

@@ -8,6 +8,12 @@ The [runtime](runtime.md) serves the [demo](interface.md) and checks database re
 
 ### Night watch
 
+**Built.** [Verification](../scripts/soc/verify.mjs) runs a production build, application and support types, full-project lint, atlas validation, Node and browser tests, simulated balance, schema and unmarked export. Every browser group requests its own temporary database. [Completion](../scripts/soc/done.mjs) checks the local branch, verification record, [review evidence](soc/REVIEWS.md), progress, report and lesson triggers.
+
+**Decisions.** Verification records the commit and hashes the non-Markdown working files. A new run invalidates older success before the first check and retains per-command logs. Status reports gaps without changing files. Browser scores and reviewer independence require human judgment. The status reader checks the recorded identities and scores, without inferring either from screenshots.
+
+**Verification.** [Readiness tests](../scripts/soc/readiness.test.mjs) exercise absent, duplicate, low-scoring and incomplete reviews, unresolved answers, unverified claims, missing progress, missing lesson references and absent reports. See [progress](soc/PROGRESS.md) for the combined results.
+
 **Built.** Opening Night watch uses the current Journey session. A signed-in client reads `GET /api/soc/workouts` with its current view header. The [route](../server/hevy/routes.ts) checks the session, refuses a stale view and reads only the imported local rows. It returns timestamps, combined volume and opaque matching codes. It sends no request to Hevy. The ordinary Journey account response stays unchanged.
 
 **Decisions.** A separate code per linked profile and per workout survives sign-out and subsequent sign-in. The [local save](../src/soc/watch/save.ts) stores matching codes, a connection instant, day-based ledger, incident and variant progress and station repair count. A separate per-profile visit counter selects the next radio line. The same erase control clears both. No exercise details, raw IDs, credentials or workout weights go in the save. The first open of Night watch in this browser establishes the credit cutoff. A new device or deliberate local reset starts a new game. Historical workouts count for the career and reference volume. The original station saves remain accessible and are never spent in the new economy. A failed import cannot replace a linked save with an empty demo.

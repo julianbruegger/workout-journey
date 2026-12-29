@@ -2,8 +2,35 @@
 
 Newest entry first. Never delete entries.
 
+## L-009 Preserve the browser path in fixture overrides
+- Date, commit: 2026-12-29, package 7 verification
+- Trigger: Three enlarged-text browser launches failed and the official headless shell download was denied.
+- What went wrong: The tests looked in an empty default browser cache even though system Chromium was available.
+- Cause (proven or suspected): Proven. The fixture replaced the configured launch options, discarding the installed executable path. The download host returned HTTP 403.
+- Fix: Forward the configured path in the fixture and keep the original minimum font setting.
+- Check: `tests/reflow.spec.ts` verifies the rendered 24 px text and the journey controls.
+- Seen: 1
+
+## L-008 Forward every canvas overload in the frame probe
+- Date, commit: 2026-12-29, package 7 verification
+- Trigger: The type check rejected a new measurement wrapper that ran successfully in Chromium.
+- What went wrong: The wrapper’s argument tuple required nine parameters even for a three-parameter canvas call.
+- Cause (proven or suspected): Proven. TypeScript Parameters picked the last drawImage overload.
+- Fix: Use Reflect.apply to forward the variadic call unchanged.
+- Check: The support-types phase of `scripts/soc/verify.mjs` checks `scripts/soc/speed.spec.ts`.
+- Seen: 1
+
+## L-007 Cache static artwork between character frames
+- Date, commit: 2026-12-29, package 7 verification
+- Trigger: The first production speed measurement returned 41.64 fps.
+- What went wrong: Stepped character frames repeatedly painted the whole city and desk.
+- Cause (proven or suspected): Suspected excessive canvas work. A repeat measurement after caching showed a median of 55.03 fps.
+- Fix: Render the city, shelf, lamp and train artwork once per scene. Reuse Pip’s poses and composite the moving train, changing signals and weather.
+- Check: `scripts/soc/speed.spec.ts` counts painted frames at 4× CPU slowdown.
+- Seen: 1
+
 ## L-006 Verify purchases before testing an equipment bonus
-- Date, commit: 2026-12-29, package 6 progression
+- Date, commit: 2026-12-29, 4c51ff7
 - Trigger: Wrong assumption about simulated ownership before the recovery test.
 - What went wrong: The test expected 52 health with the rescue kit. The player came back at 50.
 - Cause (proven or suspected): Proven. The cheapest-first player owned only items 0–8 at day 180. The kit is item 9.
@@ -30,13 +57,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-003 Run frozen Journey comparisons in isolation
-- Date, commit: 2026-12-29, 6ef241c
-- Trigger: Previously green G7 timed out on desktop in a combined browser run.
+- Date, commit: 2026-12-29, 6ef241c and package 7 verification
+- Trigger: Previously green G7 timed out on desktop in a combined browser run and later on its own.
 - What went wrong: Playwright could not capture the desktop image in five seconds. No pixel comparison completed for that image.
-- Cause (proven or suspected): Suspected rendering contention between two browser workers. The same build passed alone at both sizes.
-- Fix: Give G7 a dedicated single-worker run with the same timeout and pixel budget.
-- Check: `scripts/soc/narvik.spec.ts` with `--workers=1`.
-- Seen: 1
+- Cause (proven or suspected): Suspected slow WebGL initialization. The first isolated rerun passed but the timeout recurred with only one worker. The interactive controls and fonts can be ready before the 3D scene.
+- Fix: Give G7 a dedicated single-worker run. Also require the actual 3D canvas and verify its signal before comparing the unchanged pixels with the same screenshot timeout.
+- Check: `scripts/soc/narvik.spec.ts` checks the active 65 km signal with `--workers=1`.
+- Seen: 2
 
 ## L-002 Check the actual width of answer text
 - Date, commit: 2026-12-29, 6ef241c

@@ -195,7 +195,7 @@ test('seeded histories and choices reproduce every entry and preserve invariants
       const workout=lift(d,100,'workout-'+Math.floor(d/3))
       advance(s,d,[workout,workout])
       assert.ok(s.open.length<=5)
-      for(const i of [...s.open]) {
+      for(const i of s.open.slice()) {
         assert.ok((connections[i.room] as readonly string[]).includes(i.target))
         const before=balance(s)
         const success=respond(s,i.id,(['wrong','acceptable','best'] as const)[(d+seed+i.id)%3])

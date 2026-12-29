@@ -255,77 +255,83 @@ export function drawRoom(ctx: CanvasRenderingContext2D, tick: number, mood: Mood
     box(x,87,6,15,ink);box(x+1,88,4,12,steel);box(x+1,89,3,1,edge)
   }
   box(103,93,38,3,'#8e8aa4');box(111,86,6,16,dark);box(125,86,6,16,dark)
-  // Pip wears an oversized flight jacket and radio headset.
-  ctx.save()
-  ctx.translate(-24,0)
-  const up=tick%24<9?1:0
-  const hair={k:ink,n:'#322037',s:'#763845',b:'#b54b38',r:'#ed753c',g:'#ffad53',h:'#ffe594',d:'#cf7051',f:'#ffbc78',l:'#ffdaa0',c:cyan,w:mint,t:'#45658a',m:'#1b3457',a:'#9fa5bd'}
-  const bob=layer?.cheering?4+up*3:mood==='fixed'?3:up
-  const hand=(!layer||layer.typing)&&tick%5<2?1:0
-  if(!layer?.leave) {
-    // far hand
-    line(247,93,258,101,ink,8);box(258,99-hand,12,5,ink);box(260,98-hand,8,4,'#ffa26c')
-    // jacket and arms
-    sprite(190,85-bob,[
-      '.......kkkkkkkkkk...........','.....kkbbrggggrrbkk.........','....kbrrgggggggrrbbkk.......',
-      '...kbbrggggggrrrbbrrgk......','..kbbsbbrrrrrbssbrrrghk.....','..ksrbssbbbbbssrrrggrghk....',
-      '.ksrrbbssssssbrrrgggrgrk....','.kbrgbbrrbrrbbbsbrrrgrbbk...','.kbrbssbbbbssssksbbrgrrbk...',
-      'kbrbsmmmmmmmmmmkkssbrrrbk...','ksbsmtttttttttmkksbrrrggrkkk','kssmtmmmmmmmmmmkksbrggggggrb',
-      'kmmmtmmmmmmmmmmkkbsbrrrrrrrb','kmmmtmmmmmmmmmmmkkbsbbbbbbss','kmmmmmmmmmmmmmmmnkksssssssss',
-      'kmmmmmmmmmmmmmmmnk.kkkkkkkkk',
-    ],hair,3)
-    if(!layer?.drinking&&!layer?.cheering) {
-      line(270,118-bob,284,107+hand,ink,10);line(270,118-bob,284,107+hand,'#f4894a',7)
-      box(281,103+hand,11,10,ink);box(283,103+hand,9,7,'#cc7851')
-      box(285,100+hand,13,7,'#ffb477');box(288,99+hand,12,4,'#ffdc96')
+  // Return the foreground pass so Night watch can reuse the same room
+  // without repainting thousands of static pixels for every character pose.
+  if(!layer) analyst(tick)
+  return analyst
+  function analyst(tick:number) {
+    // Pip wears an oversized flight jacket and radio headset.
+    ctx.save()
+    ctx.translate(-24,0)
+    const up=tick%24<9?1:0
+    const hair={k:ink,n:'#322037',s:'#763845',b:'#b54b38',r:'#ed753c',g:'#ffad53',h:'#ffe594',d:'#cf7051',f:'#ffbc78',l:'#ffdaa0',c:cyan,w:mint,t:'#45658a',m:'#1b3457',a:'#9fa5bd'}
+    const bob=layer?.cheering?4+up*3:mood==='fixed'?3:up
+    const hand=(!layer||layer.typing)&&tick%5<2?1:0
+    if(!layer?.leave) {
+      // far hand
+      line(247,93,258,101,ink,8);box(258,99-hand,12,5,ink);box(260,98-hand,8,4,'#ffa26c')
+      // jacket and arms
+      sprite(190,85-bob,[
+        '.......kkkkkkkkkk...........','.....kkbbrggggrrbkk.........','....kbrrgggggggrrbbkk.......',
+        '...kbbrggggggrrrbbrrgk......','..kbbsbbrrrrrbssbrrrghk.....','..ksrbssbbbbbssrrrggrghk....',
+        '.ksrrbbssssssbrrrgggrgrk....','.kbrgbbrrbrrbbbsbrrrgrbbk...','.kbrbssbbbbssssksbbrgrrbk...',
+        'kbrbsmmmmmmmmmmkkssbrrrbk...','ksbsmtttttttttmkksbrrrggrkkk','kssmtmmmmmmmmmmkksbrggggggrb',
+        'kmmmtmmmmmmmmmmkkbsbrrrrrrrb','kmmmtmmmmmmmmmmmkkbsbbbbbbss','kmmmmmmmmmmmmmmmnkksssssssss',
+        'kmmmmmmmmmmmmmmmnk.kkkkkkkkk',
+      ],hair,3)
+      if(!layer?.drinking&&!layer?.cheering) {
+        line(270,118-bob,284,107+hand,ink,10);line(270,118-bob,284,107+hand,'#f4894a',7)
+        box(281,103+hand,11,10,ink);box(283,103+hand,9,7,'#cc7851')
+        box(285,100+hand,13,7,'#ffb477');box(288,99+hand,12,4,'#ffdc96')
+      }
+      // side profile with a bright edge facing the monitors
+      const head=49-bob
+      sprite(189,head,[
+        '.......kk.....kk........','...kkk.kbkkkkkgrkk......','...kbbkbbrggggrrrrkkk...',
+        '....kbbrgggggggggggrk...','..kkbbrgrrrrggrgggrgkk..','.kbbrgrrbbrrbbrrrgggghk.',
+        '..kbrrbbbrrrbbbrrrrrkkk.','.kbbrbbbbbbbbbbbbrrgk...','kkbbrbbbsbbbbbbbbrrrkk..',
+        '.kbrbbssssbbbbbbrbbrrhk.','.kbbbsssbbsbbbbbrdbkkk..','kbbsbsbbssssbbbsbdfllk..',
+        '.kbsbbssssssbsssdffflk..','.ksssssssssssssdfffflk..','..kbsssnsnsssssdffffflk.',
+        '.kkssnnnnnnsssdddffflkk.','..ksnnsnnnnnsddddffflk..','...knknnnnnnsdddddfflk..',
+        '....k.knnnnnkddddfflk...','.......kkksdkkkddkkk....','.........kkdffkkk.......'
+      ],hair,3)
+      if(layer?.worried) line(246,head+32,252,head+35,ink,2)
+      else box(248,head+34,6,2,ink)
+      box(249,head+38,4,tick%35===2?1:7,ink)
+      box(244,head+46,5,2,'#ee8968')
+      box(254,head+38,1,6,mint)
+      // Headband, pads, ear cup and microphone boom.
+      for(let j=0;j<13;j++){
+        const x=212+Math.round((j-12)**2*.1)
+        box(x,head+7+2*j,10,3,ink);box(x+2,head+7+2*j,6,2,'#415677');box(x+6,head+7+2*j,2,2,'#9db7c4')
+      }
+      disc(220,head+37,14,ink);disc(219,head+36,11,'#456486');disc(219,head+37,9,'#182c4b')
+      disc(219,head+37,7,cyan);disc(219,head+37,5,'#173751')
+      box(216,head+36,6,2,mint);box(218,head+34,2,6,mint)
+      line(230,head+42,241,head+51,ink,2);box(241,head+51,12,2,ink);box(251,head+49,6,5,ink)
+      box(254,head+49,2,1,mint)
+      if(layer?.drinking || layer?.cheering) {
+        const x=layer.drinking?273:281
+        const y=layer.drinking?100-bob:92-bob-up*4
+        line(267,117-bob,x,y,ink,12)
+        line(269,117-bob,x+2,y+2,'#cc7851',8)
+        line(271,117-bob,x+3,y+3,'#f4894a',4)
+        box(x-1,y-5,14,12,ink);box(x+1,y-3,10,8,'#ffb477')
+        box(x+1,y-3,10,2,'#ffdc96')
+        if(layer.cheering) box(x-3,y-9,5,9,'#ffdc96')
+        else layer.pip()
+      }
     }
-    // side profile with a bright edge facing the monitors
-    const head=49-bob
-    sprite(189,head,[
-      '.......kk.....kk........','...kkk.kbkkkkkgrkk......','...kbbkbbrggggrrrrkkk...',
-      '....kbbrgggggggggggrk...','..kkbbrgrrrrggrgggrgkk..','.kbbrgrrbbrrbbrrrgggghk.',
-      '..kbrrbbbrrrbbbrrrrrkkk.','.kbbrbbbbbbbbbbbbrrgk...','kkbbrbbbsbbbbbbbbrrrkk..',
-      '.kbrbbssssbbbbbbrbbrrhk.','.kbbbsssbbsbbbbbrdbkkk..','kbbsbsbbssssbbbsbdfllk..',
-      '.kbsbbssssssbsssdffflk..','.ksssssssssssssdfffflk..','..kbsssnsnsssssdffffflk.',
-      '.kkssnnnnnnsssdddffflkk.','..ksnnsnnnnnsddddffflk..','...knknnnnnnsdddddfflk..',
-      '....k.knnnnnkddddfflk...','.......kkksdkkkddkkk....','.........kkdffkkk.......'
-    ],hair,3)
-    if(layer?.worried) line(246,head+32,252,head+35,ink,2)
-    else box(248,head+34,6,2,ink)
-    box(249,head+38,4,tick%35===2?1:7,ink)
-    box(244,head+46,5,2,'#ee8968')
-    box(254,head+38,1,6,mint)
-    // Headband, pads, ear cup and microphone boom.
-    for(let j=0;j<13;j++){
-      const x=212+Math.round((j-12)**2*.1)
-      box(x,head+7+2*j,10,3,ink);box(x+2,head+7+2*j,6,2,'#415677');box(x+6,head+7+2*j,2,2,'#9db7c4')
+    // The back of the chair.
+    box(171,112,65,32,ink);box(175,108,56,5,ink);box(174,114,58,30,'#273152')
+    box(176,111,53,3,'#566183');box(176,115,53,29,'#1a1e39');box(229,115,3,29,'#15162b')
+    for(let i=0;i<3;i++)box(182,120+6*i,38,2,'#282b49')
+    box(180,143,40,1,ink)
+    ctx.restore()
+    if (!layer && (p || mood==='fixed')) {
+      sprite(p?389:173,(p?44:22)-up,[
+        '.##.##.','#hh####','#h#####','.#####.','..###..','...#...'
+      ],{'#':'#ff6479',h:'#ffd6ab'},3)
     }
-    disc(220,head+37,14,ink);disc(219,head+36,11,'#456486');disc(219,head+37,9,'#182c4b')
-    disc(219,head+37,7,cyan);disc(219,head+37,5,'#173751')
-    box(216,head+36,6,2,mint);box(218,head+34,2,6,mint)
-    line(230,head+42,241,head+51,ink,2);box(241,head+51,12,2,ink);box(251,head+49,6,5,ink)
-    box(254,head+49,2,1,mint)
-    if(layer?.drinking || layer?.cheering) {
-      const x=layer.drinking?273:281
-      const y=layer.drinking?100-bob:92-bob-up*4
-      line(267,117-bob,x,y,ink,12)
-      line(269,117-bob,x+2,y+2,'#cc7851',8)
-      line(271,117-bob,x+3,y+3,'#f4894a',4)
-      box(x-1,y-5,14,12,ink);box(x+1,y-3,10,8,'#ffb477')
-      box(x+1,y-3,10,2,'#ffdc96')
-      if(layer.cheering) box(x-3,y-9,5,9,'#ffdc96')
-      else layer.pip()
-    }
-  }
-  // The back of the chair.
-  box(171,112,65,32,ink);box(175,108,56,5,ink);box(174,114,58,30,'#273152')
-  box(176,111,53,3,'#566183');box(176,115,53,29,'#1a1e39');box(229,115,3,29,'#15162b')
-  for(let i=0;i<3;i++)box(182,120+6*i,38,2,'#282b49')
-  box(180,143,40,1,ink)
-  ctx.restore()
-  if (!layer && (p || mood==='fixed')) {
-    sprite(p?389:173,(p?44:22)-up,[
-      '.##.##.','#hh####','#h#####','.#####.','..###..','...#...'
-    ],{'#':'#ff6479',h:'#ffd6ab'},3)
   }
 }

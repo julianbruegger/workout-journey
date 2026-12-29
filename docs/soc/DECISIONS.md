@@ -12,6 +12,10 @@ Training continues in the most recently worked room. Picking from all rooms by t
 
 ## Verification environment
 
+Use the same production bundle for play, screenshots and speed. G8 opens five fresh Chromium contexts. Time starts at navigation, with readiness at a painted control room and enabled report. Count at most one room composite per browser frame for three seconds after a half-second warm-up. Click through to all four choices each time. The two medians are independent. This is a local browser measurement, including local HTTP, without a simulated slow network.
+
+The repository had no lint task. Use Oxlint’s default correctness checks on the full project and deny warnings in the game and its new checks. Preserve unrelated findings for the existing maintainers. A verified build belongs to one commit and one digest of all non-Markdown project files. Interrupted verification invalidates an earlier result. Final sign-off requires verifying a clean commit after all written handoffs.
+
 Playwright owns the production server for each run and refuses to reuse a listener on port 3000. The server starts in a temporary directory with a fresh database, the built assets, migrations and Hevy disabled. Prefer the installed Chromium on this Linux host. A different browser or fonts may change pixels.
 
 ## Rules and simulation
@@ -22,6 +26,14 @@ Equipment never changes incident prices, response grades, workout credit or esca
 - Each major stage costs 80. A wrong choice costs a quarter of the displayed price, including half credits. Require the whole price before any attempt so the disabled state cannot disclose the result. A best response earns five health, an acceptable response earns none. Colleagues' weekly repairs also earn five each. Without this last effect, the weakest rolling four-week peak for weekly players was 47 in G3.
 - G3 uses 500 deterministic seeds per profile over 364 days, with independent random choices on every attempt, including retries. Simulated players visit daily except during the 90-day break. They work on affordable majors first, then the highest affordable severity. They buy the cheapest missing item after reserving 140 credits. This models regular play and does not guarantee the same outcome if the player visits only after training.
 - For weekly players, measure the median of player medians and the minimum across all rolling 28-day peaks of daily median health. For twice-weekly players use the average across all player-days and median ownership at week 26. For three workouts use median completion week, counting incomplete sets as infinite. Compare mean earned credits before spending for six versus three. The returning group trains three times per week before and after the break, with a 21-day recovery window starting on day 180.
+
+The first desktop screenshot timed out even in isolation. The journey is interactive during the illustrated fallback long before the WebGL scene that appears in both baselines. G7 now checks the rendered canvas and its 65 km signal before the same exact screenshot assertion. This adds an assertion, leaving the comparison, screenshot timeout and original baselines intact.
+
+The enlarged-text fixture supplied its own launch options, which discarded the configured Chromium path. The CI browser download returned HTTP 403. The fixture now uses the same optional executable while retaining the original 24 px minimum font and all assertions. Run the existing suite on one worker. Use `SOC_SUITE_CHROMIUM` for an available Linux headless shell just for that suite. The local alternate is Chromium 158.0.8127.0 from the npm distribution of `@sparticuz/chromium` 158.0.1, verified to support WebGL 2. G7 still compares with the baseline browser, Chromium 156. No extra runtime dependency is needed for the app.
+
+## Independent evidence
+
+The public ATT&CK HTML page rejected requests from this environment. The checker can instead read the unmodified entries for the five referenced IDs from the [official MITRE Enterprise STIX data](https://github.com/mitre-attack/attack-stix-data/tree/master/enterprise-attack) and the [NIST SP 800-53 Rev. 5.2.0 controls](https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-53/rev5/json). Keep public source downloads outside the repository. Missing or ambiguous evidence stays open.
 
 ## Connection and migration
 
