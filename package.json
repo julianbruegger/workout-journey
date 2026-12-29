@@ -29,6 +29,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/jersey-10": "^6.0.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",

@@ -4,6 +4,16 @@
 
 The [runtime](runtime.md) serves the [demo](interface.md) and checks database readiness. The [simulation](engine.md) runs locally in the browser. Demo workouts stay in the browser, so demo progress does not sync across devices. The optional [Hevy integration](hevy.md) uses the [account tables](storage.md) and keeps imported workouts separate.
 
+## Security operations simulator
+
+**Built.** Hono serves the Breach Press title, tagline and description at `/soc`. The app runs its existing session check and loads the [control room](../src/soc/Soc.tsx) on demand. It reads workout history and the demo clock. A changed account view remounts the game. The [case catalog](../src/game/socFindings.ts) and [standby reports](../src/game/shift.ts) are fictional. The game has no target connection, scanner, account write or trip save.
+
+**Decisions.** Keep `narvik.soc.v1` for the ordered repair IDs and sample entries so earlier repairs count toward the six patches. The [model](../src/game/soc.ts) derives the open cases, patches and credit balance on each render. History corrections can reduce the balance without reopening completed work.
+
+The [shift clock](../src/soc/useShift.ts) uses a separate `narvik.soc.shift.v1` entry for day counters, demo or live mode, the call serial, waiting serials and answer count. It checks the [standby rules](gameplay.md#breach-press) on entry, workout changes, focus and once per minute. Missed days are evaluated locally. No scheduled server process, account ID or workout record is needed. Source changes keep waiting calls without replaying a historical gap. Late imports may shorten a break, while existing calls stay open. All players on the same browser profile share progress even across sign-out. Tabs receive storage events, though simultaneous edits can overwrite each other. Invalid saves fall back to a fresh state. Blocked writes leave play available in memory with a warning.
+
+**Verification.** [Browser checks](../tests/soc.spec.ts) verify both storage entries, simulated import corrections, navigation, the capped queue, reloads, final repair and patch reset. The linked scenario checks that the console sent no API writes. See [interface coverage](interface.md#security-operations-center) for remaining gaps.
+
 ## Challenge links
 
 The [two-period race](gameplay.md#race-your-past-self) loads its player on demand. A Journey button keyed to the active account holds the initial history, vehicle and time until the player closes. Changing periods reads the same in-memory history. The race strips identifiers and breakdowns before running both lanes, including sessions beyond the saved arrival. Neither simulation receives the trip’s choices or a write callback. The fixed `/past` invitation supplies an empty demo even for a signed-in visitor and clears the route on opening. Its [video and postcard](challenge-card.md) are static sample files.

@@ -4,6 +4,8 @@ Turn Hevy workouts into a rail journey from Pilatus Kulm to Narvik. Leg training
 
 [Open the public app](https://workout.jubr.app/). For the Hevy test, choose **Connect Hevy → Continue to Hevy**. After authorization, check the import under **My Hevy** and open **Stats → All time**. The demo remains available without signing in.
 
+[Play Breach Press](https://workout.jubr.app/soc) · *Lift heavy. Patch often.* Join Pip on the night shift. Use your Journey workouts to fix simulated incidents, or start with the eight free credits.
+
 **New on Route.** [Ride all six regions](docs/map.md#ride-all-six-regions) from Pilatus Kulm to Narvik on one timeline. [Watch the 17-second highlights](docs/six-regions.mp4).
 
 [Race Your Past Self](docs/next-rides.md) on two [Alpine viaducts](docs/race-scene.md). Both riders lifted 117 tonnes. Who gets closer to Narvik? [Watch the 14-second sample](public/past.mp4) or [try the public race](https://workout.jubr.app/past).
@@ -17,6 +19,12 @@ Turn Hevy workouts into a rail journey from Pilatus Kulm to Narvik. Leg training
 The public [Portainer Git stack](docs/runtime.md#portainer-git-stack) checks main every five minutes and builds new commits on the server. A push can go live before CI finishes. Keep [previews](docs/runtime.md#preview-beside-a-public-deployment) and [file-based installations](docs/runtime.md#public-hevy-deployment) separate. Never start a second writer or connector for the same trip database and tunnel.
 
 On the former serving host, use the [isolated preview commands](docs/runtime.md#preview-beside-a-public-deployment) to keep the rollback volume intact. In a fresh checkout on a new host, run `docker compose up --build -d --wait` and open [Narvik or Bust](http://127.0.0.1:3000/). No account or secrets are needed. Add a demo workout, then try waiting for leg power or taking a detour. Restart resets the demo in this browser. Stop the app with `docker compose down`.
+
+**[Breach Press](http://127.0.0.1:3000/soc)** · *Lift heavy. Patch often.*
+
+Select **Breach Press** in Journey to join Pip in the [night control room](docs/screenshots/24-soc.png). [Watch the room in motion](docs/night-shift.gif) or try petting Cache under the desk lamp. Open **Patch collection → Dock Watch** to help the Hamburg crew track its equipment. Choose the first incident, read the report, pick a response and select **Apply fix**. Use **Next fix** to continue. The eight starting credits cover the [entire Hamburg patch](docs/screenshots/25-dock-watch.png).
+
+[Journey workouts earn repair credits](docs/gameplay.md#breach-press). To practice without workout history, choose **Workouts → Use sample workout**. To try the [standby calls](docs/screenshots/26-standby.png) in a fresh Journey demo, select **Add demo workout → Wait → Skip 8 demo days**, then open Breach Press. Answer any call for free. Repairs and practice leave your trip and Hevy unchanged.
 
 On **Journey**, select **Race Your Past Self**. The [sample](public/past-preview.jpg) opens on day three. Watch leg day lift the gate, then select **Race Your Past Self → Start race**. Try **Fork**, **Results** and **Why?**. **Invite** previews the fictional question, link, postcard and film. A linked trip with workouts in both periods opens on [your last 28 days against the preceding 28](docs/gameplay.md#race-your-past-self). Choose **Race periods** for the sample, year to date or two months.
 

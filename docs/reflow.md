@@ -2,7 +2,7 @@
 
 ## Built
 
-At narrow widths, the [journey header](../src/style.css) can move the account and restart controls onto a separate line. At standard text size the narrower logo and spacing leave room for **Connect Hevy** and **Restart demo** in the first row at 320 px. The four navigation buttons can form two rows. The camera strip stays inside the scene. The vehicle picker and obstacle readings can wrap under their labels. The route distance can take a separate line below the station names and wrap between the current and total distance.
+At narrow widths, the [journey header](../src/style.css) can move the account and restart controls onto a separate line. At standard text size the narrower logo and spacing leave room for **Connect Hevy** and **Restart demo** in the first row at 320 px. At tight widths the four navigation buttons and the [Breach Press link](interface.md#security-operations-center) hide their icons to keep the labels on one line. With larger text the controls can wrap across rows. The camera strip stays inside the scene. The vehicle picker and obstacle readings can wrap under their labels. The route distance can take a separate line below the station names and wrap between the current and total distance.
 
 On [Route](map.md), the camera modes and station or obstacle tabs wrap as space runs out. The climb profile keeps a minimum width for each reading. The active stop and its requirements can wrap independently. The header button moves focus past the map to the obstacle selector.
 

@@ -11,7 +11,7 @@ import { useLinkedChoices, type Choice } from './linkedChoices.ts'
 import { useJourneyFocus } from './journeyFocus.ts'
 import Stats from './Stats.tsx'
 import { vehicles } from './vehicles.ts'
-import { ChartColumn } from 'lucide-react'
+import { ChartColumn, ShieldCheck } from 'lucide-react'
 import Miniature from './Miniature.tsx'
 import RestDayPass from './RestDayPass.tsx'
 import {earnedRestDay} from './game/restDay.ts'
@@ -43,6 +43,8 @@ import './choice.css'
 import Account, {ImportStatus,SessionCheck,type AccountState} from './Account.tsx'
 
 const PastRacePlayer=lazy(()=>import('./PastRacePlayer.tsx'))
+const Soc=lazy(()=>import('./soc/Soc.tsx'))
+const socPath=location.pathname==='/soc'||location.pathname==='/soc/'
 const tabs = { Journey: TrainTrack, Route, 'Trip log': BookOpen, Stats: ChartColumn }
 type Tab = keyof typeof tabs
 type Destination = number|'latest'|{card:number}|'train'|'timetable'
@@ -457,6 +459,13 @@ function App() {
     const timer = window.setTimeout(step,1200/replay.speed)
     return ()=>window.clearTimeout(timer)
   },[replay,tab,prompt,finalFrame,reset])
+  if(socPath) {
+    const loading=<main className="soc-loading" role="status">Loading Breach Press…</main>
+    if(session==='checking') return loading
+    return <Suspense fallback={loading}>
+      <Soc key={account.view??'demo'} workouts={workouts} live={!!live} demoTime={live?0:endTime} unavailable={unavailable}/>
+    </Suspense>
+  }
   if(session==='checking') return <>
     <header><div className="wrap mast"><Brand/></div></header>
     <SessionCheck signingIn={returning.current}/>
@@ -583,6 +592,7 @@ function App() {
           const ItemIcon = tabs[item]
           return <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => navigate(item)}><ItemIcon/>{item}</button>
         })}
+        {!replay && <a className="soc-link" href="/soc" title="Lift heavy. Patch often."><ShieldCheck aria-hidden="true"/>Breach Press</a>}
       </nav>
       <div className="tools">{replay?<span>Replay</span>:<Account key={account.view} account={account} unavailable={unavailable} summary={importSummary} refresh={refresh} onDisconnect={()=>{clearAccount();channel.current?.postMessage('signed-out')}}/>}
         {replay ? <button aria-label="Exit replay" onClick={end}><X/></button> :

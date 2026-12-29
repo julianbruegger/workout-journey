@@ -12,6 +12,8 @@ The site operator’s server handles the connection and stores [workout summarie
 
 The [measurement section](http://127.0.0.1:3000/privacy#measurements) explains local CSV processing, visibility within the browser profile and separate deletion of the [measurement log](stats.md#measurements). Sign-out, disconnect and demo reset leave the log intact. Clearing the site's browser data removes the log but leaves any exported files.
 
+The demo section explains [Breach Press storage](architecture.md#security-operations-simulator). Alongside fictional repair IDs and sample entries, this browser keeps game and demo day counters, the training source, rest days and standby call numbers and counts. Someone sharing the browser profile could infer a training break. No workout record or account identifier is copied into these entries. **Reset Breach Press → Reset progress** clears the log and starts a new shift clock independently of Journey, Hevy and measurements.
+
 The [sharing section](http://127.0.0.1:3000/privacy#sharing) explains the [race invitations](challenge-card.md). Freight and Beat Berta links open fixed samples. The cow race link omits the player’s record. The optional three-round link includes the number correct on the sample. The recipient can see this total. No invitation includes a personal workout or the individual answers.
 
 Opening the [rest day pass](postcards.md#rest-day-pass) fetches a fixed public picture from this site without cookies or referrer. The picture does not identify a player, the trip, the dates or how long the break was. The device chooser receives the same file as the download. The stamp has no server record.

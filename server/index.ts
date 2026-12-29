@@ -19,6 +19,13 @@ const settings=readSettings()
 app.get('/privacy',privacyPage(process.env,settings!==null))
 app.get('/privacy/',c=>c.redirect('/privacy'))
 const shell=readFileSync('dist/index.html','utf8')
+const socShell=shell.replace(/<title>.*?<\/title>/,'<title>Breach Press · Lift heavy. Patch often.</title>')
+  .replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Lift heavy. Patch often. Turn workouts into repair credits and resolve 48 simulated vulnerabilities across six railway stations." />')
+app.get('/soc',c=>{
+  c.header('Cache-Control','no-cache')
+  return c.html(socShell)
+})
+app.get('/soc/',c=>c.redirect('/soc'))
 for(const race of ['freight','berta','past'] as const){
   app.get('/'+race,challengePage(shell,process.env.APP_URL,race))
   app.get('/'+race+'/',c=>c.redirect('/'+race))

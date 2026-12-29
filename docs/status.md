@@ -1,5 +1,11 @@
 # Project status
 
+## Breach Press release
+
+**[Breach Press](interface.md#security-operations-center)** at `/soc` turns workouts into [repair credits](gameplay.md#breach-press) for 48 simulated vulnerabilities. Pip’s [night shift](night-shift.gif) has a desktop [inbox and response pane](screenshots/24-soc.png) and a compact phone view. [Standby calls](screenshots/26-standby.png) arrive after two rest days and cost no credits. Up to three wait at once. Repairs, patches and the shift clock are local to the browser profile. Trips and Hevy stay unchanged.
+
+The build, type check, 306 Node tests and 25 Chromium checks passed, including nine Breach Press checks. A touch simulation cleared all 48 permanent cases. The [Portainer stack](runtime.md#portainer-git-stack) builds the subpage from main with the rest of Journey. Confirm [the public subpage](https://workout.jubr.app/soc), health and signed-out Hevy availability after rollout. Other browser engines, physical devices, spoken feedback and a real import still need verification.
+
 ## Available in the public app and local demo
 
 - **Route → [Ride all six regions](map.md#ride-all-six-regions)** travels 3,600 km from Pilatus Kulm to Narvik. Choose a chapter, station or pass, change speed and switch between 2D and 3D. Try km 257 for the castle, km 1350 for the lighthouse and km 1840 for the Swedish lake. At Riksgränsen the train continues onto the final viaduct. [Watch the 17-second highlights](six-regions.mp4).

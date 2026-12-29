@@ -4,6 +4,8 @@
 
 The English demo in `src/main.tsx` has four views. Journey combines a landscape, distance travelled along the main line, the next action, vehicle selection and the leg tank. Route lists requirements and detours for all 16 obstacles. Trip log shows obstacle events and demo or imported workouts, newest workout first. Stats shows training trends independently of vehicle and route choices.
 
+The **Breach Press** link opens a separate [security operations game](#security-operations-center) outside replay.
+
 The [first screen](screenshots/11-departure.png) offers two ways to use the same example. **Race the freight train** invites a guess on flat track without starting a trip. **Add demo workout** spends 42 t of rolling power on the selected vehicle.
 
 1. Keep the rail bike and select **Add demo workout**. The first 42 t upper-body example stops at Hauenstein with 5 km saved.
@@ -20,6 +22,16 @@ Give the race its own button beside the workout on an empty demo. Both stack on 
 - Store synthetic workouts, the selected vehicle and decisions under `narvik.demo.v1` in browser local storage. Reloads resume on the same origin. With storage disabled, the app runs in memory. The synthetic demo works without an account. Optional live imports are separate.
 - Each sample moves the simulated clock by one day. Examples for a blocked player cover the missing requirement. A detour example pays the distance remaining plus 5 km. These are illustrative inputs, never training targets. Normal examples contribute 42 t even on heavy vehicles so the mass difference is visible.
 - Recalculate through the [engine](engine.md) after each action. The tank shows the next climb's target and the journey heading explains the immediate obstacle. Main-line distance can stay fixed while travelling a detour.
+
+## Security operations center
+
+**Built.** Open **Breach Press** or `/soc` to join Pip in the [pixel-art control room](screenshots/24-soc.png). A red beacon and Pip’s message announce [standby calls](gameplay.md#breach-press). Answer them for free, use workout credits to repair the six systems, or pet Cache under the lamp. **Inbox** shows incoming calls and one priority case per unfinished system. The selected case appears alongside the list on desktop and opens in a dialog on screens up to 780 px wide. For permanent repairs, **Next fix** stays within the current system and active filters. For standby calls it opens the next matching call.
+
+**Case files** supports search by title, case number, asset, system and station. **Systems** shows the six missions and remaining severities. **Patch collection** lists the cost of each crew’s outstanding repairs and suggests the cheapest affordable patch. **Activity log** lists completed repairs, sample workouts and the number of calls answered. **Workouts** shows credits and the standby rule. **Reset Breach Press** restarts the shift and clears repairs, patches, samples and calls for this browser profile.
+
+**Decisions.** The [room](../src/soc/room.ts) places the map on Pip’s monitor so the report and responses have space on the desk. The [canvas](../src/soc/ControlRoom.tsx) uses a 512 × 144 pixel grid at eight frames per second and stops animating when hidden or reduced motion is requested. The train, blinking lights and reactions carry no exclusive game information. Text, controls and the [patch meter](screenshots/25-dock-watch.png) remain available without animation. The bundled Jersey 10 font supplies the display lettering. Narrow screens crop the room around Pip and Cache. **Back to Journey** reloads the trip, so temporary camera and workshop settings are lost. The link stays out of replays.
+
+**Verification.** Nine [Breach Press browser tests](../tests/soc.spec.ts) passed in Chromium. Coverage includes keyboard use, automated accessibility checks, the cat, saved patches, a simulated linked account, storage failure, two tabs, the first standby call on day three and skipped demo days. A 390 × 844 touch simulation cleared all 48 permanent cases with 14 samples and reloaded with all six systems secured. Six views at 27 widths from 320 to 1,920 px with standard and 24 px minimum text showed no horizontal overflow. The [animated sample](night-shift.gif) shows the regular watch, alarm, successful fix and cat reaction over 80 frames. Firefox, WebKit, physical devices, spoken feedback and a live import remain unverified for this mode.
 
 ## Compare routes
 

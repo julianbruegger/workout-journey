@@ -39,6 +39,38 @@ These are totals for the section. The preview excludes an optional 120 km bypass
 
 After arrival, [Watch your finish](workout-ride.md#watch-your-finish) follows the last 80 km of main line. A bypass around Riksgränsen appears separately as 120 km extra. The arrival total includes every paid detour on the trip.
 
+## Breach Press
+
+**Built.** Six crews each run one railway system. Secure them in any order, independently of the train’s location. Each correct repair fills one of eight marks toward that crew’s patch. The eighth earns the patch and reveals the crew’s outcome. Patches cost no extra credits and confer no gameplay advantage.
+
+| System | Station | Crew patch | Credits for all eight fixes |
+| --- | --- | --- | ---: |
+| Ticketing | Pilatus | Summit Pass | 30 |
+| Dispatch | Frankfurt | Night Shift | 43 |
+| Equipment | Hamburg | [Dock Watch](screenshots/25-dock-watch.png) | 8 |
+| Signals | Copenhagen | Signal Boost | 20 |
+| Identity | Stockholm | Key Keeper | 43 |
+| Freight | Narvik | Polar Haul | 30 |
+
+The [inbox](screenshots/24-soc.png) lists standby calls first, then one top finding per unfinished system. Filter by system or severity in **Case files** and choose one of three responses based on the evidence. A wrong answer costs nothing. A correct, affordable repair spends credits once. Review permanent repairs in **Activity log**.
+
+**Standby calls.** Take two rest days after a qualifying workout. Starting on day three without training, Pip receives one [extra incident](screenshots/26-standby.png) per day. A Monday lift leaves Tuesday and Wednesday clear. The first call arrives on Thursday if there’s no new workout. The queue holds three calls. Further days at capacity add no debt. Clearing a slot leaves it empty until another eligible day. Six fictional reports rotate without repeating a waiting report. **Resolve call** costs zero credits and leaves the 48 permanent cases and six patches intact. A workout restarts the rest period and leaves unanswered calls in the inbox.
+
+Days change at midnight UTC. A first visit uses the latest qualifying workout or starts fresh with no history. A demo also counts skipped Journey days. If real time and the demo both advance, the longer interval counts once. A sample workout restarts the rest period only in demo mode. With Hevy connected, only qualifying imports do so. **Reset Breach Press** clears calls and starts a fresh rest period.
+
+| Severity | Findings | Credits per fix | Total |
+| --- | ---: | ---: | ---: |
+| Critical | 6 | 8 | 48 |
+| High | 12 | 5 | 60 |
+| Medium | 18 | 3 | 54 |
+| Low | 12 | 1 | 12 |
+
+**Decisions.** Free calls keep the shift playable when credits run out. The three-call limit means players can take long breaks without returning to weeks of extra tasks. Eight starting credits let a new player choose between a critical fix and a complete first patch. All eight Hamburg findings are low severity and cost one credit each. A workout with counted weight or at least one eligible working set earns one credit. Add one per complete 1,000 kg of combined leg and other volume, capped at 12 credits per workout. Fractions stay within that session. Count the current demo or linked history, including sessions after Narvik. Train weight and decisions have no effect. [Changes to the history](architecture.md#security-operations-simulator) can lower the balance, even below zero. Prior repairs stay resolved. New workouts cover the difference first.
+
+For example, a fresh demo has eight credits. Restricting the exposed Frankfurt console to the management network costs all eight. An 11 t **Breach Press sample workout** adds 12 credits. Fixing Stockholm’s missing second factor costs eight, leaving four. The 42 t Journey demo also earns 12 credits. Samples can be repeated until the available balance covers the remaining repairs.
+
+**Verification.** The [game tests](../src/game/soc.test.ts) check the catalog, choices, decimal thresholds, session cap, zero volume, reduced balances, duplicates, saved progress, all six patch costs and each step toward Dock Watch. The [shift tests](../src/game/shift.test.ts) cover day boundaries, late imports, skipped days, the queue limit, load validation and repeat reports. Clearing all 48 costs 174 credits. With no Journey workouts, 14 samples plus the starting balance leave two credits.
+
 ## Race Your Past Self
 
 **Built.** The [two-period race](../src/game/pastRace.ts) starts both riders at Pilatus with the same vehicle, empty tanks and no route choices. The simulation applies the ordinary 14-day automatic bypass. Compare main-line distance at the same elapsed stage. Keep bypass travel separate. If both reach Narvik, the shorter elapsed time from the start of the period wins. Exact ties stand. An empty period offers the sample. A session without rolling power still counts.

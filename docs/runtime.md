@@ -38,6 +38,14 @@ docker compose logs app
 
 Open [the demo](http://127.0.0.1:3000/) and [the readiness endpoint](http://127.0.0.1:3000/api/health). A successful database read returns HTTP 200 and `{"ok":true}`. A failed read returns 503. If the port is taken, set `JOURNEY_PORT` in the environment or in a local `.env` file. Only the host port changes. No credentials are required.
 
+### Breach Press subpage
+
+**Built.** The Journey server serves [Breach Press](https://workout.jubr.app/soc) at `/soc` and redirects `/soc/` there. Journey remains at `/`. The [Portainer Git stack](#portainer-git-stack) rebuilds both pages together. No new environment variables, volumes, tunnel rules or database migrations are required.
+
+**Decisions.** The same origin lets the game reuse Journey’s Hevy session and demo workouts. The browser loads the room on demand and [keeps repairs locally](architecture.md#security-operations-simulator). Repairs stay on that browser even if a player opens the same trip elsewhere.
+
+**Verification.** A local image built from a Git export with the build host’s trusted certificates mounted for npm passed health, signed-out account, privacy, page title, redirect and JavaScript checks in both demo and synthetic Hevy configurations. On the public origin, verify that `/api/health` reports `ok`, a signed-out `/api/account` reports `enabled: true`, and Journey opens **Breach Press** with the title *Breach Press · Lift heavy. Patch often.* A successful session check alone does not verify a workout import.
+
 ### Challenge links
 
 The production server serves three sample races and their [starting-line images](challenge-card.md). Each of `/freight`, `/berta` and `/past` has a matching `-preview.jpg`. The fictional past race also has a 14-second `/past.mp4` download. A local build uses root-relative paths in its preview. To advertise absolute URLs on a public demo, set `APP_URL` to the HTTPS origin without a trailing slash before starting Compose. The Hevy override already requires this value. The copied invitation always uses the origin open in the browser. Vite can open all three races but preview metadata needs the combined build.

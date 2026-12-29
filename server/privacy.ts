@@ -93,6 +93,7 @@ export function privacyPage(env: NodeJS.ProcessEnv, hevyEnabled: boolean): Handl
       <div>
         <p>Your browser saves demo workouts, including any custom entries, along with your vehicle, route choices and simulated time in local storage. The app uses these details to resume the demo. They stay separate from Hevy.</p>
         <p>Anyone using this browser profile can see the saved demo. Use <strong>Restart demo</strong> and confirm <strong>Restart</strong> to reset it, or clear this site’s browser data.</p>
+        <p><a href="/soc">Breach Press</a> calculates repair credits from the current workout history. Your browser saves fictional repair IDs, sample entries and a separate shift clock. The clock stores the last game day, demo day, training source, days without training and standby call numbers and counts. It stores no workout details or account ID. Anyone using this browser profile shares that progress. Sign-out, disconnect and restarting the demo leave it in place. Choose <strong>Reset Breach Press</strong> and confirm <strong>Reset progress</strong> to clear progress and start a new shift clock.</p>
       </div>
     </section>
     <section id="measurements">
