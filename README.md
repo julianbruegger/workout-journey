@@ -108,6 +108,8 @@ Hevy account linking is opt-in. Read the [operator checklist](docs/hevy.md) and 
 
 ## Verification
 
+For the [Breach Press audit](docs/soc/AUDIT.md), run `npm ci`, `npm run build` and `npx playwright test --config scripts/soc/playwright.config.ts scripts/soc/narvik.spec.ts`. Leave port 3000 free. Playwright starts and stops an isolated local app with Hevy disabled. Use the installed Linux Chromium, set `SOC_CHROMIUM` to the browser executable or install Chromium with `npx playwright install chromium`.
+
 With an isolated demo running, use `node scripts/regional-film.mjs --proof` to check eight shots in `test-results/regions`. Run without `--proof` with FFmpeg on PATH to regenerate the [six-region highlights](docs/six-regions.mp4). The script uses Playwright Chromium, defaults to the loopback preview on port 3127 and accepts a local `JOURNEY_URL`. It supplies an empty account and blocks off-site requests.
 
 To time the 3D startup, start an [isolated Docker preview](docs/runtime.md#preview-beside-a-public-deployment) and run `node scripts/measure-loading.mjs` with Playwright Chromium installed. The [loading check](docs/runtime.md#first-ride-loading) reports three cold visits at a simulated 1.6 Mbps. It uses the demo with Hevy disabled.
