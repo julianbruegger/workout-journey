@@ -97,6 +97,64 @@ export const sprites:Record<string,string[]>={
     '..kkk........','.koyykkkkkk..','.khyyyyyyyk..','kyoyyyyyooyk.',
     '.koyyyyyoyyk.','..kkkkkkkkykb','....b...b.bb.','..bb.bbbbbbbb',
   ],
+  fern:[
+    '.....kk......','..kk.kjkk.kk.','.kjgkkjgkkjgk','..kgckjgkjck.',
+    '.kkkgkggkgkk.','kjgggkgkgcgjk','.kkkcgggckkk.','...kkkgkkk...',
+    '..kyyyyyyyk..','..kooooorrk..','...kyooork...','...kyoorrk...','....kkkkk....',
+  ],
+  sorter:[
+    '..kk....kk...','..kwkkkkhwk..','.kkhhwwhhkkk.','.kwkhhhhkwhk.',
+    '.kwwkkkkwwhk.','kkkkkyyykkkkk','kooyyyyyyoork','koykkkkkkkyok','koyphhhhhkyok',
+    'koyyyyyyyyook','krrrrrrrrrrrk','kkkkkkkkkkkkk',
+  ],
+  safe:[
+    '.kkkkkkkkkkk.','kllllllllllmk','kimmmmmmmmvuk','kivkkkkkkkvuk','kivkuuyyukvuk',
+    'kivkuyhhykuuk','kivkuyhhykuuk','kivkuuyyukvuk','kivkkkkkkkvuk','kimmmmmmmmvuk',
+    'kuuuuuuuuuuuk','.kkkkkkkkkkk.',
+  ],
+  laptop:[
+    '.kkkkkkkkkkk.','.kmmmmmmmmsk.','.kmktjjjjktk.','.kmktggggktk.','.kmktggggktk.',
+    '.kmktccggktk.','.kuuuuuuuuvk.','kkkkkkkkkkkkk','ksssssssssssk','.kmmuuuuummk.','..kkkkkkkkk..',
+  ],
+  tester:[
+    '.......kkkk..','......kpyoyk.','..kkkkkykkoyk','.khhhhyk.koyk','.kykkkkk.koyk',
+    '.kykjjkk.kkok','.kykkkkk..kpk','.kyyoyok..kpk','.kyykyok..kpk','.kyyoyok.kkok',
+    '.kooorrkkyoyk','..kkkkkkkook.','.........kk..',
+  ],
+  tape:[
+    '.kkkkkkkkkkk.','kvsssssssssvk','kvukkkukkkuvk','kuksskksskuuk','kuksmkksmkuuk',
+    'kvukkukkkkuvk','kvvmmmmmmmvvk','kuuuhhhhhhuuk','kvvvvvvvvvvuk','.kkkkkkkkkkk.',
+  ],
+  terminal:[
+    '.kkkkkkkkkkk.','kssssssssssmk','kmkkkkkkkkkuk','kmktttjjttkuk','kmkttjjjgtkuk',
+    'kmktjggggtkuk','kmktttttttkuk','kmkkkkkkkkkuk','kuuuuuuuujjuk','.kkkkkkkkkkk.',
+    '....kmmuk....','..kmmmmmmmk..','..kkkkkkkkk..',
+  ],
+  radio:[
+    '..kk.........','..klk........','...klk.......','....klk.kkk..','.kkkkkkkkkkk.',
+    'kggggggggggck','kckkkkkkyyyck','kckmtmkktktck','kcktmtkkyyyck','kckmtmkkyyyck',
+    'kckkkkkktktck','keeeeeeeeeeek','.kkkkkkkkkkk.',
+  ],
+  printer:[
+    '..kkkkkkkkk..','..kwwwwwwhk..','..kwmmmmwhk..','..kwmmmmwhk..','.kkkkkkkkkkk.',
+    'kssssssssssmk','kmjjmmmmmmmuk','kmmkkkkkkmmuk','kumkwhhhwkmuk','kuukwmmmwkuuk',
+    '.kkkwhhhwkkk.','..kwmmmmmwk..','..kkkkkkkkk..',
+  ],
+  kit:[
+    '....kkkkk....','...kykkkyk...','.kkkkkkkkkkk.','kzzzzzzzzzzrk','kzzzzwwzzzzrk',
+    'kzzzzwwzzzzrk','krzwwwwwwzzrk','krzwwwwwwzzrk','krzzzwwzzzzrk','krzzzwwzzzzrk',
+    'krrrrrrrrrrbk','.kkkkkkkkkkk.',
+  ],
+  beacon:[
+    '.....kkk.....','...kkyyykk...','..kyyhhhhyk..','..koowhyyyok.','..koowhyyyok.',
+    '..koowhyyyok.','..krooyyyook.','..krooyyyook.','.kkkkkkkkkkk.','kssssssssssmk',
+    'kvmvvvvvvvvuk','kuuuuuuuuuuuk','.kkkkkkkkkkk.',
+  ],
+  globe:[
+    '....kkkkk....','..kklllllkk..','.kllwiiiillk.','.klwiiwiivvk.','klwiiiiiwiivk',
+    'klwiwwiiiivvk','kliwgwwiwwvvk','klggcgwgcgwvk','.klwwwwwwwlk.','..klllllllk..',
+    '...kkkkkkk...','..koyhhhyok..','..kkkkkkkkk..',
+  ],
   mail:[
     'jjjjjjjjjjjjj','jg.........gj','j.g.......g.j','j..g.....g..j','j...g...g...j','j....ggg....j','j..gg...gg..j','jgg.......ggj','jjjjjjjjjjjjj',
   ],

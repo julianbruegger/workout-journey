@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the Night watch equipment shelf and career wall. Buy 12 visible items, earn eight ranks through decisions and collect 20 permanent pins, including two for recovery.
+
 - Night watch now shows health, storms, leave and workout arrivals in the room. Take the lift to a report or check in with the crew over the radio. The room supports reduced motion.
 
 - Added 24 Night watch investigations, each with two versions of the evidence, plus three major incidents spanning three rooms each. Use `node scripts/soc/content.ts` to validate the catalog and export unmarked questions.

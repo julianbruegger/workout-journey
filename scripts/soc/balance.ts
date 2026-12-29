@@ -1,5 +1,6 @@
+import {awards,position} from '../../src/soc/watch/career.ts'
 import {advance, balance, buy, cost, respond, startWatch, type Lift} from '../../src/soc/watch/engine.ts'
-import {prices, rules} from '../../src/soc/watch/rules.ts'
+import {career, gear, prices, rules} from '../../src/soc/watch/rules.ts'
 
 const players=500, days=52*7
 const profiles = [1,2,3,6,'return'] as const
@@ -52,7 +53,8 @@ function simulate(profile:Profile,seed:number) {
     health.push(s.health)
   }
   const free=s.ledger.reduce((sum,t)=>sum+Math.max(0,t.amount),0)
-  return {health,kitWeek,halfway,recovered,free,attempts}
+  return {health,kitWeek,halfway,recovered,free,attempts,rank:position(s).rank,
+    earned:awards(s).filter(a=>a.earned).map(a=>a.name)}
 }
 
 function run(profile:Profile) {
@@ -65,7 +67,8 @@ function run(profile:Profile) {
     profile, average, median:median(group.map(p=>median(p.health))),
     minimumPeak, items26:median(group.map(p=>p.halfway)), allWeek:median(group.map(p=>p.kitWeek)),
     free:sum(p=>p.free)/players, recovered:sum(p=>Number(p.recovered))/players,
-    attempts:sum(p=>p.attempts),
+    attempts:sum(p=>p.attempts), ranks:Math.max(...group.map(p=>p.rank))+1,
+    awards:new Set(group.flatMap(p=>p.earned)).size,
   }
 }
 
@@ -74,6 +77,8 @@ const results=profiles.map(run)
 console.table(results)
 const [one,two,three,six,back]=results
 const checks=[
+  ['Progression reachable',gear.length===12&&prices.length===gear.length&&career.ranks.length===8&&
+    results.some(group=>group.ranks===8)&&results.some(group=>group.awards===20)],
   ['1/week health',one.median>=30&&one.minimumPeak>=50],
   ['2/week health and equipment',two.average>80&&two.items26>=3],
   ['3/week purchase window',three.allWeek>=25&&three.allWeek<=35],

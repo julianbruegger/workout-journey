@@ -2,6 +2,15 @@
 
 Newest entry first. Never delete entries.
 
+## L-006 Verify purchases before testing an equipment bonus
+- Date, commit: 2026-12-29, package 6 progression
+- Trigger: Wrong assumption about simulated ownership before the recovery test.
+- What went wrong: The test expected 52 health with the rescue kit. The player came back at 50.
+- Cause (proven or suspected): Proven. The cheapest-first player owned only items 0–8 at day 180. The kit is item 9.
+- Fix: The targeted test saves for the kit first and checks ownership. G3 retains its original purchase order.
+- Check: `src/game/watchCareer.test.ts` checks the equipped player. `src/game/watch.test.ts` retains the unequipped return at 50.
+- Seen: 1
+
 ## L-005 Keep demo report selection local
 - Date, commit: 2026-12-29, 476da89
 - Trigger: The existing four-report rotation check failed after adding the remaining rooms.

@@ -9,6 +9,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Package 3 started 2026-12-29 21:53 UTC. Active lesson rules: none.
 - Package 4 started 2026-12-29 22:00 UTC. Active lesson rules: none.
 - Package 5 started 2026-12-29 22:08 UTC. Active lesson rules: none.
+- Package 6 started 2026-12-29 22:21 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -23,13 +24,16 @@ Branch `night/breach-press`. Local clock UTC.
 
 - Package 5. Rendered, inspected and corrected the [sprite sheet](sprites.png) before use. Added the lift, room states, weather, 60 radio lines and 12 events.
 
+- Package 6. Added 12 visible upgrades, eight ranks and 20 permanent pins. Rendered, inspected and corrected the equipment sheet before use.
+
 ## Next
-- Package 6. Add equipment, achievements and career ranks, prove reachability and rerun G3 with effects.
+- Package 7. Run the combined gates, inspect both viewports, obtain independent reviews, address the findings and write the morning report.
 
 ## Blocked
 - None.
 
 ## Last gates
+- Package 6 build, type checks, 20 focused Node tests and 14 Chromium tests passed. G3 with equipment passed all five profiles, including completion in week 32 at three workouts per week. One deterministic player also reached all ranks and all pins.
 - Package 5 production build, both type checks, 16 focused Node and 21 Chromium tests passed, including G6 at 390 × 844 and 1440 × 900, G4 scenarios and the nine legacy station tests. No skips.
 - Package 4 G5 passed (24 routine, three major, 66 variants). Build, type checks, 15 focused Node and six browser tests passed. Independent blind review is due in package 7.
 - Package 3 production build, type checks, 230 Node tests including G4 scan and route, four G4 browser checks, two G7 comparisons, two privacy browser checks passed. Only synthetic data used.

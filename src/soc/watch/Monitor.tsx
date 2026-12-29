@@ -33,7 +33,7 @@ export function Monitor({session,incident,apply,close}:{
   </article>
 }
 
-export type Receipt={choice:Response,lesson:string,spent:number,delta:number,follow:string,continues:boolean}
+export type Receipt={gains:string[],promotion?:string,choice:Response,lesson:string,spent:number,delta:number,follow:string,continues:boolean}
 export function Debrief({receipt,back}:{receipt:Receipt,back:()=>void}) {
   const {choice,lesson,spent,delta,follow,continues}=receipt
   return <article className="watch-monitor watch-result" aria-labelledby="result-title">
@@ -43,6 +43,8 @@ export function Debrief({receipt,back}:{receipt:Receipt,back:()=>void}) {
     <p>{choice.why}</p>
     {choice.grade==='acceptable'&&<p>Expect a low incident in {follow} in 3 to 6 days.</p>}
     {choice.grade!=='wrong'&&<blockquote><Pixel name="star"/>{lesson}</blockquote>}
+    {receipt.promotion&&<h3>Promoted to {receipt.promotion}</h3>}
+    {!!receipt.gains.length&&<p className="watch-earned">Pins earned · {receipt.gains.join(' · ')}</p>}
     <button className="bp-primary" onClick={back}>{choice.grade==='wrong'?'Try again':continues?'Next stage':'Return to desk'} <Pixel name="right"/></button>
   </article>
 }

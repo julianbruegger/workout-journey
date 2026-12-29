@@ -1,3 +1,4 @@
+import {benefit} from './career.ts'
 import {connections, prices, rooms, rules as r, type Room, type Severity} from './rules.ts'
 
 export type Outcome = 'best' | 'acceptable' | 'wrong'
@@ -15,7 +16,7 @@ export type Watch = {
   serial:number, open:Incident[], pending:{due:number,room:Room,cause:'spread'|'follow-up'}[],
   nextRoutine:number, nextMajor:number, lastWorkout:number|null, lastHelp:number|null,
   health:number, seen:Record<string,true>, ledger:Transfer[], equipment:number[],
-  helped:number, comebacks:number, fixes:number, best:number, majors:number,
+  helped:number, comebacks:number, restored?:boolean, fixes:number, best:number, majors:number,
 }
 export type Lift = {key:string,day:number,volume:number}
 export const civilDay = (date:Date) => Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000
@@ -41,6 +42,7 @@ function pick<T>(s:Watch,items:readonly T[]) {
 }
 function changeHealth(s:Watch,delta:number) {
   s.health=Math.min(r.maxHealth,Math.max(r.minHealth,s.health+delta))
+  if(s.comebacks>0&&s.health>=r.startHealth) s.restored=true
 }
 export function startWatch(day:number,seed:number):Watch {
   const s:Watch={
@@ -85,7 +87,8 @@ export function respond(s:Watch,id:number,outcome:Outcome) {
   if(outcome==='wrong') return true
   if(outcome==='best') {
     s.best++
-    changeHealth(s,r.fix)
+    const urgent=i.level==='High'||i.level==='Major'
+    changeHealth(s,r.fix+benefit(s,i.room)+benefit(s,'best')+(urgent?benefit(s,'urgent'):0))
   } else {
     const delay=r.delayMin+Math.floor(random(s)*(r.delayMax-r.delayMin+1))
     s.pending.push({due:s.duty+delay,room:i.target,cause:'follow-up'})
@@ -108,7 +111,7 @@ function finishDay(s:Watch) {
   const gap=s.day-(s.lastWorkout??s.started)
   const loss=s.open.reduce((n,i)=>n+(i.level==='Major'?0:r.loss[i.level]),0)
   const major=s.open.some(i=>i.level==='Major')
-  changeHealth(s,s.open.length ? -Math.min(r.routineCap,loss)-(major?r.loss.Major:0) : r.cleanDay)
+  changeHealth(s,s.open.length ? -Math.min(r.routineCap,loss)-(major?r.loss.Major:0) : r.cleanDay+benefit(s,'clean'))
   s.duty++
   for(const i of s.open) {
     const age=s.duty-i.since
@@ -142,6 +145,7 @@ function help(s:Watch,day:number) {
   if(returning) {
     s.health=Math.max(r.comebackHealth,s.health)
     s.comebacks++
+    changeHealth(s,benefit(s,'return'))
     const survivor=s.open.find(i=>i.level==='Major')??routine.at(-1)
     if(survivor&&survivor.level!=='Major') {
       survivor.level='Medium'
@@ -154,7 +158,7 @@ function help(s:Watch,day:number) {
     const closed=routine.slice(0,-r.supportLeaves)
     s.open=s.open.filter(i=>!closed.includes(i))
     s.helped+=closed.length
-    changeHealth(s,closed.length*r.fix)
+    changeHealth(s,closed.length*(r.fix+benefit(s,'support')))
     s.lastHelp=day
   }
 }

@@ -16,6 +16,8 @@ Playwright owns the production server for each run and refuses to reuse a listen
 
 ## Rules and simulation
 
+Equipment never changes incident prices, response grades, workout credit or escalation timing. Tools add a small health bonus under specific conditions. The case printer awards points only for future best responses, calculated from its place in the ledger. A latched recovery flag records reaching 80 after a comeback so a later dip cannot remove the pin.
+
 - Treat the calendar day as a local date ordinal, independent of how many hours it contained. Close yesterday before processing today's workout. A closed day with an open case incurs damage before escalation. A full queue defers promised consequences but discards excess random arrivals.
 - Each major stage costs 80. A wrong choice costs a quarter of the displayed price, including half credits. Require the whole price before any attempt so the disabled state cannot disclose the result. A best response earns five health, an acceptable response earns none. Colleagues' weekly repairs also earn five each. Without this last effect, the weakest rolling four-week peak for weekly players was 47 in G3.
 - G3 uses 500 deterministic seeds per profile over 364 days, with independent random choices on every attempt, including retries. Simulated players visit daily except during the 90-day break. They work on affordable majors first, then the highest affordable severity. They buy the cheapest missing item after reserving 140 credits. This models regular play and does not guarantee the same outcome if the player visits only after training.

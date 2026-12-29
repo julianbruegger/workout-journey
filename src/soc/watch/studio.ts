@@ -1,8 +1,10 @@
 import {drawRoom} from '../room.ts'
-import {palette as p,emblems,stamp} from './sprites.ts'
+import {gear} from './rules.ts'
+import {palette as p,emblems,stamp,sprites} from './sprites.ts'
 
 export type Scene = {
   state:'warm'|'busy'|'dim'|'storm'|'leave', focus:number, clear:boolean[],
+  equipment:number[], rank:number,
   weather:'snow'|'rain'|'clear', delivery:boolean, pet:boolean, cheer:boolean, prop?:string,
 }
 type Context=CanvasRenderingContext2D
@@ -118,6 +120,26 @@ function workstation(ctx:Context,scene:Scene,tick:number) {
     }
   }
   if(prop&&!away) stamp(ctx,prop,140,77,2)
+  // A built-in shelf below the lamp, six spaces on each level.
+  draw(p.k,340,109,101,35)
+  for(const top of [110,126]) {
+    draw(p.d,342,top,97,13)
+    draw(p.A,341,top+13,99,1)
+    draw(p.r,341,top+14,99,1)
+    for(let x=342;x<=438;x+=16) draw(p.u,x,top,1,13)
+  }
+  for(const id of scene.equipment) {
+    const name=gear[id].sprite
+    stamp(ctx,name,344+id%6*16,123+Math.floor(id/6)*16-sprites[name].length)
+  }
+  draw(p.k,98,112,46,29)
+  draw(p.B,99,113,44,27)
+  draw(p.d,100,114,42,25)
+  stamp(ctx,'star',103,116)
+  for(let i=0;i<8;i++) {
+    draw(i<=scene.rank?p.h:p.C,103+i*5,131,3,4)
+    draw(i<=scene.rank?p.o:p.u,103+i*5,135,3,1)
+  }
   if(storm) {
     for(let i=0;i<5;i++) draw((tick+i)%8<4?p.z:p.r,215+15*i,20,12,2)
     draw(p.z,278,11,11,6)

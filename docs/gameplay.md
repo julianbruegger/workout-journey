@@ -43,6 +43,10 @@ After arrival, [Watch your finish](workout-ride.md#watch-your-finish) follows th
 
 ### Management shift rules
 
+**Progression.** Spend credits on the [12 shelf items](../src/soc/watch/rules.ts) in any order. They cost 150 to 950 credits each, 6,000 in total. A fern improves quiet days. Six tools improve best responses in specific rooms. The radio helps the weekly crew, the kit helps comebacks, the lamp helps urgent repairs and the globe helps every best response. Health still caps at 100.
+
+The [career wall](../src/soc/watch/career.ts) gives two points per resolved incident and one per best response, including individual major stages. A case printer adds another point to each subsequent best decision. The eight rank thresholds are 0, 6, 18, 45, 85, 140, 220 and 320. Training volume has no rank value. The 20 permanent pins include returning after 14 days and reaching 80 health after returning.
+
 **Incident catalog.** The [reports](../src/soc/watch/cases) cover Mail Gateway, Identity Vault, Endpoint Floor, Network Core, Server Room and Cloud Deck. The desk favours unread reports from the affected room. Reading consumes one of two alternating variants. Leaving an unread report for the crew does not use up its evidence. Reopening or retrying keeps the same facts. When the demo queue is clear, **Next report** offers the least-read case in the most recently worked room.
 
 **Major incidents.** Paper Lantern follows an invitation through mail, identity and cloud access. Silent Signal follows a reporting gap from endpoints through the network to server records. Snowbound starts with a cloud timetable and continues through mail and temporary permissions. Each of three stages costs 80 credits on success. A wrong choice costs 20 and keeps the same stage open.
@@ -51,7 +55,7 @@ After arrival, [Watch your finish](workout-ride.md#watch-your-finish) follows th
 
 **Decisions.** The [balance model](soc/DECISIONS.md#rules-and-simulation) separates daily play from training frequency. A Low incident costs 30 credits. A wrong attempt costs 7.5 and leaves it open. An acceptable response spends 30 and schedules a related problem. A best response spends 30 and adds five health. The ledger records each transaction.
 
-**Verification.** `node scripts/soc/content.ts` checked all 66 variants and produced an unmarked export. All three major stories passed [browser playthroughs](../scripts/soc/major.spec.ts). Independent content review remains open. Run `node --test src/game/watch.test.ts` and `node scripts/soc/balance.ts`. The initial simulation before equipment effects gave weekly players median health 62 and a minimum four-week peak of 76. Twice-weekly players averaged 98.5 health and owned a median of three items at week 26. The three-workout median completed the collection in week 32. Six workouts earned 1.52 times the three-workout credits. All 500 returners reached 80 in time.
+**Verification.** `node scripts/soc/content.ts` checked all 66 variants and produced an unmarked export. All three major stories passed [browser playthroughs](../scripts/soc/major.spec.ts). Independent content review remains open. Run `node --test src/game/watch.test.ts` and `node scripts/soc/balance.ts`. The 52-week simulation with equipment gave weekly players median health 65 and a minimum four-week peak of 81. Twice-weekly players averaged 98.6 health and owned a median of three items at week 26. The three-workout median completed the collection in week 32. Six workouts earned 1.52 times the three-workout credits. All 500 returners reached 80 in time. The [progression test](../src/game/watchCareer.test.ts) reached all eight ranks and every pin on one file, then confirmed that a second long break took none away.
 
 ### Station cases
 

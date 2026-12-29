@@ -4,7 +4,9 @@ import {radio} from './radio.ts'
 import {rooms,rules,type Room} from './rules.ts'
 import type {Scene} from './studio.ts'
 import {Pixel} from '../Pixel.tsx'
-import {advance,balance,openIncident,respond} from './engine.ts'
+import {Progression} from './Progression.tsx'
+import {awards,position} from './career.ts'
+import {advance,balance,buy,openIncident,respond} from './engine.ts'
 import {assign,briefs,report,reveal,type Response} from './briefs.ts'
 import {Monitor,Debrief,type Receipt} from './Monitor.tsx'
 import type {Workout} from '../../game/engine.ts'
@@ -88,6 +90,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const room=floor??priority?.room??s.ledger.findLast(item=>item.room)?.room??'Mail Gateway'
   const scene:Scene={
     state:s.leave?'leave':major?'storm':s.health<50?'dim':s.health<80?'busy':'warm',
+    equipment:s.equipment,rank:position(s).rank,
     focus:rooms.indexOf(major?.room??room),clear:rooms.map(r=>s.open.every(i=>i.room!==r)),
     weather:s.duty%3===1?'snow':s.duty%3===2?'rain':'clear',
     delivery:delivery.includes('+'),pet,cheer:!!receipt&&receipt.choice.grade!=='wrong',prop:broadcast.prop,
@@ -111,6 +114,10 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     inspect(id)
     show(undefined)
   }
+  function install(item:number) {
+    const copy=structuredClone(session)
+    if(buy(copy.watch,item)) set(copy)
+  }
   function apply(choice:Response) {
     if(!incident) return
     const copy=structuredClone(session)
@@ -118,7 +125,10 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     assignOpen(copy)
     if(!set(copy)) return
     received('')
-    show({choice,lesson:report(session,incident).details.lesson,spent:balance(s)-balance(copy.watch),
+    const prior=awards(s)
+    const gains=awards(copy.watch).filter((a,n)=>a.earned&&!prior[n].earned).map(a=>a.name)
+    const promotion=position(copy.watch).rank>scene.rank?position(copy.watch).title:undefined
+    show({choice,gains,promotion,lesson:report(session,incident).details.lesson,spent:balance(s)-balance(copy.watch),
       delta:copy.watch.health-s.health,follow:incident.target,
       continues:choice.grade!=='wrong'&&copy.watch.open.some(i=>i.id===active)})
   }
@@ -178,6 +188,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
         <button onClick={toggleLeave}>{s.leave?'End leave':'Take leave'}</button>
         {demo&&<button className="bp-key" onClick={workout}>Log demo workout</button>}
       </div>
+      <Progression watch={s} install={install}/>
       <div className="watch-desk" data-reading={!!(receipt||incident)}>
         <section aria-labelledby="watch-desk">
           <h1 id="watch-desk" ref={desk} tabIndex={-1}>Night watch <span>{demo?'Demo':'Hevy'}</span></h1>
