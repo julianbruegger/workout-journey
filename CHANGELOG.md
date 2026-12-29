@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the Breach Press management rules engine and a 52-week simulation. Run `node scripts/soc/balance.ts` with Node 24. The existing station case balances are unchanged.
+
 - Added a desktop and phone Journey regression check for visits to Breach Press. The check uses a disposable database and requires a local build.
 
 - **Breach Press** adds a pixel-art night shift at [`/soc`](https://workout.jubr.app/soc). Join Pip to fix 48 simulated vulnerabilities with workout credits and collect six crew patches. After two rest days, free standby calls arrive daily, up to three waiting. The existing stack serves the page after its normal rebuild. For a local install, run `npm ci` and rebuild. No database migration is required.

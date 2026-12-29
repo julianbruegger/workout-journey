@@ -9,3 +9,10 @@
 ## Verification environment
 
 Playwright owns the production server for each run and refuses to reuse a listener on port 3000. The server starts in a temporary directory with a fresh database, the built assets, migrations and Hevy disabled. Prefer the installed Chromium on this Linux host. A different browser or fonts may change pixels.
+
+## Rules and simulation
+
+- Treat the calendar day as a local date ordinal, independent of how many hours it contained. Close yesterday before processing today's workout. A closed day with an open case incurs damage before escalation. A full queue defers promised consequences but discards excess random arrivals.
+- Each major stage costs 80. A wrong choice costs a quarter of the displayed price, including half credits. Require the whole price before any attempt so the disabled state cannot disclose the result. A best response earns five health, an acceptable response earns none. Colleagues' weekly repairs also earn five each. Without this last effect, the weakest rolling four-week peak for weekly players was 47 in G3.
+- G3 uses 500 deterministic seeds per profile over 364 days, with independent random choices on every attempt, including retries. Simulated players visit daily except during the 90-day break. They work on affordable majors first, then the highest affordable severity. They buy the cheapest missing item after reserving 140 credits. This models regular play and does not guarantee the same outcome if the player visits only after training.
+- For weekly players, measure the median of player medians and the minimum across all rolling 28-day peaks of daily median health. For twice-weekly players use the average across all player-days and median ownership at week 26. For three workouts use median completion week, counting incomplete sets as infinite. Compare mean earned credits before spending for six versus three. The returning group trains three times per week before and after the break, with a 21-day recovery window starting on day 180.
