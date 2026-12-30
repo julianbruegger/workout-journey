@@ -22,6 +22,23 @@ Storage events propagate changes between tabs. An external update retires the se
 
 **Verification.** The [route test](../server/hevy/watch.test.ts) uses a synthetic in-memory database, two profiles and multiple sessions. [Browser fixtures](../scripts/soc/import.spec.ts) exercise duplicate, edited, missing and removed imports, retries, persistence, migration and a delayed session response. [Frozen comparisons](../scripts/soc/narvik.spec.ts) also check that neither game bundle loads on the Journey page. [Save tests](../src/game/watchSave.test.ts) cover nested damage, same-day leave and a year of valid state changes. The [source scan](../scripts/soc/read-only.test.mjs) checks direct network calls. Live Hevy remains untested.
 
+#### Gym days and CVEs
+
+**Built.** The [publication dashboard](../src/soc/watch/Trends.tsx) loads only when opened from Night watch. The linked comparison uses dates from the same read-only local import as the game, including earlier history. The [comparison](../src/soc/watch/trends.ts) never needs the volume, workout identifier or a matching game payment. Logged out, it uses an explicitly labelled fictional schedule. The public [snapshot](../src/soc/watch/publications.json) has a release tag and digest, 15-minute publication counts and up to four example identifiers per UTC day. There are no affected product details or private inputs in it. Reference links open only on request with no referrer.
+
+**Decisions.** Use the CVE Program's published timestamps, including identifiers assigned in earlier years. The snapshot excludes rejected records. Fifteen-minute buckets preserve the offset boundaries used by current local time zones, including daylight saving transitions. Skip the first and last partial local days. The time window ends at the earlier of yesterday and the last complete day available. For a linked player it starts no earlier than the first logged workout. Treat missing workout days as rest. Incomplete history can distort the comparison. Gym days have equal weight regardless of volume or number of sessions. The demo never substitutes for missing linked history.
+
+The raw difference is mean publications on gym days minus the mean on rest days. Pearson’s point-biserial coefficient uses the daily counts and a binary gym indicator. Hide it with fewer than three days of either kind or constant counts. For the adjusted difference compare each gym day with rest days on the same weekday. Omit unmatched days and show the number used. This helps account for weekday publication patterns. Neither number establishes causation.
+
+**Data refresh.** Download the double ZIP of all CVEs at midnight from a [CVE Program release](https://github.com/CVEProject/cvelistV5/releases). Supply the tag and the matching SHA-256 from the official release asset metadata to the [offline generator](../scripts/soc/cve-calendar.py) with Python 3.11 or later. Keep the archive outside Git. The generator checks its digest before reading records, processes the preceding 370 days and writes only public aggregates and examples. No scheduled job or browser request refreshes the snapshot.
+
+```sh
+python3 scripts/soc/cve-calendar.py "$ARCHIVE" "$RELEASE_TAG" "$ASSET_SHA256" src/soc/watch/publications.json
+node --test src/game/watchTrends.test.ts
+```
+
+**Verification.** The [calendar tests](../src/game/watchTrends.test.ts) cover duplicate workout dates, empty history, small samples, perfect correlation in both directions, weekday bias, offset boundaries, daylight saving and snapshot shape. The source was the [30 December release](https://github.com/CVEProject/cvelistV5/releases/tag/cve_2026-12-30_0500Z). The archive matched the published digest and yielded 128,406 records from 25 December 2025 through 29 December 2026 UTC. The [browser tests](../scripts/soc/trends.spec.ts) passed with synthetic duplicate and empty imports and verified only the two existing local GET requests. No live workout history was accessed.
+
 ### Station cases
 
 **Built.** Hono serves the Breach Press title, tagline and description at `/soc`. The app runs its existing session check and loads the [control room](../src/soc/Soc.tsx) on demand. It reads workout history and the demo clock. A changed account view remounts the game. The [case catalog](../src/game/socFindings.ts) and [standby reports](../src/game/shift.ts) are fictional. The game has no target connection, scanner, account write or trip save.

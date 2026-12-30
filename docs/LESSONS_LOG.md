@@ -2,8 +2,26 @@
 
 Newest entry first. Never delete entries.
 
+## L-031 Use the civil date for the selected bar
+- Date, commit: 2026-12-30, round 7 polish
+- Trigger: Scoped lint rejected the unused dayKey import.
+- What went wrong: The selected date had only a short, visible label.
+- Cause (proven or suspected): Proven. The new view formatted the date but omitted the planned machine-readable value.
+- Fix: Add a time element with the local calendar date corresponding to the selection.
+- Check: The strict watch lint in `scripts/soc/verify.mjs` rejects unused imports.
+- Seen: 1
+
+## L-030 Check the verification record after a runtime restart
+- Date, commit: 2026-12-30, 8459414
+- Trigger: The shell session disconnected after the existing suite began. The command could not be resumed.
+- What went wrong: The last test on disk was number 173 of 196 and the result was incomplete.
+- Cause (proven or suspected): Proven host interruption. The cloud runtime switched to starting and came back with a new uptime. The cause of that restart is unknown.
+- Fix: Check the working tree and remaining processes, preserve the partial logs and run the whole verification again on the same commit.
+- Check: `scripts/soc/done.mjs` rejects incomplete verification at HEAD.
+- Seen: 1
+
 ## L-029 Keep evidence counters on the monitor
-- Date, commit: 2026-12-30, round 6 polish
+- Date, commit: 2026-12-30, 8459414
 - Trigger: P3 R06-F1. The first two-column layout still put the log amount below its label.
 - What went wrong: A debit wrapped left while a credit remained on the right. The first layout change pushed both amounts into the wrong column.
 - Cause (proven or suspected): Proven. The evidence counter added a generated first child to every log entry. The browser reported a third grid item and a 29.7 px offset between the debit and its description.
@@ -21,13 +39,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-027 Measure a whole tour under the available CPU quota
-- Date, commit: 2026-12-30, 114b748, 3654ed0
-- Trigger: The 90-second tour check timed out in round 5. The full tour timed out with four CPUs in round 6.
+- Date, commit: 2026-12-30, 114b748, 3654ed0, 8459414
+- Trigger: The 90-second tour check timed out in round 5. The full tour timed out with four CPUs in round 6. The tour failed during the interrupted round. It passed in 50.7 s in the restored run.
 - What went wrong: A single worker still missed the existing deadline for visiting all landscapes.
 - Cause (proven or suspected): Suspected software rendering contention. The host exposes five CPUs but grants four CPUs of time per period.
 - Fix: The same test with four CPUs passed in isolation. Keep the original deadline and report the combined run separately. Restore the default CPU set after slower overall execution.
 - Check: `tests/replay.spec.ts` still runs as part of G1.
-- Seen: 2
+- Seen: 3
 
 ## L-026 Check the broadcast index before asserting dialogue
 - Date, commit: 2026-12-30, 114b748
@@ -39,13 +57,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-025 Distinguish a late account assertion from an account failure
-- Date, commit: 2026-12-30, 53f146f, 114b748, 3654ed0
-- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs. It hit the same deadline during the second tab interaction in round 5. The sign-out check hit the limit again in round 6.
+- Date, commit: 2026-12-30, 53f146f, 114b748, 3654ed0, 8459414
+- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs. It hit the same deadline during the second tab interaction in round 5. The sign-out check hit the limit again in round 6. The restored host also timed out during the account check in round 7.
 - What went wrong: The deadline expired while checking the alert count during sign-out. The test had no time to observe the value.
 - Cause (proven or suspected): Suspected slow browser execution. The unchanged test passed alone in 41.9 seconds.
 - Fix: Retain the deadline and synthetic provider. Keep the combined run failed until every test passes together. Stop individual retries under rule 8.
 - Check: `tests/hevy-flow.spec.ts` remains in the full browser group.
-- Seen: 3
+- Seen: 4
 
 ## L-024 Distinguish survivors from new arrivals in queue tests
 - Date, commit: 2026-12-30, 53f146f
@@ -66,13 +84,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-022 Start public downloads while checking the session
-- Date, commit: 2026-12-30, 080f57a
-- Trigger: G8 missed the three-second entry target after two green combined runs.
+- Date, commit: 2026-12-30, 080f57a, 8459414
+- Trigger: G8 missed the three-second entry target after two green combined runs. Entry time exceeded three seconds during the run interrupted by the host disconnect.
 - What went wrong: The median cold entry took 3.100 seconds with fourfold CPU slowdown.
 - Cause (proven or suspected): Tracing confirmed a sequence of account check, station files, then watch files and a later canvas paint. The reason for the run-to-run variation is unproven.
-- Fix: Start SOC downloads during the account check, load Night watch early for players entering that room and paint the first frame at layout. Keep account and save selection behind the existing session check.
+- Fix: Start SOC downloads during the account check, load Night watch early for players entering that room and paint the first frame at layout. Keep account and save selection behind the existing session check. The same production bundle then passed on the restored machine at 1.592 s and 2.092 s. No browser thresholds or deadlines changed.
 - Check: `scripts/soc/speed.spec.ts` still uses five cold runs. `scripts/soc/import.spec.ts` delays the account response. `scripts/soc/narvik.spec.ts` verifies that Journey fetches neither game bundle.
-- Seen: 1
+- Seen: 2
 
 ## L-021 Explain the rolling workout limit at payment
 - Date, commit: 2026-12-30, 1217370 and 53f146f and 114b748
@@ -111,13 +129,13 @@ Newest entry first. Never delete entries.
 - Seen: 4
 
 ## L-017 Keep a control’s description outside its label
-- Date, commit: 2026-12-29, 707a7bd
-- Trigger: Both evidence views failed their previously green accessibility scan after adding the next-day warning.
+- Date, commit: 2026-12-29, 707a7bd. Also 2026-12-30, round 7 polish
+- Trigger: Both evidence views failed their previously green accessibility scan after adding the next-day warning. The new CVE plot overrode visible weekdays and failed the same scan.
 - What went wrong: The button’s visible text included the warning while its programmatic name omitted it.
 - Cause (proven or suspected): Proven. The fixed aria-label overrode the extra visible child text.
-- Fix: Place the warning beside the button and reference it with aria-describedby. Use the visible button text as its name.
-- Check: `scripts/soc/watch.spec.ts` runs Axe at both sizes and `scripts/soc/play.spec.ts` checks the actual description.
-- Seen: 1
+- Fix: Place the warning beside the button and reference it with aria-describedby. Use the visible button text as its name. Keep the plot’s count and weekday in the native name. Supply the full date and workout status as additional screen-reader text.
+- Check: `scripts/soc/watch.spec.ts` runs Axe at both sizes and `scripts/soc/play.spec.ts` checks the actual description. `scripts/soc/trends.spec.ts` verifies the accessible name and scans the expanded chart.
+- Seen: 2
 
 ## L-016 Keep action feedback in the viewport
 - Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, 3654ed0
@@ -147,7 +165,7 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-013 Match defensive claims to the evidence actually shown
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 6 polish
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 8459414
 - Trigger: P2 C01-F2, C01-F3, C01-F4, C01-F5, C01-F8 and C01-F9. Related details C01-F6, C01-F7 and C01-F10. P3 R06-F2. P3 C03-F1 and two related introductions in the same review. P3 C04-F1.
 - What went wrong: Several debriefs implied capabilities, counts, enforcement or causal links beyond the supplied facts. A shared introduction also overstated the outage in one variant. The permission request relied on the summary for its scope. Two other introductions implied a particular delivery status or device count. A debrief put a transfer in two different states.
 - Cause (proven or suspected): Proven. The first source audit found gaps even though all blind decisions matched the key. The introduction assumed the broader scope applied to both reports.
@@ -165,22 +183,22 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-011 Verify sources before declaring the content ready
-- Date, commit: 2026-12-29, 707a7bd
-- Trigger: Direct requests for official technique and certificate pages were denied. Three suggested mobile-device documentation paths and a later optional mail reference returned 404.
+- Date, commit: 2026-12-29, 707a7bd. Also 2026-12-30, round 7 polish
+- Trigger: Direct requests for official technique and certificate pages were denied. Three suggested mobile-device documentation paths and a later optional mail reference returned 404. The NVD and CISA web hosts returned 403 to the publication data checks.
 - What went wrong: A known publication or product name was insufficient to establish the specific technical claims.
 - Cause (proven or suspected): Proven HTTP 403 and 404 responses. The hosts' reasons for denying access are unknown.
-- Fix: Use published official structured records or official implementation documentation. Keep unresolved claims open.
-- Check: `scripts/soc/readiness.mjs` requires an independent source verdict for each variant of the current catalog.
-- Seen: 2
+- Fix: Use published official structured records or official implementation documentation. Keep unresolved claims open. Use the CVE Program’s official release and verify its digest.
+- Check: `scripts/soc/readiness.mjs` requires an independent source verdict for each variant of the current catalog. `scripts/soc/cve-calendar.py` rejects an archive that fails the publisher’s digest.
+- Seen: 3
 
 ## L-010 A working WebGL context does not guarantee a timely first frame
-- Date, commit: 2026-12-29, 0c24952. Also 2026-12-30, 114b748, 3654ed0
-- Trigger: G1 missed the same 3D deadline on three attempts. In round 5 both graphics loss tests saw the illustration at the five-second deadline. Both freight races missed the 3D deadline in round 6.
+- Date, commit: 2026-12-29, 0c24952. Also 2026-12-30, 114b748, 3654ed0, 8459414
+- Trigger: G1 missed the same 3D deadline on three attempts. In round 5 both graphics loss tests saw the illustration at the five-second deadline. Both freight races missed the 3D deadline in round 6. The moving freight race missed its deadline a third time in the completed round 7 suite.
 - What went wrong: Beat Berta still displayed the illustrated view when its graphics-loss test required 3D.
 - Cause (proven or suspected): Suspected software-rendering latency. The alternate shell supported WebGL 2 but still missed the deadline with one worker.
 - Fix: Retain the original assertion and isolate the run to one worker. Beat Berta passed in round 2 without a code change. The deadline remains sensitive to rendering time. The freight race passed alone on four CPUs. Keep Beat Berta blocked under rule 8. The short-screen race hit the same deadline in both focused runs. Stop separate retries.
 - Check: `tests/berta.spec.ts` still runs in every `soc:verify`. `tests/race.spec.ts` also checks the 3D view before simulating graphics loss.
-- Seen: 3
+- Seen: 4
 
 ## L-009 Preserve the browser path in fixture overrides
 - Date, commit: 2026-12-29, 0c24952
@@ -201,13 +219,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-007 Cache static artwork between character frames
-- Date, commit: 2026-12-29, 0c24952
-- Trigger: The first production speed measurement returned 41.64 fps.
+- Date, commit: 2026-12-29, 0c24952 and 2026-12-30, 8459414
+- Trigger: The first production speed measurement returned 41.64 fps. The interrupted round 7 run measured 49.39 fps.
 - What went wrong: Stepped character frames repeatedly painted the whole city and desk.
 - Cause (proven or suspected): Suspected excessive canvas work. A repeat measurement after caching showed a median of 55.03 fps.
-- Fix: Render the city, shelf, lamp and train artwork once per scene. Reuse Pip’s poses and composite the moving train, changing signals and weather.
+- Fix: Render the city, shelf, lamp and train artwork once per scene. Reuse Pip’s poses and composite the moving train, changing signals and weather. The same build reached 60.00 fps after the host came back and 58.01 fps in the full run. Keep measuring actual paint.
 - Check: `scripts/soc/speed.spec.ts` counts painted frames at 4× CPU slowdown.
-- Seen: 1
+- Seen: 2
 
 ## L-006 Verify purchases before testing an equipment bonus
 - Date, commit: 2026-12-29, 4c51ff7

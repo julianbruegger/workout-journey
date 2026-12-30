@@ -1,4 +1,4 @@
-import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {lazy,Suspense,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {Building,Studio} from './World.tsx'
 import {radio} from './radio.ts'
 import {gear,rooms,rules,type Room} from './rules.ts'
@@ -14,6 +14,11 @@ import type {Workout} from '../../game/engine.ts'
 import {assignOpen,validImport,type Import} from './save.ts'
 import {useSave} from './useSave.ts'
 import './watch.css'
+
+// Load the public calendar only after the player requests the comparison.
+const Trends=lazy(()=>import('./Trends.tsx').catch(()=>({
+  default:()=><p role="alert">The CVE calendar could not load. Reload the page to try again.</p>,
+})))
 
 type Props = {workouts:Workout[],view?:string,live:boolean,unavailable:boolean,exit:()=>void}
 
@@ -86,6 +91,8 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
       exit()
     } catch {received({text:'Storage is unavailable. Could not clear local saves.'})}
   }
+  const trends=useRef<HTMLDialogElement>(null)
+  const [comparing,compare]=useState(false)
   const screen=useRef<HTMLDivElement>(null)
   const desk=useRef<HTMLHeadingElement>(null)
   const briefing=useRef<HTMLDivElement>(null)
@@ -226,10 +233,23 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   return <div className="soc watch">
     <header>
       <div className="bp-logo"><Pixel name="weights"/><div>Breach <b>Press</b><em>Lift heavy. Patch often.</em></div></div>
+      <button className="watch-trends" aria-haspopup="dialog" onClick={()=>{
+        compare(true)
+        trends.current?.showModal()
+      }}>CVE trends</button>
       <button onClick={exit}>Station cases</button>
       <a href="/" aria-label="Back to Journey"><Pixel name="left"/>Journey</a>
     </header>
     <main>
+      <dialog className="watch-panel cve-panel" ref={trends} aria-labelledby="trends-label" onClose={()=>compare(false)}>
+        <div className="cve-top">
+          <h2 id="trends-label">Gym days &amp; CVEs</h2>
+          <button className="bp-key" onClick={()=>trends.current?.close()}>Close</button>
+        </div>
+        {comparing&&<Suspense fallback={<p role="status">Opening the publication calendar…</p>}>
+          <Trends timestamps={demo?null:feed.lifts.map(lift=>lift.at)}/>
+        </Suspense>}
+      </dialog>
       <Studio scene={scene} pet={()=>setPet(!pet)}/>
       <div className="bp-dialogue" tabIndex={-1} ref={briefing}>
         <b><Pixel name="phone"/>Pip</b>

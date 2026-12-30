@@ -1,6 +1,7 @@
 .soc.watch{background:#100f20;--risk:#ff9f91}
 .watch>header,.watch main,.watch footer{width:min(96%,1028px)}
 .watch>header{display:flex;flex-wrap:wrap;gap:8px 20px;min-height:74px}
+.watch header .watch-trends{color:var(--aqua)}
 .watch .bp-logo em,.watch small,.watch .bp-dialogue,.watch footer{font-size:14px}
 .watch :is(button,a){min-height:44px}
 .watch .bp-room>div{width:1024px;left:50%}

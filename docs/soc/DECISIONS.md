@@ -46,6 +46,10 @@ Pip reports past changes separately from current purchasing power. At the desk c
 
 The public ATT&CK HTML page rejected requests from this environment. The checker can instead read the unmodified entries for the five referenced IDs from the [official MITRE Enterprise STIX data](https://github.com/mitre-attack/attack-stix-data/tree/master/enterprise-attack) and the [NIST SP 800-53 Rev. 5.2.0 controls](https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-53/rev5/json). Keep public source downloads outside the repository. Missing or ambiguous evidence stays open.
 
+## Workout analytics
+
+Julian requested the dashboard during round 7. Keep actual publication data separate from the fictional game cases. Comparing weeks is useful for interpreting a return without awarding anything for training or encouraging a particular schedule. Use the CVE Program’s [published archive](https://github.com/CVEProject/cvelistV5/releases/tag/cve_2026-12-30_0500Z). The NVD and CISA web hosts returned 403. A KEV catalog date would measure inclusion on an exploitation list, a different event. A fixed snapshot and [local comparison](../architecture.md#gym-days-and-cves) keep exercise dates out of third-party requests. The trade-off is a manual refresh and a visible cutoff.
+
 ## Connection and migration
 
 The first successful Night watch connection in this browser defines the award boundary. Pre-existing summaries contribute to career totals and the rolling median. A stable, purpose-specific server-generated code handles edits across sessions. [Storage and privacy](../architecture.md#night-watch) describe the local data boundary and limits. Legacy saves count toward the training record without converting their absolute-weight credit system. The demo makes separate synthetic deposits and cannot fund a linked game. Treat an unreadable event, stage or ledger entry as a failed load. Salvaging only part of a save could grant duplicate credits or discard progress. Keep the original bytes available for recovery and allow temporary play.

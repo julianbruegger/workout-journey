@@ -24,6 +24,8 @@ On the former serving host, use the [isolated preview commands](docs/runtime.md#
 
 Select **[Night watch](http://127.0.0.1:3000/soc#watch)** to try a [Mail Gateway investigation](docs/interface.md#night-watch). Choose **Log demo workout**, open the report and read the evidence before deciding. Take the lift, try **Equipment shelf**, or check **Career wall** after the debrief. **Station cases** returns to the original game.
 
+In Night watch, open **CVE trends** to compare gym days and rest days over 4, 12 or 52 weeks. Inspect a date to see example CVE records. A linked account supplies workout dates. The demo labels its sample dates. The [data and methods](docs/architecture.md#gym-days-and-cves) describe coverage, privacy and refreshing the public snapshot.
+
 Select **Breach Press** in Journey to join Pip in the [night control room](docs/screenshots/24-soc.png). [Watch the room in motion](docs/night-shift.gif) or try petting Cache under the desk lamp. Open **Patch collection → Dock Watch** to help the Hamburg crew track its equipment. Choose the first incident, read the report, pick a response and select **Apply fix**. Use **Next fix** to continue. The eight starting credits cover the [entire Hamburg patch](docs/screenshots/25-dock-watch.png).
 
 [Journey workouts earn repair credits](docs/gameplay.md#breach-press). To practice without workout history, choose **Workouts → Use sample workout**. To try the [standby calls](docs/screenshots/26-standby.png) in a fresh Journey demo, select **Add demo workout → Wait → Skip 8 demo days**, then open Breach Press. Answer any call for free. Repairs and practice leave your trip and Hevy unchanged.
