@@ -1,4 +1,4 @@
-import {useEffect,useRef} from 'react'
+import {useEffect,useLayoutEffect,useRef} from 'react'
 import {catCentre,makeStudio,type Scene} from './studio.ts'
 import {palette as p,stamp,emblems} from './sprites.ts'
 import {rooms,connections,type Room} from './rules.ts'
@@ -39,7 +39,7 @@ const descriptions={
 export function Studio({scene,pet}:{scene:Scene,pet:()=>void}) {
   const ref=useRef<HTMLCanvasElement>(null)
   const key=JSON.stringify(scene)
-  useEffect(()=>animate(ref.current!,ctx=>makeStudio(ctx,JSON.parse(key))),[key])
+  useLayoutEffect(()=>animate(ref.current!,ctx=>makeStudio(ctx,JSON.parse(key))),[key])
   const [x,y]=catCentre(scene.state)
   const desc=descriptions[scene.state]+(scene.delivery?' A parcel arrives. Pip cheers.':'')
   return <div className="bp-room" data-state={scene.state}>

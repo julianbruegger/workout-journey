@@ -138,3 +138,36 @@ test('a damaged pending report is preserved, including after a calendar change',
   expect(await page.evaluate(()=>localStorage.getItem('narvik.watch.v1.demo'))).toBe(damaged)
   expect(errors).toEqual([])
 })
+
+test('prefetching public Night watch assets waits for the session before selecting a save',async({page})=>{
+  const scope='z'.repeat(43)
+  let release!:()=>void
+  const pending=new Promise<void>(resolve=>{release=resolve})
+  const calls:string[]=[]
+  await page.route('**/api/**',async route=>{
+    const req=route.request()
+    const path=new URL(req.url()).pathname
+    calls.push(req.method()+' '+path)
+    if(path==='/api/account') {
+      await pending
+      return route.fulfill({json:{enabled:true,connected:true,view:'session',count:0,choices:{},workouts:[],workoutRevision:1}})
+    }
+    if(path==='/api/soc/workouts'&&req.headers()['x-journey-view']==='session')
+      return route.fulfill({json:{scope,lifts:[]}})
+    return route.abort()
+  })
+  const keys=()=>page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('narvik.watch.')))
+  const asset=page.waitForResponse(r=>/\/assets\/WatchRoom-[\w-]+\.js$/.test(r.url())&&r.ok())
+  try {
+    await page.goto('/soc#watch')
+    await asset
+    await expect(page.getByRole('status')).toHaveText('Loading Breach Press…')
+    expect(await keys()).toEqual([])
+    expect(calls).toEqual(['GET /api/account'])
+  } finally {release()}
+  await expect(page.locator('.watch-bars')).toContainText('200 credits')
+  await expect(page.locator('#watch-desk')).toContainText('Hevy')
+  await expect.poll(keys).toContain('narvik.watch.v1.'+scope)
+  expect(await keys()).not.toContain('narvik.watch.v1.demo')
+  expect(calls).toEqual(['GET /api/account','GET /api/soc/workouts'])
+})

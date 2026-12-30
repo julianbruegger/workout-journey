@@ -18,6 +18,8 @@ The repository had no lint task. Use Oxlint’s default correctness checks on th
 
 Playwright owns the production server for each run and refuses to reuse a listener on port 3000. The server starts in a temporary directory with a fresh database, the built assets, migrations and Hevy disabled. Prefer the installed Chromium on this Linux host. A different browser or fonts may change pixels.
 
+Cold entry traces showed that game files waited for the account check and the browser could paint an empty canvas before drawing the room. Start module downloads during that check on `/soc` only and paint the room in a layout effect. Read the mode preference early to avoid sending the second game to station players. The extra download can be unused if the player leaves during sign-in. No game save or private workout request can start until the normal account check returns.
+
 ## Rules and simulation
 
 Equipment never changes incident prices, response grades, workout credit or escalation timing. Tools add a small health bonus under specific conditions. The case printer awards points only for future best responses, calculated from its place in the ledger. A latched recovery flag records reaching 80 after a comeback so a later dip cannot remove the pin.

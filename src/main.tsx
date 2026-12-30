@@ -43,8 +43,12 @@ import './choice.css'
 import Account, {ImportStatus,SessionCheck,type AccountState} from './Account.tsx'
 
 const PastRacePlayer=lazy(()=>import('./PastRacePlayer.tsx'))
-const Soc=lazy(()=>import('./soc/Soc.tsx'))
 const socPath=location.pathname==='/soc'||location.pathname==='/soc/'
+const loadSoc=()=>import('./soc/Soc.tsx')
+// Fetch public game assets during the session check on /soc only. Keep
+// rendering and profile selection behind the original account boundary.
+const openingSoc=socPath?loadSoc().catch(()=>undefined):undefined
+const Soc=lazy(async()=>await openingSoc??loadSoc())
 const tabs = { Journey: TrainTrack, Route, 'Trip log': BookOpen, Stats: ChartColumn }
 type Tab = keyof typeof tabs
 type Destination = number|'latest'|{card:number}|'train'|'timetable'

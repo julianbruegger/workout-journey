@@ -12,7 +12,13 @@ import {useShift} from './useShift.ts'
 import '@fontsource/jersey-10/latin-400.css'
 import './soc.css'
 
-const WatchRoom=lazy(()=>import('./watch/WatchRoom.tsx'))
+function startsOnWatch() {
+  if(location.hash) return location.hash==='#watch'
+  try {return localStorage.getItem('narvik.soc.mode')==='watch'} catch {return false}
+}
+const loadWatch=()=>import('./watch/WatchRoom.tsx')
+const openingWatch=startsOnWatch()?loadWatch().catch(()=>undefined):undefined
+const WatchRoom=lazy(async()=>await openingWatch??loadWatch())
 const key='narvik.soc.v1'
 const pages={Inbox:'inbox','Case files':'files',Systems:'cpu','Activity log':'log'} as const
 type Page=keyof typeof pages
@@ -53,10 +59,7 @@ function CaseList({rows,current,inspect,modal}:{rows:Finding[],current?:Finding,
 }
 
 export default function Soc(props:Props) {
-  const [watch,enter]=useState(()=>{
-    if(location.hash) return location.hash==='#watch'
-    try {return localStorage.getItem('narvik.soc.mode')==='watch'} catch {return false}
-  })
+  const [watch,enter]=useState(startsOnWatch)
   useEffect(()=>{
     const change=()=>enter(location.hash==='#watch')
     window.addEventListener('hashchange',change)

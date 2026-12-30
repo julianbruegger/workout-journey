@@ -2,8 +2,17 @@
 
 Newest entry first. Never delete entries.
 
+## L-022 Start public downloads while checking the session
+- Date, commit: 2026-12-30, round 3 repairs
+- Trigger: G8 missed the three-second entry target after two green combined runs.
+- What went wrong: The median cold entry took 3.100 seconds with fourfold CPU slowdown.
+- Cause (proven or suspected): Tracing confirmed a sequence of account check, station files, then watch files and a later canvas paint. The reason for the run-to-run variation is unproven.
+- Fix: Start SOC downloads during the account check, load Night watch early for players entering that room and paint the first frame at layout. Keep account and save selection behind the existing session check.
+- Check: `scripts/soc/speed.spec.ts` still uses five cold runs. `scripts/soc/import.spec.ts` delays the account response. `scripts/soc/narvik.spec.ts` verifies that Journey fetches neither game bundle.
+- Seen: 1
+
 ## L-021 Explain the rolling workout limit at payment
-- Date, commit: 2026-12-30, round 2 repairs
+- Date, commit: 2026-12-30, 1217370
 - Trigger: P2 R02-F2
 - What went wrong: A drop from 140 to 40 credits could look like a penalty for training with lighter weights.
 - Cause (proven or suspected): Proven. The message contained only the amount, and the log mentioned only the daily limit.
@@ -12,7 +21,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-020 Separate leave from workout payments
-- Date, commit: 2026-12-30, round 2 repairs
+- Date, commit: 2026-12-30, 1217370
 - Trigger: A second distinct workout on a paid day left the room paused.
 - What went wrong: A player returning on the same day saw no change after a new workout.
 - Cause (proven or suspected): Proven. The daily payment guard ran before the leave check.
@@ -21,7 +30,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-019 Validate nested state before advancing the calendar
-- Date, commit: 2026-12-30, round 2 repairs
+- Date, commit: 2026-12-30, 1217370
 - Trigger: A damaged queue and an invalid major stage passed save validation but threw during sync.
 - What went wrong: A calendar change could leave the player with a blank page.
 - Cause (proven or suspected): Proven. Validation checked the container but trusted its elements. An array in place of the workout record could also drop matching keys on the next save.
@@ -34,7 +43,7 @@ Newest entry first. Never delete entries.
 - Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time.
 - What went wrong: The browser did not finish both routes and a trip log visit within the deadline. The same checks passed in round 1 with the same headless shell.
 - Cause (proven or suspected): Suspected slow rendering. The desktop timeout occurred after finding the Trip log button. The separate frozen comparisons both passed.
-- Fix: Unresolved. Stop individual retries under rule 8 and keep the original deadlines and Journey intact.
+- Fix: Stopped individual retries under rule 8. Both passed in round 3 without changes. Keep the original deadlines and Journey intact. The timeouts may recur.
 - Check: `tests/journey.spec.ts` runs both widths in every combined verification.
 - Seen: 1
 
@@ -48,7 +57,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-016 Keep action feedback within the phone viewport
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 2 repairs
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370
 - Trigger: P2 R01-F4, R01-F5 and R02-F1
 - What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport.
 - Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls.

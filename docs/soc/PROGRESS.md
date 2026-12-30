@@ -30,9 +30,9 @@ Branch `night/breach-press`. Local clock UTC.
 
 ## Blocked
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
-- G1. Both Hauenstein route checks in `tests/journey.spec.ts:21` exceeded 30 seconds. They failed in the first two Chromium 156 runs, passed with Chromium 158 in round 1, and timed out again in round 2. Rule 8 applies. Keep including all tests in the required combined runs. Leave Journey and the test deadlines unchanged.
 
 ## Last gates
+- Round 3 on `1217370`. All 339 Node tests, all 196 existing browser checks, G2–G7 and the frame target passed. Both Hauenstein routes passed without changes. G8 failed at 3.100 s and 55.72 fps, which also failed G1. After overlapping game downloads with the session check, the same five-run G8 passed at 1.859 s and 58.35 fps. One of those five entries took 3.398 s. Build, types, scoped lint, six import checks, both frozen Journey checks, 18 watch and nine station browser checks passed on the repair. Inspected all 37 fresh screenshots. A fresh combined run is still required.
 - Round 2 repairs. Types, production build, scoped lint, 32 focused Node tests and all 23 Night watch browser checks passed. No skips.
 - Round 2 on `707a7bd`. G2–G8 passed, including the exact G7 pair. G8 medians 2.316 s and 57.68 fps. Beat Berta passed with no changes. G1 failed with both Hauenstein timeouts, 194 of 196 original browser checks and all 334 Node tests passed. Inspected all 37 new play screenshots.
 - Round 1 repairs. G5, lint, types, production build, 27 focused Node tests and 26 of 28 browser checks passed. Two accessibility checks flagged the new next-day label. After correcting it, all ten return and investigation checks passed at both sizes.
