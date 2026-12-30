@@ -91,6 +91,8 @@ test('a linked climb spends earlier savings and closes on session change without
   await film.getByRole('button',{name:/After 70 km/i}).click()
   await page.keyboard.press('Escape')
   await expect(open).toBeFocused()
+  // The native dialog restores focus before its close event unmounts the film.
+  await expect(page.locator('dialog.workout-film')).toHaveCount(0)
   await expect(page.locator('.scene')).toHaveAttribute('data-riding','false')
   if(browserName==='chromium')await expect(page.locator('.scene')).toHaveAttribute('data-mode','on')
   await open.click()

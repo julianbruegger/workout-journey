@@ -2,6 +2,15 @@
 
 Newest entry first. Never delete entries.
 
+## L-036 Verify the transition before measuring the next control
+- Date, commit: 2026-12-30, Journey browser checks
+- Trigger: The application workflow missed Lucerne and found two scenes after closing a workout replay.
+- What went wrong: Station 0 was already selected. The test could read Lucerne’s position before the map scrolled. Restored keyboard focus could precede removal of the replay scene.
+- Cause (proven or suspected): Proven timing windows in the packaged app. Lucerne moved from y=392 to y=60 on the next frame. Two scenes remained at focus return and only one after dialog removal. The hosted tap coordinates are unknown.
+- Fix: Assert the manual selection, visible station note and removed replay dialog before continuing.
+- Check: `tests/terrain.spec.ts` and `tests/workoutReplay.spec.ts`.
+- Seen: 1
+
 ## L-035 Keep browser failures visible on the check
 - Date, commit: 2026-12-30, Playwright reporting
 - Trigger: GitHub’s application check failed and the cloud environment denied downloads of the job logs.

@@ -134,6 +134,12 @@ test('local station targets are reachable on a short phone and context loss clos
     expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(24)
     await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
     await expect(page.getByLabel('Choose station')).toHaveValue(name==='Lucerne'?'1':'0')
+    // Pilatus is already station 0. Its tap scrolls the note into view on
+    // the next frame, moving Lucerne before we measure its tap position.
+    if(name==='Pilatus Kulm'){
+      await expect(page.getByRole('button',{name:'Last station reached'})).toBeEnabled()
+      await expect(page.locator('.map-note')).toBeInViewport({ratio:.99})
+    }
   }
   await page.getByLabel('Expand map').tap()
   await verifyFrame(page)

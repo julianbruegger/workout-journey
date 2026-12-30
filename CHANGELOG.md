@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The short-phone map and linked workout replay tests now check that scrolling and dialog removal finish before the next interaction. Journey behavior is unchanged.
+
 - GitHub now shows failed browser assertions directly on the application check. Local test commands are unchanged.
 
 - The Docker image now starts from checkouts with owner-only file modes. The non-root runtime can read the packaged app and still cannot edit the server entry point. Rebuild the image to pick up the fix.

@@ -22,6 +22,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Pre-merge investigation started 2026-12-30 21:29 UTC at Julian’s request. Active lesson rules: none.
 - Container startup fix started 2026-12-30 21:54 UTC. Active lesson rules: none.
 - GitHub browser diagnostics started 2026-12-30 22:10 UTC. Active lesson rules: none.
+- Journey test investigation started 2026-12-30 22:19 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -48,6 +49,8 @@ Branch `night/breach-press`. Local clock UTC.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- GitHub annotations on `35e61a4` identified two timing windows in the existing Journey suite. Both [strengthened tests](DECISIONS.md#verification-environment) passed five times each with two Chromium workers. Type checking and strict lint on the edited tests passed.
+- The full `soc:verify` on `2a2858f` passed G1–G8, including all 349 Node and 242 browser tests, with speed medians of 1.387 s and 60 fps. `soc:done` reported `SOC_DONE=YES` at 22:13 UTC.
 - GitHub’s browser step failed on `2a2858f` after the image started. Added [check annotations](../runtime.md#verification). Type checking, lint, discovery of the same 196 tests and a synthetic reporter probe passed. See [PR #1](https://github.com/julianbruegger/workout-journey/pull/1) for the latest hosted result.
 - Container checks. Portainer Compose validation, runtime permission checks, the isolated health and privacy endpoints, phone and desktop play through the CVE dashboard, save and return to Journey, and recovery across two synthetic volumes all passed. Nine migrations verified.
 - Pre-merge `soc:verify` on `499416c` passed G1–G8 together. 349 Node tests, eight import and storage checks, 35 play checks, both exact Journey comparisons and 196 existing Chromium tests passed. No skips. The five-run medians were 1.299 s and 59.34 fps. The earlier browser timeouts and slow frames did not recur. Their cause remains unproven.

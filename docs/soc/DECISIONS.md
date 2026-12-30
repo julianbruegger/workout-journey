@@ -12,6 +12,8 @@ Training continues in the most recently worked room. Picking from all rooms by t
 
 ## Verification environment
 
+Keep the original Journey assertions, real touch coordinates and deadlines. The first station is already selected before any tap. Wait for the return control to enable and the station note to enter the viewport before measuring the next pin. The replay dialog returns focus before its close event removes the second scene. Require removal before checking the remaining scene. Both changes add observable conditions to the tests without changing Journey.
+
 Use the same production bundle for play, screenshots and speed. G8 opens five fresh Chromium contexts. Time starts at navigation, with readiness at a painted control room and enabled report. Count at most one room composite per browser frame for three seconds after a half-second warm-up. Click through to all four choices each time. The two medians are independent. This is a local browser measurement, including local HTTP, without a simulated slow network.
 
 The repository had no lint task. Use Oxlint’s default correctness checks on the full project and deny warnings in the game and its new checks. Preserve unrelated findings for the existing maintainers. A verified build belongs to one commit and one digest of all non-Markdown project files. Interrupted verification invalidates an earlier result. Final sign-off requires verifying a clean commit after all written handoffs.
