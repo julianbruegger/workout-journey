@@ -1,0 +1,289 @@
+[
+  {
+    "id": "bucket",
+    "room": "Cloud Deck",
+    "severity": "High",
+    "title": "The open locker",
+    "summary": "A cloud storage alert names the archive used by the lost-property team.",
+    "target": "Mail Gateway",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The archive contains private claim forms.",
+          "An anonymous read test succeeded after a mistaken policy change. A public mail link is circulating.",
+          "The archive icon is a yellow suitcase."
+        ],
+        "lesson": "Check anonymous access and the sensitivity of the contents before deciding how to contain exposure.",
+        "responses": [
+          {
+            "grade": "acceptable",
+            "text": "Stop sharing the mail link and ask for an access review.",
+            "why": "This slows discovery. Mail staff must still follow up because the direct public path works."
+          },
+          {
+            "grade": "best",
+            "text": "Remove public access, preserve logs and assess downloads.",
+            "why": "Private forms are readable anonymously. Closing the public path stops further exposure while logs help scope it."
+          },
+          {
+            "grade": "wrong",
+            "text": "Rename the archive without changing its permissions.",
+            "why": "The public policy remains active under a different label."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close with the publication approval and verified contents.",
+            "why": "Private claim forms were accessible. Closing would leave the data publicly readable."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The alert names the public blank-form area, not the private claim store.",
+          "Only empty templates are present. Publication approval covers anonymous downloads. Private reads fail without sign-in.",
+          "The archive icon is a yellow suitcase."
+        ],
+        "lesson": "A public distribution area is different from the private archive. Check the exact resource and its policy.",
+        "responses": [
+          {
+            "grade": "acceptable",
+            "text": "Stop sharing the mail link and ask for an access review.",
+            "why": "Withholding the link is reversible but interrupts an approved service until Mail confirms the publication."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove public access, preserve logs and assess downloads.",
+            "why": "These are approved blank forms. Blocking downloads disrupts the service without protecting additional private data."
+          },
+          {
+            "grade": "wrong",
+            "text": "Rename the archive without changing its permissions.",
+            "why": "A name change can break valid links without addressing the alert."
+          },
+          {
+            "grade": "best",
+            "text": "Close with the publication approval and verified contents.",
+            "why": "The public templates match the approval. The separate private archive remains protected."
+          }
+        ],
+        "falsePositive": true
+      }
+    ]
+  },
+  {
+    "id": "quota",
+    "room": "Cloud Deck",
+    "severity": "Medium",
+    "title": "The rising meter",
+    "summary": "An overnight processing job is consuming a week’s cloud budget.",
+    "target": "Mail Gateway",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "A signed change authorises a one-off conversion. The scheduler enforces its spending cap separately from budget alerts.",
+          "The owner confirms the job ID. It is below the ceiling and scheduled to end in ten minutes.",
+          "The billing contact has a new email signature."
+        ],
+        "lesson": "Confirm the job owner and bounds before interrupting a known workload.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Close with the job ID and monitor the approved ceiling.",
+            "why": "The owner confirmed the approved job. The scheduler limits its cost. Watch for completion within that limit."
+          },
+          {
+            "grade": "wrong",
+            "text": "Raise the budget and turn off notices until morning.",
+            "why": "Budget alerts warn about spending. Silencing them hides changes and leaves the scheduler’s cap in place."
+          },
+          {
+            "grade": "wrong",
+            "text": "Stop the job and contain the initiating session.",
+            "why": "The approved conversion is within its bounds. Stopping it destroys useful progress."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Cap further growth and notify the billing mailbox.",
+            "why": "A cap is cautious but may delay an approved job. Mail staff will need to reconcile the notice."
+          }
+        ],
+        "falsePositive": true
+      },
+      {
+        "evidence": [
+          "The owner denies launching the job. It is still scaling.",
+          "An unfamiliar session created the job under a retired role and is still active. No conversion is scheduled.",
+          "The billing contact has a new email signature."
+        ],
+        "lesson": "An unexplained running workload needs containment and an identity review as well as a cost alert.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Close with the job ID and monitor the approved ceiling.",
+            "why": "No approval exists. Monitoring cost alone leaves the unauthorised session running."
+          },
+          {
+            "grade": "wrong",
+            "text": "Raise the budget and turn off notices until morning.",
+            "why": "Changing notifications lets the job and the session continue without a timely spending warning."
+          },
+          {
+            "grade": "best",
+            "text": "Stop the job and contain the initiating session.",
+            "why": "Stopping an unauthorised job limits cost. Containing its session reduces the chance of an immediate restart."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Cap further growth and notify the billing mailbox.",
+            "why": "A cap limits growth but the unknown session is still active. The alert needs follow-up."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "invoice",
+    "room": "Cloud Deck",
+    "severity": "Low",
+    "title": "The second invoice",
+    "summary": "Two alerts say that an invoice was sent twice from the billing service.",
+    "target": "Mail Gateway",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Both alerts reference the same delivery ID.",
+          "The mail trace records one accepted message to the correct customer. The alert queue retried after a timeout.",
+          "The PDF uses a new typeface."
+        ],
+        "lesson": "Delivery retries can duplicate a notification without sending a second invoice. Check the mail trace.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Disable the faulty rule and escalate the disclosure.",
+            "why": "No routing fault or unintended delivery is recorded. Removing a valid rule would delay invoices."
+          },
+          {
+            "grade": "best",
+            "text": "Close with the matching ID and mail trace.",
+            "why": "The queue retried an alert, but only one invoice was sent. The trace explains the duplicate."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Pause billing emails and check the recipient list.",
+            "why": "A pause is reversible but unnecessary. Mail staff must clear the queue of approved work."
+          },
+          {
+            "grade": "wrong",
+            "text": "Send another copy to confirm the destination.",
+            "why": "A new send creates the very duplicate the team was investigating."
+          }
+        ],
+        "falsePositive": true
+      },
+      {
+        "evidence": [
+          "The alerts have different delivery IDs. The first recipient is correct.",
+          "The trace shows a new routing rule sent a copy to a different customer. That rule is still active.",
+          "The PDF uses a new typeface."
+        ],
+        "lesson": "Check recipients as well as message counts. A second copy sent to the wrong address is a disclosure.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Disable the faulty rule and escalate the disclosure.",
+            "why": "Blocking the rule stops repeat exposure. The privacy team can assess the confirmed misdelivery."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close with the matching ID and mail trace.",
+            "why": "Different deliveries went to different customers. Closing would conceal a disclosure."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Pause billing emails and check the recipient list.",
+            "why": "Pausing helps prevent more deliveries. The misdirected copy still needs a privacy response."
+          },
+          {
+            "grade": "wrong",
+            "text": "Send another copy to confirm the destination.",
+            "why": "The active rule could send still more customer information to the wrong recipient."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "expiry",
+    "room": "Cloud Deck",
+    "severity": "Medium",
+    "title": "The guest list",
+    "summary": "An external helper still appears in the project directory after a contract ended.",
+    "target": "Mail Gateway",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The user never accepted the invitation. There are no roles or sessions.",
+          "The invite link remains valid for six days. The contract owner confirms the work ended.",
+          "The invitation email has a new footer."
+        ],
+        "lesson": "Review pending invitations separately from active membership. An unaccepted invite can still grant future access.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Remove the role, revoke sessions and review recent edits.",
+            "why": "There is no active role or session. The pending link would remain usable."
+          },
+          {
+            "grade": "best",
+            "text": "Cancel the pending invitation and confirm it is invalid.",
+            "why": "The invitation is the only remaining path. Cancelling it prevents later enrolment."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Temporarily block this guest’s sign-in and notify the sponsor.",
+            "why": "The temporary block buys time but the mail team still needs to invalidate the invitation."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove the invitation email from the sponsor’s mailbox.",
+            "why": "Deleting a copy does not invalidate the guest’s invitation."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The invitation was accepted last week. The helper has an active editor role and session.",
+          "The owner confirms the contract ended yesterday. There are no pending invitations.",
+          "The last email has a new footer."
+        ],
+        "lesson": "Cancelling an invitation cannot remove access already granted. Check memberships and active sessions.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Remove the role, revoke sessions and review recent edits.",
+            "why": "Active access outlasted the agreement. Removing it and checking edits addresses current and past exposure."
+          },
+          {
+            "grade": "wrong",
+            "text": "Cancel the pending invitation and confirm it is invalid.",
+            "why": "The invitation was already accepted. The live editor role and session remain."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Temporarily block this guest’s sign-in and notify the sponsor.",
+            "why": "New sign-ins are blocked. The active session and role still need attention."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove the invitation email from the sponsor’s mailbox.",
+            "why": "A deleted email does not affect a live session or role."
+          }
+        ]
+      }
+    ]
+  }
+]

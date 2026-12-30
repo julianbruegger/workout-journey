@@ -81,6 +81,18 @@ export function accountRoutes(client:Client,config:Settings|null,send:typeof fet
     c.set('session',session)
     await next()
   })
+  // Only the opt-in Night watch needs deduplication across sign-ins. Keep
+  // stable game keys out of Journey and use the local import, never Hevy.
+  api.get('/soc/workouts',async c=>{
+    if(c.req.header('X-Journey-View')!==viewKey(c.get('session'))) return c.body(null,409)
+    const user=c.get('user')
+    const key=(purpose:string)=>createHmac('sha256',config.key)
+      .update('night-watch/v1/'+user+'/'+purpose).digest('base64url')
+    const history=await store.workouts(user)
+    return c.json({scope:key('save'), lifts:history.map(w=>({
+      key:key('workout/'+w.id),at:w.at,volume:w.legs+w.other,
+    }))})
+  })
   api.get('/account',async c=>{
     const user=c.get('user')
     const view=viewKey(c.get('session'))

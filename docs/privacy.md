@@ -2,6 +2,8 @@
 
 ## Built
 
+**Night watch.** The [game save](architecture.md#night-watch) persists on this browser across sign-out, disconnection and demo restarts. Matching codes and credit dates can reveal repeat visits and training patterns. **Shift log → Erase Night watch saves → Confirm erase** clears all Night watch profiles here, separately from Journey and the station cases.
+
 Open [Privacy & data](http://127.0.0.1:3000/privacy) on the local app. The page covers saved demos, optional Hevy imports, cookie lifetimes, the Cloudflare proxy, postcards and [how to delete linked data](http://127.0.0.1:3000/privacy#delete). It explains why signing out leaves sync active, how to erase the active database records and how to revoke the provider grant separately. The introduction reflects whether this server enables Hevy.
 
 The [Hevy section](http://127.0.0.1:3000/privacy#hevy) names the two read-only permissions and explains which data the app uses. Hevy’s [authentication and scope reference](https://developers.hevy.com/authentication) lists the account workout count, workout changes and exercise history under `read-workout`, and templates and pinned notes under `read-exercise`. The app requests workouts, their total count, recent edits and deletions, and exercise templates. It skips the separate history and pinned notes requests. On connection, Hevy also includes the username and an optional profile thumbnail URL. The [server](../server/hevy/provider.ts) discards both and never fetches the image.

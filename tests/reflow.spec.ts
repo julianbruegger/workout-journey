@@ -5,7 +5,10 @@ const base=process.env.JOURNEY_URL||'http://127.0.0.1:3000'
 test.use({
   viewport:{width:320,height:568},reducedMotion:'reduce',
   launchOptions:async({browserName},use)=>{
-    await use(browserName==='chromium'?{args:['--blink-settings=minimumFontSize=24']}:{})
+    await use(browserName==='chromium'?{
+      executablePath:process.env.SOC_CHROMIUM,
+      args:['--blink-settings=minimumFontSize=24'],
+    }:{})
   },
 })
 

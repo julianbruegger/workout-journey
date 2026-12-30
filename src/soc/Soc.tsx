@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react'
 import {ArrowRight, Check, ChevronRight, CircleCheck, Dumbbell, RotateCcw, X} from 'lucide-react'
 import type {Workout} from '../game/engine.ts'
 import {network, readActions, resolve, responses, sampleCredits, startingCredits, stationProgress, systems, workoutCredits, type Action, type Station} from '../game/soc.ts'
@@ -12,6 +12,14 @@ import {useShift} from './useShift.ts'
 import '@fontsource/jersey-10/latin-400.css'
 import './soc.css'
 
+function startsOnWatch() {
+  if(location.hash) return location.hash==='#watch'
+  try {return localStorage.getItem('narvik.soc.mode')==='watch'} catch {return false}
+}
+const showStations=()=>{location.hash='stations'}
+const loadWatch=()=>import('./watch/WatchRoom.tsx')
+const openingWatch=startsOnWatch()?loadWatch().catch(()=>undefined):undefined
+const WatchRoom=lazy(async()=>await openingWatch??loadWatch())
 const key='narvik.soc.v1'
 const pages={Inbox:'inbox','Case files':'files',Systems:'cpu','Activity log':'log'} as const
 type Page=keyof typeof pages
@@ -24,7 +32,7 @@ function load() {
 }
 const narrow='(max-width: 780px)'
 type Panel='help'|'workouts'|'reset'|'patches'
-type Props={workouts:Workout[],live:boolean,demoTime:number,unavailable:boolean}
+type Props={view?:string,workouts:Workout[],live:boolean,demoTime:number,unavailable:boolean}
 
 function ActivityLog({actions,earned,answered,inspect}:{actions:Action[],earned:number,answered:number,inspect:(f:Finding)=>void}) {
   return <section className="soc-history">
@@ -51,7 +59,25 @@ function CaseList({rows,current,inspect,modal}:{rows:Finding[],current?:Finding,
   </div>
 }
 
-export default function Soc({workouts,live,demoTime,unavailable}:Props) {
+export default function Soc(props:Props) {
+  const [watch,enter]=useState(startsOnWatch)
+  useEffect(()=>{
+    const change=()=>enter(location.hash==='#watch')
+    window.addEventListener('hashchange',change)
+    return ()=>window.removeEventListener('hashchange',change)
+  },[])
+  useEffect(()=>{
+    try {
+      if(watch) localStorage.setItem('narvik.soc.mode','watch')
+      else if(location.hash==='#stations') localStorage.removeItem('narvik.soc.mode')
+    } catch { /* The desk will show its own storage warning. */ }
+  },[watch])
+  return watch?<Suspense fallback={<main className="soc-loading" role="status">Opening the night watch…</main>}>
+    <WatchRoom {...props} exit={showStations}/>
+  </Suspense>:<Stations {...props}/>
+}
+
+function Stations({workouts,live,demoTime,unavailable}:Props) {
   const [page,setPage]=useState<Page>('Inbox')
   const [actions,setActions]=useState(load)
   const [temporary,setTemporary]=useState(false)
@@ -226,7 +252,9 @@ export default function Soc({workouts,live,demoTime,unavailable}:Props) {
     </header>
     <main>
       <ControlRoom secured={secured} mood={reaction??(calls.length?'alarm':'watch')} pet={()=>setReaction('cat')}/>
-      <div className="bp-dialogue"><b><Pixel name="phone"/>Pip</b><span role="status">{pip}</span></div>
+      <div className="bp-dialogue"><b><Pixel name="phone"/>Pip</b><span role="status">{pip}</span>
+        <a href="#watch" className="bp-primary bp-watch">Night watch <Pixel name="right"/></a>
+      </div>
       {unavailable && <p className="soc-warning" role="alert">{live?'Hevy credits may be out of date.':'Account service unavailable. Using demo workouts.'} Return to Journey to retry.</p>}
       {(temporary||offline) && <p className="soc-warning" role="alert">Storage unavailable. Changes will be lost on reload.</p>}
       {balance<0 && <p className="soc-warning">Your current workouts cover fewer credits than you spent. Earn {credits(-balance)} to reach zero. Your repairs are safe.</p>}

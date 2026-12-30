@@ -2,6 +2,48 @@
 
 ## Unreleased
 
+- The short-phone map and linked workout replay tests now check that scrolling and dialog removal finish before the next interaction. Journey behavior is unchanged.
+
+- GitHub now shows failed browser assertions directly on the application check. Local test commands are unchanged.
+
+- The Docker image now starts from checkouts with owner-only file modes. The non-root runtime can read the packaged app and still cannot edit the server entry point. Rebuild the image to pick up the fix.
+
+- Erasing Night watch saves now returns other open shifts to Station cases so they cannot recreate a deleted profile on focus or refresh.
+
+- Night watch opens long results at the price and verdict on short phones. CVE trends now uses a labelled scale across the entire comparison period.
+
+- Night watch adds **CVE trends**. Compare your imported gym days with real CVE publication counts locally, explore a week and check example records. The demo uses sample gym days. The dated public snapshot needs a manual refresh.
+
+- Night watch aligns shift log amounts, names installed tools in purchase entries and clarifies incident scope and app permissions in the investigations.
+
+- Night watch shows rank points in the debrief, fits the shelf and purchase terms on a short phone and explains when another tab closes an investigation.
+
+- Night watch keeps workout payouts visible during an investigation and quotes the open report. The shelf warns about the combined repair budget and keeps keyboard focus on the installed tool. The wall counts the printer bonus and the radio moves on with demo days.
+
+- On a Night watch comeback the crew also clears overdue reports waiting for space. Pip explains the return price, remembers upcoming follow-ups and saves the quiet-desk joke for the first clear desk. The lift keeps its destination caption in view.
+
+- Breach Press starts downloading its public game files during the existing account check on `/soc`. Night watch draws the room before the first paint. The player’s save still waits for the account result.
+
+- Night watch now brings the handover into view after demo skips, explains reduced rewards and keeps Cache’s replies beside the briefing. A new workout can end leave on a paid day. Damaged reports and ledgers stay untouched during temporary play.
+
+- Night watch now quotes a repair within budget, explains overnight damage and marks the selected response in forced colours. Corrected evidence in 17 variants and separated the blind questions from technical references.
+
+- Added `npm run soc:verify` and `npm run soc:done` for local release checks. Run `npm ci` to install the pinned linter. Night watch now caches scenery, railway cars and character poses for smoother animation.
+
+- Added the Night watch equipment shelf and career wall. Buy 12 visible items, earn eight ranks through decisions and collect 20 permanent pins, including two for recovery.
+
+- Night watch now shows health, storms, leave and workout arrivals in the room. Take the lift to a report or check in with the crew over the radio. The room supports reduced motion.
+
+- Added 24 Night watch investigations, each with two versions of the evidence, plus three major incidents spanning three rooms each. Use `node scripts/soc/content.ts` to validate the catalog and export unmarked questions.
+
+- Night watch now resumes separately for the demo and linked profiles. Only newly completed workouts pay credits. Rebuild the server and client together to use the read-only local workout feed. **Shift log** includes an option to erase local Night watch saves.
+
+- Open **Night watch** from Breach Press to play a Mail Gateway investigation with four priced responses, evidence, credit consequences and a debrief. The 48 station cases stay available under **Station cases**.
+
+- Added the Breach Press management rules engine and a 52-week simulation. Run `node scripts/soc/balance.ts` with Node 24. The existing station case balances are unchanged.
+
+- Added a desktop and phone Journey regression check for visits to Breach Press. The check uses a disposable database and requires a local build.
+
 - **Breach Press** adds a pixel-art night shift at [`/soc`](https://workout.jubr.app/soc). Join Pip to fix 48 simulated vulnerabilities with workout credits and collect six crew patches. After two rest days, free standby calls arrive daily, up to three waiting. The existing stack serves the page after its normal rebuild. For a local install, run `npm ci` and rebuild. No database migration is required.
 
 - **Route → Ride all six regions** connects Pilatus Kulm to the Arctic finish in one 3,600 km preview. Jump to a region, station or pass, change speed or continue from Hauenstein. Graphics recovery keeps the current kilometre. Rebuild the app image to serve the new player. Existing trips and the earned night finish are unchanged.

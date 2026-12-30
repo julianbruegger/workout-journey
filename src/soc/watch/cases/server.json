@@ -1,0 +1,288 @@
+[
+  {
+    "id": "snapshot",
+    "room": "Server Room",
+    "severity": "High",
+    "title": "The empty vault",
+    "summary": "The backup dashboard is green, but a night restore failed.",
+    "target": "Endpoint Floor",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Two isolated restores of the newest archive failed its integrity check.",
+          "The previous archive is intact. The backup owner can make a fresh copy now.",
+          "A cleaning reminder appeared on the console."
+        ],
+        "lesson": "A successful copy is not proof of recovery. Test a separate, clean restore before trusting the fallback.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Keep the good fallback and create a fresh, tested backup.",
+            "why": "The latest copy failed twice. Preserving the fallback and verifying a replacement restores coverage."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove older archives to make space on the backup store.",
+            "why": "This could delete the only good fallback while leaving the corrupt copy."
+          },
+          {
+            "grade": "wrong",
+            "text": "Expand the restore workspace and repeat the test.",
+            "why": "Extra space cannot repair a failed integrity check. Recovery would still depend on a damaged archive."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Keep the previous archive and schedule another test.",
+            "why": "The fallback is protected, but the endpoint team still lacks a verified current copy."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The log reports insufficient scratch space. The workspace and retained archives use separate volumes.",
+          "The archive passed verification and restored successfully on a larger isolated host.",
+          "A cleaning reminder appeared on the console."
+        ],
+        "lesson": "Check the restore environment as well as the archive. Avoid discarding a verified backup.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Keep the good fallback and create a fresh, tested backup.",
+            "why": "The new copy will face the same workspace limit. The verified archive did not cause the problem."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove older archives to make space on the backup store.",
+            "why": "The restore workspace is separate. Removing retained backups cannot enlarge it."
+          },
+          {
+            "grade": "best",
+            "text": "Expand the restore workspace and repeat the test.",
+            "why": "The alternate restore succeeded. Fix the size constraint and retest on the normal host."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Keep the previous archive and schedule another test.",
+            "why": "A fallback remains available. The endpoint team still needs to address the space shortage."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "certificate",
+    "room": "Server Room",
+    "severity": "Medium",
+    "title": "The warning bell",
+    "summary": "A certificate warning appears when opening the shift portal.",
+    "target": "Endpoint Floor",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Three independent clocks agree. The certificate served by the portal expired yesterday.",
+          "Its name is portal.example.com, matching the requested hostname.",
+          "The printer is out of labels."
+        ],
+        "lesson": "Check the certificate served to clients against a trusted clock and the expected name.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Permit certificate warnings for the rest of the shift.",
+            "why": "Bypassing warnings leaves users unable to trust the server identity."
+          },
+          {
+            "grade": "best",
+            "text": "Replace the expired certificate and verify the served chain.",
+            "why": "Trusted time confirms expiry. Renewal and a client check restore trusted access."
+          },
+          {
+            "grade": "wrong",
+            "text": "Correct the tablet clock using trusted time, then retest.",
+            "why": "Multiple correct clocks already agree on expiry. Changing a tablet cannot renew a certificate."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Keep affected devices offline and request a validation check.",
+            "why": "This prevents unsafe access but leaves renewal to the next team."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "Only one tablet reports expiry. Its date is three years ahead.",
+          "The served certificate matches portal.example.com and is valid on all correctly timed devices.",
+          "The printer is out of labels."
+        ],
+        "lesson": "A bad client clock can make a valid certificate appear expired. Preserve verification while fixing time.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Permit certificate warnings for the rest of the shift.",
+            "why": "An exception hides the clock error and weakens future checks."
+          },
+          {
+            "grade": "wrong",
+            "text": "Replace the expired certificate and verify the served chain.",
+            "why": "A replacement certificate may also look expired to this tablet. The incorrect clock remains."
+          },
+          {
+            "grade": "best",
+            "text": "Correct the tablet clock using trusted time, then retest.",
+            "why": "The single failing tablet is years ahead. Time correction preserves server identity checks."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Keep affected devices offline and request a validation check.",
+            "why": "The device is contained, but the endpoint team still has to repair its clock."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restart",
+    "room": "Server Room",
+    "severity": "Low",
+    "title": "Two bells at midnight",
+    "summary": "A schedule service appears to have restarted twice overnight.",
+    "target": "Endpoint Floor",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "Both notices carry event ID 317 and the same timestamp.",
+          "The service manager recorded one approved restart. Health checks stayed green.",
+          "The second notice has a different font."
+        ],
+        "lesson": "Compare event identities before treating repeated notifications as independent failures.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Return to the previous release and check the clients.",
+            "why": "A single approved restart needs no rollback. Reverting would undo planned maintenance."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Hold new deployments until a second operator checks.",
+            "why": "A pause prevents changes but the endpoint team still needs to verify the duplicate notifications."
+          },
+          {
+            "grade": "wrong",
+            "text": "Suppress all restart alerts for this service.",
+            "why": "Suppression could hide a genuine crash instead of documenting this duplicate."
+          },
+          {
+            "grade": "best",
+            "text": "Close as a duplicate with the event and maintenance records.",
+            "why": "The same event was delivered twice. Recording one authorised restart preserves an accurate history."
+          }
+        ],
+        "falsePositive": true
+      },
+      {
+        "evidence": [
+          "Event IDs 317 and 318 are six minutes apart.",
+          "The second event records a crash after an incompatible release. Clients are disconnected. A tested rollback is available.",
+          "The console uses a new font."
+        ],
+        "lesson": "A crash after deployment calls for recovery and investigation, even during maintenance.",
+        "responses": [
+          {
+            "grade": "best",
+            "text": "Return to the previous release and check the clients.",
+            "why": "The failed release and disconnected clients justify the tested rollback and a service check."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Hold new deployments until a second operator checks.",
+            "why": "The pause avoids adding changes, but clients remain disconnected pending recovery."
+          },
+          {
+            "grade": "wrong",
+            "text": "Suppress all restart alerts for this service.",
+            "why": "Silence cannot reconnect clients and would hide further failures."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close as a duplicate with the event and maintenance records.",
+            "why": "Different event IDs and the crash record rule out a duplicate. The outage continues."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "permissions",
+    "room": "Server Room",
+    "severity": "Medium",
+    "title": "The shared shelf",
+    "summary": "A restricted timetable folder appears in a broad access report.",
+    "target": "Endpoint Floor",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "A staff test account can read the restricted documents.",
+          "The parent folder grants read access to all staff. The approved list contains only dispatchers.",
+          "The files have numbered names."
+        ],
+        "lesson": "Effective permissions include inherited grants. Check what an ordinary reader can actually open.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Hide the folder name from search results.",
+            "why": "Hiding a folder leaves its permissions in place. Staff can still read the files through saved links."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Temporarily close the share for a permissions review.",
+            "why": "This stops exposure but interrupts authorised readers. Endpoint staff must check access before reopening."
+          },
+          {
+            "grade": "wrong",
+            "text": "Close with the policy and effective read results.",
+            "why": "The read test contradicts policy. Closure would leave the documents open."
+          },
+          {
+            "grade": "best",
+            "text": "Remove the broad inherited read grant and audit prior access.",
+            "why": "The parent grant gives staff access. Remove it, verify each child’s effective permissions and check the logs for past exposure."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "A staff test account sees the folder name but cannot read any document.",
+          "Policy allows listing. Access checks and audit logs show only approved dispatchers reading the files.",
+          "The files have numbered names."
+        ],
+        "lesson": "Listing a folder name and opening its documents are different permissions. Check the approved policy.",
+        "responses": [
+          {
+            "grade": "wrong",
+            "text": "Hide the folder name from search results.",
+            "why": "The listing is authorised. Hiding it does not document why the read alert was harmless."
+          },
+          {
+            "grade": "acceptable",
+            "text": "Temporarily close the share for a permissions review.",
+            "why": "A temporary closure is safe but disrupts dispatch while the team repeats an already verified check."
+          },
+          {
+            "grade": "best",
+            "text": "Close with the policy and effective read results.",
+            "why": "Only the name is visible outside dispatch. The read results match policy and explain the report."
+          },
+          {
+            "grade": "wrong",
+            "text": "Remove the broad inherited read grant and audit prior access.",
+            "why": "No broad read grant exists. Removing approved listing rights would solve a different problem."
+          }
+        ],
+        "falsePositive": true
+      }
+    ]
+  }
+]

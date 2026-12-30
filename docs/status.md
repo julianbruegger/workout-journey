@@ -1,5 +1,13 @@
 # Project status
 
+## Night watch
+
+The [management shift](interface.md#night-watch) at `/soc#watch` supports 24 investigations and three major incidents, local saves and [read-only imports](architecture.md#night-watch). The [career wall, equipment shelf](gameplay.md#management-shift-rules) and [CVE trends](architecture.md#gym-days-and-cves) dashboard are playable. The CVE snapshot requires manual refresh. Erasing saves returns other open shifts to Station cases.
+
+**Pre-merge verification.** [All eight gates](soc/PROGRESS.md#last-gates) passed together on `499416c` and `2a2858f`. All 349 Node tests and 242 browser tests passed, including both exact Journey comparisons and the five-run speed check at 1.387 s and 60 fps on the second run. The [overnight timeouts](soc/MORNING_REPORT.md) did not recur. The [packaged app](runtime.md#breach-press-subpage) also passed phone, desktop and recovery checks after correcting permissions for owner-only checkouts. Only synthetic accounts were tested. See [PR #1](https://github.com/julianbruegger/workout-journey/pull/1) for release checks.
+
+Three consecutive independent [reviews](soc/REVIEWS.md#round-7) qualified at 42, 43 and 42 out of 45. The last reviewer independently matched dashboard calculations in three time zones. The two P3 findings led to a fixed scale across weeks and a visible debrief heading on short phones.
+
 ## Breach Press release
 
 **[Breach Press](interface.md#security-operations-center)** at `/soc` turns workouts into [repair credits](gameplay.md#breach-press) for 48 simulated vulnerabilities. Pip’s [night shift](night-shift.gif) has a desktop [inbox and response pane](screenshots/24-soc.png) and a compact phone view. [Standby calls](screenshots/26-standby.png) arrive after two rest days and cost no credits. Up to three wait at once. Repairs, patches and the shift clock are local to the browser profile. Trips and Hevy stay unchanged.

@@ -20,6 +20,7 @@ app.get('/privacy',privacyPage(process.env,settings!==null))
 app.get('/privacy/',c=>c.redirect('/privacy'))
 const shell=readFileSync('dist/index.html','utf8')
 const socShell=shell.replace(/<title>.*?<\/title>/,'<title>Breach Press · Lift heavy. Patch often.</title>')
+  .replace('</head>', '<link rel="icon" href="/soc-icon.svg" type="image/svg+xml"></head>')
   .replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Lift heavy. Patch often. Turn workouts into repair credits and resolve 48 simulated vulnerabilities across six railway stations." />')
 app.get('/soc',c=>{
   c.header('Cache-Control','no-cache')

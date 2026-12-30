@@ -1,0 +1,221 @@
+[
+  {
+    "id": "snow-1",
+    "major": "snow",
+    "room": "Cloud Deck",
+    "target": "Mail Gateway",
+    "title": "Snowbound · Winter dispatch",
+    "severity": "Major",
+    "summary": "A snowstorm has forced crews to share a replacement timetable.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "A public edit link exposes crew phone numbers.",
+          "Policy restricts the file to on-duty dispatchers. The old link still works.",
+          "The cover image shows snow."
+        ],
+        "lesson": "Confirm the audience and the effective link rights before sharing.",
+        "responses": [
+          {
+            "text": "Disable the public link, audit use and share privately.",
+            "grade": "best",
+            "why": "The link exposes private details. Removing it and checking access protects crews while private delivery resumes."
+          },
+          {
+            "text": "Pause distribution and alert the mail team.",
+            "grade": "acceptable",
+            "why": "A pause limits new invitations, but Mail must coordinate removal of the working link."
+          },
+          {
+            "text": "Publish a new public copy to avoid delays.",
+            "grade": "wrong",
+            "why": "Another copy creates a second exposure."
+          },
+          {
+            "text": "Restore read access to the approved dispatcher group.",
+            "grade": "wrong",
+            "why": "Group access does not disable the existing public link. The data stays exposed."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The file has no public link. Approved dispatchers receive access denied.",
+          "The signed change lists the dispatcher group as readers. The group is missing.",
+          "The cover image shows snow."
+        ],
+        "lesson": "When the audience is right but access fails, repair the narrow permission.",
+        "responses": [
+          {
+            "text": "Disable the public link, audit use and share privately.",
+            "grade": "wrong",
+            "why": "There is no public link to remove. Reissuing invitations without the required group leaves dispatch blocked."
+          },
+          {
+            "text": "Pause distribution and alert the mail team.",
+            "grade": "acceptable",
+            "why": "A pause avoids widening access but delays the timetable until Mail follows up."
+          },
+          {
+            "text": "Publish a new public copy to avoid delays.",
+            "grade": "wrong",
+            "why": "A public copy would expose a file intended for dispatchers."
+          },
+          {
+            "text": "Restore read access to the approved dispatcher group.",
+            "grade": "best",
+            "why": "Adding only the missing reader group restores access without exposing the timetable publicly."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snow-2",
+    "major": "snow",
+    "room": "Mail Gateway",
+    "target": "Identity Vault",
+    "title": "Snowbound · Snow mail",
+    "severity": "Major",
+    "summary": "Mail staff check the revised duty notice before the next departure.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "An extra message claims to replace the timetable. Its sender is duty@winterdesk.example.",
+          "The duty office denies it. The link requests an unfamiliar sign-in.",
+          "The approved notice contains a snowflake."
+        ],
+        "lesson": "A display name cannot establish that a revision came from the duty office.",
+        "responses": [
+          {
+            "text": "Hold notices until a second verification call.",
+            "grade": "acceptable",
+            "why": "This slows delivery of the imitation. Identity must still check whether anyone followed it."
+          },
+          {
+            "text": "Forward only the link without the sender details.",
+            "grade": "wrong",
+            "why": "This removes warning signs while passing on the disputed link."
+          },
+          {
+            "text": "Close with the signed approval and release the revision.",
+            "grade": "wrong",
+            "why": "The sender is disputed. Release would send a false sign-in request to staff."
+          },
+          {
+            "text": "Quarantine the imitation and check recipients for exposure.",
+            "grade": "best",
+            "why": "The denial and unusual sign-in justify removal. Identify any readers for the identity team."
+          }
+        ],
+        "technique": "T1566.002"
+      },
+      {
+        "evidence": [
+          "The revised message came from duty@example.com.",
+          "The signed duty log and a callback confirm this exact message ID and private link.",
+          "The approved notice contains a snowflake."
+        ],
+        "falsePositive": true,
+        "lesson": "Match a critical revision to the duty log and destination before releasing it.",
+        "responses": [
+          {
+            "text": "Hold notices until a second verification call.",
+            "grade": "acceptable",
+            "why": "A repeat check is safe but delays a confirmed notice. Identity must help clear the hold."
+          },
+          {
+            "text": "Forward only the link without the sender details.",
+            "grade": "wrong",
+            "why": "Crews lose the verified context they need to recognise the revision."
+          },
+          {
+            "text": "Close with the signed approval and release the revision.",
+            "grade": "best",
+            "why": "Independent confirmation covers both message and destination. The verified revision can reach crews."
+          },
+          {
+            "text": "Quarantine the imitation and check recipients for exposure.",
+            "grade": "wrong",
+            "why": "The duty log confirms the message. Quarantine delays the real correction."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snow-3",
+    "major": "snow",
+    "room": "Identity Vault",
+    "target": "Cloud Deck",
+    "title": "Snowbound · Final roll call",
+    "severity": "Major",
+    "summary": "An emergency access group is due for review as the storm response ends.",
+    "technique": null,
+    "variants": [
+      {
+        "evidence": [
+          "The emergency approval ended at 04:00. It is 04:15.",
+          "The temporary editor role and two sessions are still active.",
+          "A morning briefing is booked."
+        ],
+        "lesson": "Remove expired access and confirm it no longer works, including existing sessions.",
+        "responses": [
+          {
+            "text": "Freeze editing while Cloud rechecks access.",
+            "grade": "acceptable",
+            "why": "The freeze limits changes but leaves roles to be removed. Cloud must complete the review."
+          },
+          {
+            "text": "Revoke the remaining roles and sessions, then test.",
+            "grade": "best",
+            "why": "Expired access still works. Removal plus a fresh test verifies the handover."
+          },
+          {
+            "text": "Keep all temporary roles ready for the next storm.",
+            "grade": "wrong",
+            "why": "This extends active privileges beyond approval."
+          },
+          {
+            "text": "Close with the cleanup log and denial test.",
+            "grade": "wrong",
+            "why": "Live sessions contradict the desired cleanup. Closing leaves editors connected."
+          }
+        ]
+      },
+      {
+        "evidence": [
+          "The approval ended at 04:00. The cleanup job removed every temporary role.",
+          "No emergency sessions remain. A fresh test confirms editing is denied.",
+          "A morning briefing is booked."
+        ],
+        "lesson": "Effective access tests matter even after a cleanup job reports success.",
+        "responses": [
+          {
+            "text": "Freeze editing while Cloud rechecks access.",
+            "grade": "acceptable",
+            "why": "This is reversible but interrupts normal work. Cloud must undo the unnecessary freeze."
+          },
+          {
+            "text": "Revoke the remaining roles and sessions, then test.",
+            "grade": "wrong",
+            "why": "No emergency roles remain. Repeating removal cannot improve the confirmed result."
+          },
+          {
+            "text": "Keep all temporary roles ready for the next storm.",
+            "grade": "wrong",
+            "why": "Recreating temporary roles would reopen access without permission."
+          },
+          {
+            "text": "Close with the cleanup log and denial test.",
+            "grade": "best",
+            "why": "The log, session review and independent test agree. Save the evidence and finish the handover."
+          }
+        ],
+        "falsePositive": true
+      }
+    ]
+  }
+]

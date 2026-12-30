@@ -14,6 +14,11 @@ COPY server ./server
 COPY src/game/engine.ts ./src/game/engine.ts
 COPY src/game/setBreakdown.ts ./src/game/setBreakdown.ts
 COPY --from=build /app/dist ./dist
+# COPY preserves restrictive checkout modes. Keep sources owned by root
+# and let the runtime group read files and traverse directories.
+RUN chgrp -R node package.json server src dist && chmod -R g=rX package.json server src dist
 USER node
+RUN test -r package.json && test -r server/index.ts && test -r src/game/engine.ts \
+    && test -r dist/index.html && test -r dist/soc-icon.svg && test -w data && test ! -w server/index.ts
 EXPOSE 3000
 CMD ["node", "server/index.ts"]
