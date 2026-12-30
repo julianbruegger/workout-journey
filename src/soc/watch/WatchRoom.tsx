@@ -143,7 +143,9 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     if(action.current) return
     const target=receipt||incident?screen.current:desk.current
     target?.focus({preventScroll:true})
-    target?.scrollIntoView({block:'nearest'})
+    // A long debrief can replace a much taller investigation while the
+    // player is scrolled to the confirmation. Start with the price and verdict.
+    target?.scrollIntoView({block:receipt?'start':'nearest'})
   },[active,receipt])
   // Keep feedback in view after direct actions, even when the day did
   // not change. Passive refreshes must never pull the reader off a report.

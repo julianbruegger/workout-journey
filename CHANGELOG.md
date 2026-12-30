@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Night watch opens long results at the price and verdict on short phones. CVE trends now uses a labelled scale across the entire comparison period.
+
 - Night watch adds **CVE trends**. Compare your imported gym days with real CVE publication counts locally, explore a week and check example records. The demo uses sample gym days. The dated public snapshot needs a manual refresh.
 
 - Night watch aligns shift log amounts, names installed tools in purchase entries and clarifies incident scope and app permissions in the investigations.

@@ -3,7 +3,7 @@
 Newest entry first. Never delete entries.
 
 ## L-031 Use the civil date for the selected bar
-- Date, commit: 2026-12-30, round 7 polish
+- Date, commit: 2026-12-30, 4d180fb
 - Trigger: Scoped lint rejected the unused dayKey import.
 - What went wrong: The selected date had only a short, visible label.
 - Cause (proven or suspected): Proven. The new view formatted the date but omitted the planned machine-readable value.
@@ -129,7 +129,7 @@ Newest entry first. Never delete entries.
 - Seen: 4
 
 ## L-017 Keep a control’s description outside its label
-- Date, commit: 2026-12-29, 707a7bd. Also 2026-12-30, round 7 polish
+- Date, commit: 2026-12-29, 707a7bd. Also 2026-12-30, 4d180fb
 - Trigger: Both evidence views failed their previously green accessibility scan after adding the next-day warning. The new CVE plot overrode visible weekdays and failed the same scan.
 - What went wrong: The button’s visible text included the warning while its programmatic name omitted it.
 - Cause (proven or suspected): Proven. The fixed aria-label overrode the extra visible child text.
@@ -138,13 +138,13 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-016 Keep action feedback in the viewport
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, 3654ed0
-- Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3, P2 R04-F1, P3 R05-F1 and R05-F2
-- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports. Logging a workout from a report could hide the entire payment message. A short phone clipped purchase terms, and focus skipped over the reason another tab closed a report.
-- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone. The briefing moved into view only after skips. Three shelf rows left no space for the warning. Tab invalidation focused the returning list.
-- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing. Selecting a quiet floor brings its connection into view. For a workout or leave change, reveal a clipped briefing after layout. Use two shelf rows at short heights. When another tab retires a choice, focus the briefing.
-- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568. The same test checks the selected floor and caption at both review sizes. A new check logs five workouts while reading a report at both sizes. `scripts/soc/career.spec.ts` checks the price, warning, action and touch sizes at 320 × 568. `scripts/soc/play.spec.ts` checks the second-tab explanation at 390 × 844.
-- Seen: 5
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, 3654ed0, round 7 repairs
+- Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3, P2 R04-F1, P3 R05-F1 and R05-F2, P3 R07-F1
+- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports. Logging a workout from a report could hide the entire payment message. A short phone clipped purchase terms, and focus skipped over the reason another tab closed a report. The first line of a tall debrief was above the viewport.
+- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone. The briefing moved into view only after skips. Three shelf rows left no space for the warning. Tab invalidation focused the returning list. Nearest-edge scrolling preserved the lower edge after the long evidence view disappeared.
+- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing. Selecting a quiet floor brings its connection into view. For a workout or leave change, reveal a clipped briefing after layout. Use two shelf rows at short heights. When another tab retires a choice, focus the briefing. Start each debrief at the price and verdict.
+- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568. The same test checks the selected floor and caption at both review sizes. A new check logs five workouts while reading a report at both sizes. `scripts/soc/career.spec.ts` checks the price, warning, action and touch sizes at 320 × 568. `scripts/soc/play.spec.ts` checks the second-tab explanation at 390 × 844. `scripts/soc/watch.spec.ts` verifies a tall partial-fix debrief at 320 × 568.
+- Seen: 6
 
 ## L-015 Explain advancing the demo clock before spending a day
 - Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 53f146f
@@ -183,7 +183,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-011 Verify sources before declaring the content ready
-- Date, commit: 2026-12-29, 707a7bd. Also 2026-12-30, round 7 polish
+- Date, commit: 2026-12-29, 707a7bd. Also 2026-12-30, 4d180fb
 - Trigger: Direct requests for official technique and certificate pages were denied. Three suggested mobile-device documentation paths and a later optional mail reference returned 404. The NVD and CISA web hosts returned 403 to the publication data checks.
 - What went wrong: A known publication or product name was insufficient to establish the specific technical claims.
 - Cause (proven or suspected): Proven HTTP 403 and 404 responses. The hosts' reasons for denying access are unknown.

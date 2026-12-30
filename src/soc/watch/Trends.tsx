@@ -26,7 +26,7 @@ export default function Trends({timestamps}:{timestamps:number[]|null}) {
   const until=rows.length-offset*7
   const week=rows.slice(Math.max(0,until-7),until)
   const current=week.find(d=>d.day===selected)??week.findLast(d=>d.gym)??week.at(-1)
-  const max=Math.max(1,...week.map(d=>d.count))
+  const max=Math.max(1,...rows.map(d=>d.count))
   function move(n:number) {
     setBack(n)
     select(undefined)
@@ -53,11 +53,12 @@ export default function Trends({timestamps}:{timestamps:number[]|null}) {
         <b>{label(week[0].day)} – {label(week.at(-1)!.day,true)}</b>
         <button disabled={!offset} aria-label="Later week" onClick={()=>move(offset-1)}><Pixel name="right"/></button>
       </div>
-      <div className="cve-plot" role="group" aria-label="Daily CVE publications">
+      <p className="cve-scale" id="cve-scale">Daily scale · 0–{max.toLocaleString('en-US')} CVEs</p>
+      <div className="cve-plot" role="group" aria-label="Daily CVE publications" aria-describedby="cve-scale">
         {week.map(d=><button key={d.day} aria-pressed={d.day===current.day} data-gym={d.gym}
           onClick={()=>select(d.day)}>
           <span>{d.count}<span className="cve-hidden"> CVEs</span></span>
-          <i><i style={{height:Math.round(64*d.count/max)+'px'}}/></i>
+          <i><i style={{height:(d.count?Math.max(1,Math.round(64*d.count/max)):0)+'px'}}/></i>
           <b>{weekdays[d.day%7]}</b>
           <span className="cve-hidden">{label(d.day,true)} · {d.gym?'gym day':'rest day'}</span>
           {d.gym?<Pixel name="weights"/>:<span aria-hidden="true">–</span>}
@@ -65,8 +66,10 @@ export default function Trends({timestamps}:{timestamps:number[]|null}) {
       </div>
       <div className="cve-day">
         <b><time dateTime={dayKey(current.day)}>{label(current.day)}</time> · {current.gym?'Gym':'Rest'} · {current.count} published</b>
-        {!!current.examples.length&&<div>Examples {current.examples.slice(0,2).map(id=>
-          <a key={id} target="_blank" rel="noreferrer" href={'https://www.cve.org/CVERecord?id='+id}>{id} ↗</a>)}</div>}
+        {!!current.examples.length&&<div role="group" aria-label="Example CVE records">
+          <span>Examples</span>
+          {current.examples.slice(0,2).map(id=>
+            <a key={id} target="_blank" rel="noreferrer" href={'https://www.cve.org/CVERecord?id='+id}>{id} ↗</a>)}</div>}
       </div>
     </div>:<p>No imported workout overlaps the published calendar through {label(end,true)}. Check your import dates and the snapshot date.</p>}
     <details className="cve-method">

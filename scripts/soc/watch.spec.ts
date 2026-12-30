@@ -120,3 +120,23 @@ test('touch selection leaves the choice and confirmation in view',async({browser
     }
   } finally {await context.close()}
 })
+
+for(const workout of [false,true]) {
+  test('a long debrief opens at the price and verdict on a short phone, workout '+workout,async({browser,baseURL})=>{
+    const context=await browser.newContext({viewport:{width:320,height:568},isMobile:true,hasTouch:true,baseURL})
+    try {
+      const page=await context.newPage()
+      await page.goto('/soc#watch')
+      if(workout) await page.getByRole('button',{name:'Log demo workout'}).tap()
+      await page.locator('.watch-slip').tap()
+      await page.getByRole('radio',{name:/Hold the sender/}).tap()
+      await page.getByRole('button',{name:'Apply response'}).tap()
+      const cost=page.locator('.watch-result .watch-meta')
+      await expect(cost).toContainText('−30 credits')
+      await expect(cost).toBeInViewport({ratio:1})
+      await expect(page.getByRole('heading',{name:'Contained for now'})).toBeInViewport({ratio:1})
+      await expect(page.locator('.watch-screen')).toBeFocused()
+      await expect(page.getByText(/Expect a low incident/)).toBeInViewport({ratio:1})
+    } finally {await context.close()}
+  })
+}

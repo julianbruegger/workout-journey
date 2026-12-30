@@ -18,6 +18,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Review round 6 started 2026-12-30 02:59 UTC. Active lesson rules: none.
 - Review round 7 started 2026-12-30 04:12 UTC. Active lesson rules: none.
 - Gym day and CVE dashboard requested during round 7, 2026-12-30 05:35 UTC. Active lesson rules: none.
+- Round 8 combined verification started 2026-12-30 06:05 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -32,6 +33,7 @@ Branch `night/breach-press`. Local clock UTC.
 - [Round 5](REVIEWS.md#round-5) qualified at 42/45. Addressed both P3s. Debriefs show rank gains.
 - [Round 6](REVIEWS.md#round-6) qualified at 43/45. Addressed both P3s. Shift log amounts line up and shared case summaries now leave scope to the evidence. This completes a pair of independent reviews.
 - Added [CVE trends](../architecture.md#gym-days-and-cves) on request. Linked gym days stay local. The sample comparison uses real publication dates and fictional workouts.
+- [Round 7](REVIEWS.md#round-7) qualified at 42/45. Both P3 findings addressed. The longer phone debrief opens at the price and verdict. Daily bars share a labelled scale across weeks.
 
 ## Next
 - Run the combined gates on the repairs. Continue independent review and polish until sign-off or the time limit, then update the [morning report](MORNING_REPORT.md).
@@ -41,6 +43,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- Round 7 polish. Production build, type checks, scoped lint and all 43 focused Node checks passed. The 14 browser checks covering dashboard, investigations and major stories passed. After fitting the phone links side by side and adding the exact workout reproduction, all 12 investigation and dashboard checks passed. Inspected the revised charts at all three sizes.
 - Dashboard. Build, app and test types, scoped lint and 43 focused Node tests passed. In Chromium, 37 of 38 tests passed before repairing the chart labels. Then all five dashboard checks passed including the added download failure check. Inspected all 40 fresh images and the three updated chart captures.
 - Round 7 complete rerun on `8459414`. G2–G8 and 345 Node checks passed, including 34 play and import checks, both exact Journey comparisons and medians of 2.092 s and 58.01 fps. G1 failed on the two blocked browser checks, 194 passed. The requested dashboard was added after this run.
 - Round 7 on `8459414` was interrupted by a cloud restart during the original browser group. 173/196 finished with 14 failures. G2–G7 and all 345 Node tests passed. G8 missed at 3.220 s and 49.39 fps. On the restored computer, the unchanged speed check passed at 1.592 s and 60.00 fps. A fresh combined run started at 05:11 UTC.

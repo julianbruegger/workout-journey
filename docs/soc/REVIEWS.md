@@ -83,3 +83,13 @@ Mobile and progress tied for the lowest score with decisions. Fit the purchase t
 | 5 | 4 | 5 | 5 | 4 | 5 | 5 | 5 | 5 |
 
 Reserved a column for debits and credits even when a description wraps. Named purchases in that log to identify the tiny tools on the shelf. Kept the scale of the Silent Signal outage in the evidence. Decisions tied for the lowest score, so replaced an implausible icon change in Paper Lantern with an action that tests the difference between a password and an app permission.
+
+### Round 7
+
+[Review 07](reviews/07.md) played the dashboard build `4d180fb` at all three sizes. The reviewer and integrating agent inspected 40 images. **42/45**, mean **4.67**. Two P3s. This is the third consecutive qualifying review.
+
+| Return | Decisions | Learning | World | Pixel art | Progress | Fairness | Humour | Mobile |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 4 | 5 | 5 | 5 | 4 | 5 | 5 | 4 |
+
+Mobile tied for the lowest score. Aligned the debrief to show the price and verdict first, even on a short phone. Made bar heights comparable across weeks and displayed the scale. The reviewer independently recomputed the gym-day comparison from 364, 84 and 28 visible dates in three time zones. The scores apply to the build before these two fixes.
