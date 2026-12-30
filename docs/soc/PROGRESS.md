@@ -19,6 +19,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Review round 7 started 2026-12-30 04:12 UTC. Active lesson rules: none.
 - Gym day and CVE dashboard requested during round 7, 2026-12-30 05:35 UTC. Active lesson rules: none.
 - Round 8 combined verification started 2026-12-30 06:05 UTC. Active lesson rules: none.
+- Pre-merge investigation started 2026-12-30 21:29 UTC at Julian’s request. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -34,9 +35,10 @@ Branch `night/breach-press`. Local clock UTC.
 - [Round 6](REVIEWS.md#round-6) qualified at 43/45. Addressed both P3s. Shift log amounts line up and shared case summaries now leave scope to the evidence. This completes a pair of independent reviews.
 - Added [CVE trends](../architecture.md#gym-days-and-cves) on request. Linked gym days stay local. The sample comparison uses real publication dates and fictional workouts.
 - [Round 7](REVIEWS.md#round-7) qualified at 42/45. Both P3 findings addressed. The longer phone debrief opens at the price and verdict. Daily bars share a labelled scale across weeks.
+- Pre-merge save fix. Retire other open shifts after erasure, including when a tab regains focus before receiving the storage event.
 
 ## Next
-- Sign-off remains open. Investigate the G1 failures and G7 scene readiness, and profile the G8 frame-rate variation before another combined run. The 06:30 cutoff precluded a further review or changes. See the [morning report](MORNING_REPORT.md).
+- Verify the pre-merge fix with the combined gates and GitHub checks. See [PR #1](https://github.com/julianbruegger/workout-journey/pull/1) for the result. The [morning report](MORNING_REPORT.md) records the earlier overnight cutoff.
 
 ## Blocked
 - G1 failed in the original browser suite. Keep rule 8 in effect for the repeated failures. No separate retries, changes to Journey or relaxed checks.
@@ -45,6 +47,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- Pre-merge recheck of `90ebaea`. Both exact Journey captures and all nine station tests passed in Chromium. G8 passed at 1.355 s and 60.00 fps. The separate two-tab erasure check failed before the fix. After the fix the production build, types, strict scoped lint, 43 focused Node tests and all eight import and storage browser checks passed.
 - Round 8 on `d7e6f34`. G2–G6 passed. Production build, app and support types, lint, 349 Node tests, all five simulation profiles, six import and 35 play checks passed. Inspected the 40 fresh images. G7 timed out at both sizes. G8 failed at 2.657 s and 41.77 fps. G1 failed. The run finished at 07:08 UTC. Of 196 existing browser tests, 173 passed, 23 failed and none were skipped.
 - Round 8 G1 failures in `tests/*.spec.ts` by file and line. The original station check at `soc:237` missed the initial eight-credit balance in a second tab before testing any changes. The other eight station checks passed. Journey failures were `finish:99`, `hevy-flow:59`, `journey:21` at 1366 px, `pastRace:92`, `race:26`, `regions:153`, `replay:28,54,108`, `restDay:144`, `sharing:61,140,153,197`, `stats:68`, `terrain:41`, `tripHighlights:130,151`, `vehicleSync:54,88,121` and `workoutReplay:188`. Each missed a test or assertion deadline. The cause is unresolved.
 - Round 7 polish. Production build, type checks, scoped lint and all 43 focused Node checks passed. The 14 browser checks covering dashboard, investigations and major stories passed. After fitting the phone links side by side and adding the exact workout reproduction, all 12 investigation and dashboard checks passed. Inspected the revised charts at all three sizes.

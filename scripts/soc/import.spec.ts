@@ -115,6 +115,42 @@ test('explicit erasure is confined to Night watch and cancellation is safe',asyn
   expect(Object.keys(saved).filter(k=>k.startsWith('narvik.watch.')||k==='narvik.soc.mode')).toEqual([])
 })
 
+test('erasing saves retires other open shifts before they can recreate the save',async({page,context})=>{
+  const second=await context.newPage()
+  const slots=()=>page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('narvik.watch.')||k==='narvik.soc.mode'))
+  await page.goto('/soc#watch')
+  await page.getByRole('button',{name:'Log demo workout'}).click()
+  await second.goto('/soc#watch')
+  await expect(second.locator('.watch-bars')).toContainText('340 credits')
+  await second.getByRole('button',{name:'CVE trends'}).click()
+  await expect(second.getByRole('dialog')).toContainText('Sample gym days')
+  await page.getByText(/Shift log ·/).click()
+  await page.getByRole('button',{name:'Erase Night watch saves'}).click()
+  await page.getByRole('button',{name:'Confirm erase'}).click()
+  await expect(page).toHaveURL('/soc#stations')
+  await expect(second).toHaveURL('/soc#stations')
+  await expect(second.getByRole('button',{name:/8 repair credits/})).toBeVisible()
+  await second.evaluate(()=>window.dispatchEvent(new Event('focus')))
+  expect(await slots()).toEqual([])
+  await second.reload()
+  await expect(second.getByRole('button',{name:/8 repair credits/})).toBeVisible()
+  expect(await slots()).toEqual([])
+})
+
+test('a returning tab sees a missing save even before the storage event',async({page})=>{
+  await page.goto('/soc#watch')
+  await page.getByRole('button',{name:'Log demo workout'}).click()
+  await expect(page.locator('.watch-bars')).toContainText('340 credits')
+  // Removing here models visibility of a deletion before cross-tab notification.
+  await page.evaluate(()=>{
+    localStorage.removeItem('narvik.watch.v1.demo')
+    window.dispatchEvent(new Event('focus'))
+    window.dispatchEvent(new Event('focus'))
+  })
+  await expect(page).toHaveURL('/soc#stations')
+  expect(await page.evaluate(()=>localStorage.getItem('narvik.watch.v1.demo'))).toBeNull()
+})
+
 test('a damaged pending report is preserved, including after a calendar change',async({page})=>{
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))

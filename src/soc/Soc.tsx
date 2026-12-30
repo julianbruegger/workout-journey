@@ -16,6 +16,7 @@ function startsOnWatch() {
   if(location.hash) return location.hash==='#watch'
   try {return localStorage.getItem('narvik.soc.mode')==='watch'} catch {return false}
 }
+const showStations=()=>{location.hash='stations'}
 const loadWatch=()=>import('./watch/WatchRoom.tsx')
 const openingWatch=startsOnWatch()?loadWatch().catch(()=>undefined):undefined
 const WatchRoom=lazy(async()=>await openingWatch??loadWatch())
@@ -72,7 +73,7 @@ export default function Soc(props:Props) {
     } catch { /* The desk will show its own storage warning. */ }
   },[watch])
   return watch?<Suspense fallback={<main className="soc-loading" role="status">Opening the night watch…</main>}>
-    <WatchRoom {...props} exit={()=>{location.hash='stations'}}/>
+    <WatchRoom {...props} exit={showStations}/>
   </Suspense>:<Stations {...props}/>
 }
 

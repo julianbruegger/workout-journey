@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Erasing Night watch saves now returns other open shifts to Station cases so they cannot recreate a deleted profile on focus or refresh.
+
 - Night watch opens long results at the price and verdict on short phones. CVE trends now uses a labelled scale across the entire comparison period.
 
 - Night watch adds **CVE trends**. Compare your imported gym days with real CVE publication counts locally, explore a week and check example records. The demo uses sample gym days. The dated public snapshot needs a manual refresh.

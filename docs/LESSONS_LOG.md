@@ -2,6 +2,15 @@
 
 Newest entry first. Never delete entries.
 
+## L-033 Retire open shifts after save erasure
+- Date, commit: 2026-12-30, pre-merge save fix
+- Trigger: A second browser tab recreated a Night watch save after explicit erasure.
+- What went wrong: The storage event treated a missing save as a new shift. Focusing the tab persisted that shift again.
+- Cause (proven or suspected): Proven with two tabs. The deleted key was absent immediately after confirmation and returned on focus.
+- Fix: Exit to Station cases on removal and when a refresh discovers the previously loaded key is gone.
+- Check: `scripts/soc/import.spec.ts` checks two open tabs with a comparison, refocus, reload and the case where focus precedes notification.
+- Seen: 1
+
 ## L-032 Separate station startup from cross-tab delivery
 - Date, commit: 2026-12-30, d7e6f34
 - Trigger: G1 lost a previously green station check and several other existing browser checks on the final combined run.

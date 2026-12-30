@@ -57,7 +57,7 @@ export default function WatchRoom({workouts,view,live,unavailable,exit}:Props) {
 
 function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.ReactNode}) {
   const demo=feed.scope==='demo'
-  const {session,set,delivery,received,warning:storageWarning}=useSave(feed,demo?feed.lifts.length:0)
+  const {session,set,delivery,received,warning:storageWarning}=useSave(feed,demo?feed.lifts.length:0,exit)
   const [active,inspect]=useState<number>()
   const [floor,move]=useState<Room>()
   const [visit,arrive]=useState(0)

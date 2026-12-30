@@ -52,4 +52,6 @@ Julian requested the dashboard during round 7. Keep actual publication data sepa
 
 ## Connection and migration
 
+When an existing save disappears, return the affected tab to Station cases. The absence of a save on first entry still creates a new shift. Distinguishing these paths prevents a tab left on the dashboard from recreating data after erasure. An explicit return to Night watch can create a new save.
+
 The first successful Night watch connection in this browser defines the award boundary. Pre-existing summaries contribute to career totals and the rolling median. A stable, purpose-specific server-generated code handles edits across sessions. [Storage and privacy](../architecture.md#night-watch) describe the local data boundary and limits. Legacy saves count toward the training record without converting their absolute-weight credit system. The demo makes separate synthetic deposits and cannot fund a linked game. Treat an unreadable event, stage or ledger entry as a failed load. Salvaging only part of a save could grant duplicate credits or discard progress. Keep the original bytes available for recovery and allow temporary play.
