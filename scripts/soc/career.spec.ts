@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import {fresh} from '../../src/soc/watch/save.ts'
-import {advance,balance,buy,respond} from '../../src/soc/watch/engine.ts'
+import {advance,balance,buy,openIncident,respond} from '../../src/soc/watch/engine.ts'
 import {prices} from '../../src/soc/watch/rules.ts'
 import {assignOpen} from '../../src/soc/watch/save.ts'
 
@@ -46,6 +46,10 @@ for(const [width,height] of [[390,844],[1440,900]]) {
     await button('Install · 150 credits').press('Enter')
     await expect(dialog).toContainText('Installed on the shelf')
     await expect(button('Desk fern, installed')).toBeVisible()
+    await expect(button('Desk fern, installed')).toBeFocused()
+    await expect(button('Desk fern, installed')).toBeInViewport({ratio:1})
+    await page.keyboard.press('Tab')
+    await expect(button(/Mail sorter/)).toBeFocused()
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)
     await expect(button(/Equipment shelf/)).toBeFocused()
@@ -85,7 +89,22 @@ for(const [width,height] of [[390,844],[1440,900]]) {
     await capture('furnished')
     await button(/Career wall/).click()
     await expect(dialog).toContainText('20 of 20')
+    await expect(dialog).toContainText('2 for each best decision with the Case printer')
     await button('Close').click()
     expect(errors).toEqual([])
   })
 }
+
+test('the shelf warns when prices fit separately but the two repairs no longer fit together',async({page})=>{
+  const start=Date.parse('2026-03-01T10:00:00Z')
+  const save=fresh(start,null,0)
+  openIncident(save.watch,'Low','routine','Cloud Deck')
+  assignOpen(save)
+  await page.clock.setFixedTime(start)
+  await page.addInitScript(s=>localStorage.setItem('narvik.watch.v1.demo',JSON.stringify(s)),save)
+  await page.goto('/soc#watch')
+  await page.getByRole('button',{name:/Equipment shelf/}).click()
+  const dialog=page.getByRole('dialog')
+  await expect(dialog).toContainText('50 left after purchase')
+  await expect(dialog).toContainText('One response per open report costs 60 credits. You’d be 10 short.')
+})

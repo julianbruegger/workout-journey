@@ -50,7 +50,7 @@ export function useSave(feed:Import,demoStart:number) {
       const before=current.current.session
       const copy=structuredClone(before)
       sync(copy,civilDay(new Date()),feed)
-      const message=changes(before.watch,copy.watch)
+      const message=changes(before.watch,copy.watch,copy)
       if(set(copy)&&message) received(message)
     }
     function storage(e:StorageEvent) {

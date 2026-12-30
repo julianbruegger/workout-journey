@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test'
 import {fresh} from '../../src/soc/watch/save.ts'
 import {advance} from '../../src/soc/watch/engine.ts'
 import {rooms} from '../../src/soc/watch/rules.ts'
+import {radio} from '../../src/soc/watch/radio.ts'
 import {palette} from '../../src/soc/watch/sprites.ts'
 import AxeBuilder from '@axe-core/playwright'
 
@@ -233,3 +234,72 @@ for(const direct of [false,true]) {
     await expect(page.locator('.watch-slip')).toContainText('60 credits')
   })
 }
+
+for(const [width,height] of [[390,844],[1440,900]]) {
+  test.describe('workout from an investigation at '+width,()=>{
+    test.use({viewport:{width,height},hasTouch:width===390})
+    test('the whole briefing stays in view with the monitor still open',async({page})=>{
+      await page.goto('/soc#watch')
+      await page.locator('.watch-slip').click()
+      const status=page.getByRole('status')
+      const workout=page.getByRole('button',{name:'Log demo workout'})
+      await page.evaluate(()=>document.fonts.ready)
+      for(let n=1;n<=5;n++) {
+        await workout.evaluate(b=>b.scrollIntoView({block:'start'}))
+        await expect(status).not.toBeInViewport()
+        if(width===390) await workout.tap()
+        else await workout.click()
+        await expect(status).toContainText(n===5?'+40 credits':'+140 credits')
+        await expect(status).toBeInViewport({ratio:1})
+        await expect(workout).toBeInViewport({ratio:1})
+        await expect(page.getByRole('heading',{name:'The midnight payslip'})).toBeVisible()
+        await expect(page.getByRole('radio')).toHaveCount(4)
+      }
+      await expect(status).toContainText('Full reward returns on Day 8')
+      await expect(status).toContainText('This report costs 60 credits')
+    })
+  })
+}
+
+test('Pip identifies an escalated report and quotes the open one in the same room',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  const start=Date.parse('2026-03-01T10:00:00Z')
+  const save=fresh(start,null,0)
+  save.watch.seed=1
+  await page.clock.setFixedTime(start+4*86400000)
+  await page.addInitScript(s=>localStorage.setItem('narvik.watch.v1.demo',JSON.stringify(s)),save)
+  await page.goto('/soc#watch')
+  const status=page.getByRole('status')
+  await expect(status).toContainText('The midnight payslip rose to Medium')
+  await expect(status).toContainText('The midnight payslip costs 60 credits')
+  await page.getByRole('button',{name:/Double timetable/}).click()
+  await expect(status).toContainText('The midnight payslip rose to Medium')
+  await expect(status).toContainText('This report costs 30 credits')
+  await expect(status).not.toContainText('costs 60 credits')
+  await expect(page.locator('.watch-monitor strong')).toHaveText(['30','30','30','30'])
+  await page.getByRole('button',{name:'Desk',exact:true}).click()
+  await expect(status).toContainText('The midnight payslip costs 60 credits')
+})
+
+test('the radio advances as demo days pass and resumes with the following line',async({page})=>{
+  await page.goto('/soc#watch')
+  const line=page.locator('.watch-radio')
+  const heard=new Set<string>()
+  for(let day=0;day<12;day++) {
+    await page.getByRole('button',{name:'Log demo workout'}).click()
+    await expect(page.locator('#watch-desk')).toContainText('Day '+(day+1))
+    await expect(line).toContainText(radio(day).line)
+    heard.add(await line.innerText())
+  }
+  await page.reload()
+  await expect(line).toContainText('Cache brought us a duck')
+  heard.add(await line.innerText())
+  expect(heard.size).toBe(13)
+  for(let i=13;i<=15;i++) {
+    await page.getByRole('button',{name:'Skip a day'}).click()
+    await expect(line).toContainText(radio(i).line)
+    heard.add(await line.innerText())
+  }
+  await expect(line).toContainText('Dispatch requests cake')
+  expect(heard.size).toBe(16)
+})

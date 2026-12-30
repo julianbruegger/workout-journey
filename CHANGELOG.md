@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Night watch keeps workout payouts visible during an investigation and quotes the open report. The shelf warns about the combined repair budget and keeps keyboard focus on the installed tool. The wall counts the printer bonus and the radio moves on with demo days.
+
 - On a Night watch comeback the crew also clears overdue reports waiting for space. Pip explains the return price, remembers upcoming follow-ups and saves the quiet-desk joke for the first clear desk. The lift keeps its destination caption in view.
 
 - Breach Press starts downloading its public game files during the existing account check on `/soc`. Night watch draws the room before the first paint. The player’s save still waits for the account result.

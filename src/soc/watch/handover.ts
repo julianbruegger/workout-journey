@@ -7,7 +7,7 @@ export type Update={text:string,parcel?:boolean,external?:boolean}
 
 // Describe what changed once. Recalculate what the player can afford on
 // every render, including when a shelf purchase changes the available cash.
-export function changes(before:Watch,after:Watch):Update|undefined {
+export function changes(before:Watch,after:Watch,session?:Session):Update|undefined {
   const days=after.day-before.day
   const paid=after.ledger.slice(before.ledger.length).filter(t=>t.kind==='full'||t.kind==='reduced')
   const credits=paid.reduce((n,t)=>n+t.amount,0)
@@ -21,6 +21,8 @@ export function changes(before:Watch,after:Watch):Update|undefined {
   const returned=after.comebacks>before.comebacks
   const reset=returned&&after.lastWorkout===after.day&&after.open.find(i=>i.level==='Medium'&&i.since===after.duty)
   const escalated=after.open.filter(i=>i!==reset&&before.open.some(old=>old.id===i.id&&rules.loss[old.level]<rules.loss[i.level]))
+  const rise=escalated.length===1?escalated[0]:undefined
+  const label=rise&&session?report(session,rise).brief.title:rise?.room
   const health=after.health-before.health
   const text=[
     days?plural(days,'day')+' later.':'',
@@ -35,7 +37,7 @@ export function changes(before:Watch,after:Watch):Update|undefined {
     reset?'The '+rules.comeback+'-day return rule sets the last report to Medium.':'',
     fresh?plural(fresh,'new report')+'.':'',
     linked.length?plural(linked.length,'follow-up')+' from earlier incidents.':'',
-    escalated.length===1?escalated[0].room+' rose to '+escalated[0].level+'.':
+    rise?label+' rose to '+rise.level+'.':
       escalated.length?plural(escalated.length,'report')+' escalated.':'',
     health?'Health '+(health>0?'+'+health+'.':'−'+Math.abs(health)+' from open reports.'):'',
   ].filter(Boolean).join(' ')
@@ -63,21 +65,24 @@ export function pendingNotice(s:Watch) {
   return head+where+first.room+' in '+plural(first.due-s.duty,'day')+'.'
 }
 
-export function handover(session:Session,queue:Incident[],update?:Update,quiet='') {
+export function handover(session:Session,queue:Incident[],update?:Update,quiet='',reading?:Incident) {
   const s=session.watch
   const major=queue.find(i=>i.level==='Major')
   const preview=comebackDue(s)&&queue.length&&!major
     ?' Your next workout leaves one Medium report ('+rules.price.Medium+' credits) under the '+rules.comeback+'-day return rule.':''
   if(s.leave) return 'On leave. The room will wait. A workout brings you back.'+preview
   const cash=balance(s)
-  const lead=queue.find(i=>cost(i)<=cash)??queue.toSorted((a,b)=>cost(a)-cost(b))[0]
+  const lead=reading??queue.find(i=>cost(i)<=cash)??queue.toSorted((a,b)=>cost(a)-cost(b))[0]
   const timeline=update?.text?update.text+' ':''
   const pending=pendingNotice(s)
   if(!lead) return (timeline+(pending?'No open reports. '+pending:'All clear.')+' '+cash+' credits left. '+(pending?'':quiet)).trim()
   const alert=major?'Major alert at '+major.room+'. ':''
-  const hook=!timeline&&!alert?report(session,lead).brief.summary+' ':''
+  const {brief}=report(session,lead)
+  const hook=!timeline&&!alert&&!reading?brief.summary+' ':''
   const price=cost(lead)
-  const job=lead.level==='Major'?'Stage '+lead.stage:lead.room+' fix'
+  const shared=queue.some(i=>i.id!==lead.id&&i.room===lead.room)
+  const job=lead.level==='Major'?'Stage '+lead.stage:
+    reading?'This report':shared?brief.title:lead.room+' fix'
   const cue=price<=cash?job+' costs '+price+' credits.':
     'Read for free. '+job+' needs '+(price-cash)+' more credits.'
   return timeline+alert+hook+(!timeline&&price<=cash?'Read for free. ':'')+cue+(pending?' '+pending:'')+preview

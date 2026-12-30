@@ -2,8 +2,26 @@
 
 Newest entry first. Never delete entries.
 
+## L-026 Check the broadcast index before asserting dialogue
+- Date, commit: 2026-12-30, round 4 polish
+- Trigger: The new radio test expected the cake three broadcasts too early.
+- What went wrong: The 13th broadcast after twelve demo days featured a duck.
+- Cause (proven or suspected): Proven. The authored conversation has the duck at index 12 and cake at 15.
+- Fix: Check the sequence against the script and both fixed dialogue milestones through reload and three further day skips.
+- Check: `scripts/soc/play.spec.ts` checks 16 distinct broadcasts in order.
+- Seen: 1
+
+## L-025 Distinguish a late account assertion from an account failure
+- Date, commit: 2026-12-30, 53f146f
+- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs.
+- What went wrong: The deadline expired while checking the alert count during sign-out. The test had no time to observe the value.
+- Cause (proven or suspected): Suspected slow browser execution. The unchanged test passed alone in 41.9 seconds.
+- Fix: Retain the deadline and synthetic provider. Keep the combined run failed until every test passes together.
+- Check: `tests/hevy-flow.spec.ts` remains in the full browser group.
+- Seen: 1
+
 ## L-024 Distinguish survivors from new arrivals in queue tests
-- Date, commit: 2026-12-30, round 3 polish
+- Date, commit: 2026-12-30, 53f146f
 - Trigger: The new 14-day regression assumed every report on the next day came from routine arrivals.
 - What went wrong: Seed 1 retained a report whose original cause was absence.
 - Cause (proven or suspected): Proven. The retained report keeps its ID and cause when its severity changes.
@@ -12,7 +30,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-023 Check deferred work after the crew clears a queue
-- Date, commit: 2026-12-30, round 3 polish
+- Date, commit: 2026-12-30, 53f146f
 - Trigger: P2 R03-F1
 - What went wrong: After a long break, one day turned a clear desk into up to five old reports. The briefing described them as new.
 - Cause (proven or suspected): Proven. Overdue spread waited behind the five open slots, outside the comeback cleanup. Resetting the survivor also allowed a second spread.
@@ -30,13 +48,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-021 Explain the rolling workout limit at payment
-- Date, commit: 2026-12-30, 1217370 and round 3 polish
-- Trigger: P2 R02-F2, P2 R03-F2
-- What went wrong: A drop from 140 to 40 credits could look like a penalty for training with lighter weights. An increased repair price on a comeback likewise lacked an explanation.
-- Cause (proven or suspected): Proven. The message contained only the amount, and the log mentioned only the daily limit. The message treated the change to Medium as an ordinary escalation.
-- Fix: State the four full rewards in seven days and the day when another full reward becomes available. Explain reduced rewards in the log. Explain the comeback rule on payment.
-- Check: `src/game/watchHandover.test.ts` follows the first eight deposits. `scripts/soc/play.spec.ts` verifies the fifth payment and explanation. It checks the explanation for a return both during and after leave.
-- Seen: 2
+- Date, commit: 2026-12-30, 1217370 and 53f146f and round 4 polish
+- Trigger: P2 R02-F2, P2 R03-F2, P2 R04-F1
+- What went wrong: A drop from 140 to 40 credits could look like a penalty for training with lighter weights. An increased repair price on a comeback likewise lacked an explanation. A player reading a report could miss the full explanation.
+- Cause (proven or suspected): Proven. The message contained only the amount, and the log mentioned only the daily limit. The message treated the change to Medium as an ordinary escalation. The payment notice was above the visible button.
+- Fix: State the four full rewards in seven days and the day when another full reward becomes available. Explain reduced rewards in the log. Explain the comeback rule on payment. Bring the briefing into view while keeping the investigation open.
+- Check: `src/game/watchHandover.test.ts` follows the first eight deposits. `scripts/soc/play.spec.ts` verifies the fifth payment and explanation. It checks the explanation for a return both during and after leave. New desktop and phone checks start each deposit with the explanation offscreen.
+- Seen: 3
 
 ## L-020 Separate leave from workout payments
 - Date, commit: 2026-12-30, 1217370
@@ -57,13 +75,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-018 Record the route test deadline separately from pixel comparisons
-- Date, commit: 2026-12-30, 707a7bd
-- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time.
+- Date, commit: 2026-12-30, 707a7bd, 53f146f
+- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time. The 1366 px route timed out again in round 4.
 - What went wrong: The browser did not finish both routes and a trip log visit within the deadline. The same checks passed in round 1 with the same headless shell.
 - Cause (proven or suspected): Suspected slow rendering. The desktop timeout occurred after finding the Trip log button. The separate frozen comparisons both passed.
-- Fix: Stopped individual retries under rule 8. Both passed in round 3 without changes. Keep the original deadlines and Journey intact. The timeouts may recur.
+- Fix: Stopped individual retries under rule 8. Both passed in round 3 without changes. Keep the original deadlines and Journey intact. The timeouts may recur. Keep recording combined results without modifying the Journey.
 - Check: `tests/journey.spec.ts` runs both widths in every combined verification.
-- Seen: 1
+- Seen: 2
 
 ## L-017 Keep a control’s description outside its label
 - Date, commit: 2026-12-29, 707a7bd
@@ -75,16 +93,16 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-016 Keep action feedback in the viewport
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, round 3 polish
-- Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3
-- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports.
-- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone.
-- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing. Selecting a quiet floor brings its connection into view.
-- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568. The same test checks the selected floor and caption at both review sizes.
-- Seen: 3
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, round 4 polish
+- Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3, P2 R04-F1
+- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports. Logging a workout from a report could hide the entire payment message.
+- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone. The briefing moved into view only after skips.
+- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing. Selecting a quiet floor brings its connection into view. For a workout or leave change, reveal a clipped briefing after layout.
+- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568. The same test checks the selected floor and caption at both review sizes. A new check logs five workouts while reading a report at both sizes.
+- Seen: 4
 
 ## L-015 Explain advancing the demo clock before spending a day
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 3 polish
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 53f146f
 - Trigger: P2 R01-F3 and the related wording in R01-F6, P2 R03-F2
 - What went wrong: The second workout advanced time silently. A day's incident damage looked like a penalty for lifting. A return after a long leave also changed the price with no warning.
 - Cause (proven or suspected): Proven. The demo reported only the deposit and report count. The displayed price omitted the impending change to Medium.
@@ -93,13 +111,13 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-014 Recalculate spending advice after every purchase
-- Date, commit: 2026-12-29, 707a7bd
-- Trigger: P1 R01-F1 and P2 R01-F2
-- What went wrong: Pip offered a repair at zero balance and implied that all five expensive repairs could be funded at once.
-- Cause (proven or suspected): Proven. The saved announcement included a stale count of individually affordable reports. Priority ignored credit availability.
-- Fix: Keep past changes separate from the current repair advice. Quote the highest-priority affordable price or the smallest shortfall.
-- Check: `src/game/watchHandover.test.ts` covers partial budgets. `scripts/soc/play.spec.ts` spends the entire balance and confirms evidence is still free.
-- Seen: 1
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 4 polish
+- Trigger: P1 R01-F1 and P2 R01-F2, P2 R04-F2
+- What went wrong: Pip offered a repair at zero balance and implied that all five expensive repairs could be funded at once. In a shared room, the quoted repair could be for a different report.
+- Cause (proven or suspected): Proven. The saved announcement included a stale count of individually affordable reports. Priority ignored credit availability. Room names alone did not identify which incident was on the monitor.
+- Fix: Keep past changes separate from the current repair advice. Quote the highest-priority affordable price or the smallest shortfall. While reading, quote the selected report. Name the escalated report and identify the desk recommendation when several share a room.
+- Check: `src/game/watchHandover.test.ts` covers partial budgets. `scripts/soc/play.spec.ts` spends the entire balance and confirms evidence is still free. It also checks two differently priced reports in one room. `scripts/soc/career.spec.ts` checks the combined price of two reports.
+- Seen: 2
 
 ## L-013 Match defensive claims to the evidence actually shown
 - Date, commit: 2026-12-29, 707a7bd

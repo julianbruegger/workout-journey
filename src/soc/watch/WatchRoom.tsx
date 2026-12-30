@@ -57,9 +57,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const [floor,move]=useState<Room>()
   const [visit,arrive]=useState(0)
   const visited=useRef(false)
-  useEffect(()=>{
-    if(visited.current) return
-    visited.current=true
+  function nextBroadcast() {
     try {
       const key='narvik.watch.v1.radio.'+feed.scope
       const index=Number(localStorage.getItem(key))
@@ -67,6 +65,11 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
       arrive(index)
       localStorage.setItem(key,String(index+1))
     } catch { /* The main save supplies the storage warning. */ }
+  }
+  useEffect(()=>{
+    if(visited.current) return
+    visited.current=true
+    nextBroadcast()
   },[feed.scope])
   const broadcast=radio(visit)
   // Use the visit’s quiet aside on the first clear desk only.
@@ -86,7 +89,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const screen=useRef<HTMLDivElement>(null)
   const desk=useRef<HTMLHeadingElement>(null)
   const briefing=useRef<HTMLDivElement>(null)
-  const skipped=useRef(false)
+  const action=useRef<'skip'|'workout'|'leave'|null>(null)
   const mounted=useRef(false)
   const {watch:s}=session
   const incident=s.open.find(i=>i.id===active)
@@ -120,20 +123,24 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     delivery:!!delivery?.parcel,pet,cheer:!!receipt&&receipt.choice.grade!=='wrong',prop:broadcast.prop,
   }
   const next=briefs.filter(b=>b.room===room).sort((a,b)=>(session.counts[a.id]??0)-(session.counts[b.id]??0))[0]
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     if(!mounted.current) {mounted.current=true;return}
+    if(action.current) return
     const target=receipt||incident?screen.current:desk.current
     target?.focus({preventScroll:true})
     target?.scrollIntoView({block:'nearest'})
   },[active,receipt])
-  // A skip can add several slips above the button. Return to Pip after
-  // the new layout settles, without moving focus for passive clock updates.
+  // Keep feedback in view after direct actions, even when the day did
+  // not change. Passive refreshes must never pull the reader off a report.
   useLayoutEffect(()=>{
-    if(!skipped.current) return
-    skipped.current=false
-    briefing.current?.focus({preventScroll:true})
-    briefing.current?.scrollIntoView({block:'start'})
-  },[s.day])
+    const source=action.current
+    action.current=null
+    const note=briefing.current
+    if(!source||!note) return
+    if(source==='skip') note.focus({preventScroll:true})
+    const {top,bottom}=note.getBoundingClientRect()
+    if(source==='skip'||top<0||bottom>innerHeight) note.scrollIntoView({block:'start'})
+  },[s])
   function investigate(id:number) {
     const copy=structuredClone(session)
     reveal(copy,id)
@@ -168,14 +175,17 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     advance(copy.watch,day,[{key:'demo-'+day,day,volume:100}])
     assignOpen(copy)
     if(!set(copy)) return
+    action.current='workout'
+    if(day>s.day) nextBroadcast()
     setPet(false)
-    received(changes(s,copy.watch))
+    received(changes(s,copy.watch,copy))
   }
   function toggleLeave() {
     const copy=structuredClone(session)
     copy.watch.leave=!s.leave
     setPet(false)
     if(!set(copy)) return
+    action.current='leave'
     inspect(undefined)
     show(undefined)
     received(undefined)
@@ -188,8 +198,9 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     if(!set(copy)) return
     inspect(undefined)
     show(undefined)
-    skipped.current=true
-    received(changes(s,copy.watch))
+    action.current='skip'
+    if(!s.leave) nextBroadcast()
+    received(changes(s,copy.watch,copy))
   }
   function nextCase() {
     received(undefined)
@@ -210,7 +221,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
       <Studio scene={scene} pet={()=>setPet(!pet)}/>
       <div className="bp-dialogue" tabIndex={-1} ref={briefing}>
         <b><Pixel name="phone"/>Pip</b>
-        <span role="status">{handover(session,queue,delivery,quiet)}
+        <span role="status">{handover(session,queue,delivery,quiet,incident)}
           {pet&&<span className="watch-cat-reply">{broadcast.cache}</span>}
         </span>
       </div>
