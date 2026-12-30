@@ -36,13 +36,17 @@ Branch `night/breach-press`. Local clock UTC.
 - [Round 7](REVIEWS.md#round-7) qualified at 42/45. Both P3 findings addressed. The longer phone debrief opens at the price and verdict. Daily bars share a labelled scale across weeks.
 
 ## Next
-- Run the combined gates on the repairs. Continue independent review and polish until sign-off or the time limit, then update the [morning report](MORNING_REPORT.md).
+- Sign-off remains open. Investigate the G1 failures and G7 scene readiness, and profile the G8 frame-rate variation before another combined run. The 06:30 cutoff precluded a further review or changes. See the [morning report](MORNING_REPORT.md).
 
 ## Blocked
-- G1. The HTTPS mock and moving freight race missed their 60-second and five-second deadlines again in round 7. Both have passed before. The other previously blocked tests passed unchanged on the restored computer. Under rule 8 stop separate retries and retain all original checks in the required combined runs.
+- G1 failed in the original browser suite. Keep rule 8 in effect for the repeated failures. No separate retries, changes to Journey or relaxed checks.
+- G7. Both scenes timed out before comparison. The desktop test waited for the 3D canvas. The phone test waited for its 65 km signal. Round 7 matched exactly. Round 8 has no pixel verdict.
+- G8. The five frame rates ranged from 29.18 to 58.68 fps. The median missed 50 fps. The reason for the variation remains unproven.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- Round 8 on `d7e6f34`. G2–G6 passed. Production build, app and support types, lint, 349 Node tests, all five simulation profiles, six import and 35 play checks passed. Inspected the 40 fresh images. G7 timed out at both sizes. G8 failed at 2.657 s and 41.77 fps. G1 failed. The run finished at 07:08 UTC. Of 196 existing browser tests, 173 passed, 23 failed and none were skipped.
+- Round 8 G1 failures in `tests/*.spec.ts` by file and line. The original station check at `soc:237` missed the initial eight-credit balance in a second tab before testing any changes. The other eight station checks passed. Journey failures were `finish:99`, `hevy-flow:59`, `journey:21` at 1366 px, `pastRace:92`, `race:26`, `regions:153`, `replay:28,54,108`, `restDay:144`, `sharing:61,140,153,197`, `stats:68`, `terrain:41`, `tripHighlights:130,151`, `vehicleSync:54,88,121` and `workoutReplay:188`. Each missed a test or assertion deadline. The cause is unresolved.
 - Round 7 polish. Production build, type checks, scoped lint and all 43 focused Node checks passed. The 14 browser checks covering dashboard, investigations and major stories passed. After fitting the phone links side by side and adding the exact workout reproduction, all 12 investigation and dashboard checks passed. Inspected the revised charts at all three sizes.
 - Dashboard. Build, app and test types, scoped lint and 43 focused Node tests passed. In Chromium, 37 of 38 tests passed before repairing the chart labels. Then all five dashboard checks passed including the added download failure check. Inspected all 40 fresh images and the three updated chart captures.
 - Round 7 complete rerun on `8459414`. G2–G8 and 345 Node checks passed, including 34 play and import checks, both exact Journey comparisons and medians of 2.092 s and 58.01 fps. G1 failed on the two blocked browser checks, 194 passed. The requested dashboard was added after this run.

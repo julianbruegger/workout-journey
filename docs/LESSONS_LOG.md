@@ -2,6 +2,15 @@
 
 Newest entry first. Never delete entries.
 
+## L-032 Separate station startup from cross-tab delivery
+- Date, commit: 2026-12-30, d7e6f34
+- Trigger: G1 lost a previously green station check and several other existing browser checks on the final combined run.
+- What went wrong: The second tab never showed its initial eight credits within five seconds. The check did not reach the cross-tab update or blocked-storage assertion.
+- Cause (proven or suspected): Suspected slow page readiness. Other controls also missed deadlines, but this does not establish a common cause or exclude a regression.
+- Fix: No fix verified before cutoff. Keep the deadlines and identify the exact failing assertion in the handoff.
+- Check: `tests/soc.spec.ts:237` and the complete existing suite in `scripts/soc/verify.mjs`.
+- Seen: 1
+
 ## L-031 Use the civil date for the selected bar
 - Date, commit: 2026-12-30, 4d180fb
 - Trigger: Scoped lint rejected the unused dayKey import.
@@ -30,22 +39,22 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-028 Check the selected terrain and synced distance independently
-- Date, commit: 2026-12-30, 3654ed0
-- Trigger: The terrain selection and linked film checks timed out in the sixth combined run.
+- Date, commit: 2026-12-30, 3654ed0, d7e6f34
+- Trigger: The terrain selection and linked film checks timed out in the sixth combined run. Both failed again in round 8, with zero visible terrain pins instead of 21 and a timeout in the linked film.
 - What went wrong: The selected map obstacle and the new 170 km distance each missed a five-second deadline.
 - Cause (proven or suspected): Suspected browser timing. The terrain passed separately. The linked film missed the distance again in both smaller test groups.
 - Fix: Keep Journey untouched and retain the deadlines. Mark linked highlights blocked after three failures.
-- Check: `tests/terrain.spec.ts` and `tests/tripHighlights.spec.ts` stay in the full browser suite.
-- Seen: 1
+- Check: `tests/terrain.spec.ts` and `tests/tripHighlights.spec.ts` stay in the full browser suite. The same checks were retained in round 8, with no separate retries.
+- Seen: 2
 
 ## L-027 Measure a whole tour under the available CPU quota
-- Date, commit: 2026-12-30, 114b748, 3654ed0, 8459414
-- Trigger: The 90-second tour check timed out in round 5. The full tour timed out with four CPUs in round 6. The tour failed during the interrupted round. It passed in 50.7 s in the restored run.
+- Date, commit: 2026-12-30, 114b748, 3654ed0, 8459414, d7e6f34
+- Trigger: The 90-second tour check timed out in round 5. The full tour timed out with four CPUs in round 6. The tour failed during the interrupted round. It passed in 50.7 s in the restored run. In round 8 a five-second predicate failed during the tour.
 - What went wrong: A single worker still missed the existing deadline for visiting all landscapes.
 - Cause (proven or suspected): Suspected software rendering contention. The host exposes five CPUs but grants four CPUs of time per period.
 - Fix: The same test with four CPUs passed in isolation. Keep the original deadline and report the combined run separately. Restore the default CPU set after slower overall execution.
 - Check: `tests/replay.spec.ts` still runs as part of G1.
-- Seen: 3
+- Seen: 4
 
 ## L-026 Check the broadcast index before asserting dialogue
 - Date, commit: 2026-12-30, 114b748
@@ -57,13 +66,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-025 Distinguish a late account assertion from an account failure
-- Date, commit: 2026-12-30, 53f146f, 114b748, 3654ed0, 8459414
-- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs. It hit the same deadline during the second tab interaction in round 5. The sign-out check hit the limit again in round 6. The restored host also timed out during the account check in round 7.
+- Date, commit: 2026-12-30, 53f146f, 114b748, 3654ed0, 8459414, d7e6f34
+- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs. It hit the same deadline during the second tab interaction in round 5. The sign-out check hit the limit again in round 6. The restored host also timed out during the account check in round 7. In round 8 the first imported stop still showed the initial heading at ten seconds.
 - What went wrong: The deadline expired while checking the alert count during sign-out. The test had no time to observe the value.
 - Cause (proven or suspected): Suspected slow browser execution. The unchanged test passed alone in 41.9 seconds.
 - Fix: Retain the deadline and synthetic provider. Keep the combined run failed until every test passes together. Stop individual retries under rule 8.
-- Check: `tests/hevy-flow.spec.ts` remains in the full browser group.
-- Seen: 4
+- Check: `tests/hevy-flow.spec.ts` remains in the full browser group. Report that heading failure separately from the prior overall timeouts.
+- Seen: 5
 
 ## L-024 Distinguish survivors from new arrivals in queue tests
 - Date, commit: 2026-12-30, 53f146f
@@ -120,13 +129,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-018 Record the route test deadline separately from pixel comparisons
-- Date, commit: 2026-12-30, 707a7bd, 53f146f, 114b748, 3654ed0
-- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time. The 1366 px route timed out again in round 4. It also timed out in round 5. The same 1366 px route missed the deadline in round 6.
+- Date, commit: 2026-12-30, 707a7bd, 53f146f, 114b748, 3654ed0, d7e6f34
+- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time. The 1366 px route timed out again in round 4. It also timed out in round 5. The same 1366 px route missed the deadline in round 6. The desktop route failed again in round 8.
 - What went wrong: The browser did not finish both routes and a trip log visit within the deadline. The same checks passed in round 1 with the same headless shell.
 - Cause (proven or suspected): Suspected slow rendering. The desktop timeout occurred after finding the Trip log button. The separate frozen comparisons both passed.
 - Fix: Stopped individual retries under rule 8. Both passed in round 3 without changes. Keep the original deadlines and Journey intact. The timeouts may recur. Keep recording combined results without modifying the Journey.
 - Check: `tests/journey.spec.ts` runs both widths in every combined verification.
-- Seen: 4
+- Seen: 5
 
 ## L-017 Keep a control’s description outside its label
 - Date, commit: 2026-12-29, 707a7bd. Also 2026-12-30, 4d180fb
@@ -138,7 +147,7 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-016 Keep action feedback in the viewport
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, 3654ed0, round 7 repairs
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, 3654ed0, d7e6f34
 - Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3, P2 R04-F1, P3 R05-F1 and R05-F2, P3 R07-F1
 - What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports. Logging a workout from a report could hide the entire payment message. A short phone clipped purchase terms, and focus skipped over the reason another tab closed a report. The first line of a tall debrief was above the viewport.
 - Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone. The briefing moved into view only after skips. Three shelf rows left no space for the warning. Tab invalidation focused the returning list. Nearest-edge scrolling preserved the lower edge after the long evidence view disappeared.
@@ -192,13 +201,13 @@ Newest entry first. Never delete entries.
 - Seen: 3
 
 ## L-010 A working WebGL context does not guarantee a timely first frame
-- Date, commit: 2026-12-29, 0c24952. Also 2026-12-30, 114b748, 3654ed0, 8459414
-- Trigger: G1 missed the same 3D deadline on three attempts. In round 5 both graphics loss tests saw the illustration at the five-second deadline. Both freight races missed the 3D deadline in round 6. The moving freight race missed its deadline a third time in the completed round 7 suite.
+- Date, commit: 2026-12-29, 0c24952. Also 2026-12-30, 114b748, 3654ed0, 8459414, d7e6f34
+- Trigger: G1 missed the same 3D deadline on three attempts. In round 5 both graphics loss tests saw the illustration at the five-second deadline. Both freight races missed the 3D deadline in round 6. The moving freight race missed its deadline a third time in the completed round 7 suite. Round 8 still showed the illustrated track after five seconds on a short screen.
 - What went wrong: Beat Berta still displayed the illustrated view when its graphics-loss test required 3D.
 - Cause (proven or suspected): Suspected software-rendering latency. The alternate shell supported WebGL 2 but still missed the deadline with one worker.
 - Fix: Retain the original assertion and isolate the run to one worker. Beat Berta passed in round 2 without a code change. The deadline remains sensitive to rendering time. The freight race passed alone on four CPUs. Keep Beat Berta blocked under rule 8. The short-screen race hit the same deadline in both focused runs. Stop separate retries.
 - Check: `tests/berta.spec.ts` still runs in every `soc:verify`. `tests/race.spec.ts` also checks the 3D view before simulating graphics loss.
-- Seen: 4
+- Seen: 5
 
 ## L-009 Preserve the browser path in fixture overrides
 - Date, commit: 2026-12-29, 0c24952
@@ -219,13 +228,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-007 Cache static artwork between character frames
-- Date, commit: 2026-12-29, 0c24952 and 2026-12-30, 8459414
-- Trigger: The first production speed measurement returned 41.64 fps. The interrupted round 7 run measured 49.39 fps.
+- Date, commit: 2026-12-29, 0c24952 and 2026-12-30, 8459414, d7e6f34
+- Trigger: The first production speed measurement returned 41.64 fps. The interrupted round 7 run measured 49.39 fps. Round 8 measured 41.77 fps.
 - What went wrong: Stepped character frames repeatedly painted the whole city and desk.
-- Cause (proven or suspected): Suspected excessive canvas work. A repeat measurement after caching showed a median of 55.03 fps.
-- Fix: Render the city, shelf, lamp and train artwork once per scene. Reuse Pip’s poses and composite the moving train, changing signals and weather. The same build reached 60.00 fps after the host came back and 58.01 fps in the full run. Keep measuring actual paint.
-- Check: `scripts/soc/speed.spec.ts` counts painted frames at 4× CPU slowdown.
-- Seen: 2
+- Cause (proven or suspected): Suspected excessive canvas work. A repeat measurement after caching showed a median of 55.03 fps. The final five runs ranged from 29.18 to 58.68 fps on the same build. The reason for this variation is unconfirmed.
+- Fix: Render the city, shelf, lamp and train artwork once per scene. Reuse Pip’s poses and composite the moving train, changing signals and weather. The same build reached 60.00 fps after the host came back and 58.01 fps in the full run. Keep measuring actual paint. The final median still fails. Record the miss without changing the target.
+- Check: `scripts/soc/speed.spec.ts` counts painted frames at 4× CPU slowdown. The five-run median and per-run timings remain in the G8 output.
+- Seen: 3
 
 ## L-006 Verify purchases before testing an equipment bonus
 - Date, commit: 2026-12-29, 4c51ff7
@@ -255,13 +264,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-003 Run frozen Journey comparisons in isolation
-- Date, commit: 2026-12-29, 6ef241c and package 7 verification
-- Trigger: Previously green G7 timed out on desktop in a combined browser run and later on its own.
-- What went wrong: Playwright could not capture the desktop image in five seconds. No pixel comparison completed for that image.
+- Date, commit: 2026-12-29, 6ef241c and package 7 verification. Also 2026-12-30, d7e6f34
+- Trigger: Previously green G7 timed out on desktop in a combined browser run and later on its own. Both sizes timed out during the scene readiness checks in round 8.
+- What went wrong: Playwright could not capture the desktop image in five seconds. No pixel comparison completed for that image. Neither comparison reached the pixel assertion in the last run.
 - Cause (proven or suspected): Suspected slow WebGL initialization. The first isolated rerun passed but the timeout recurred with only one worker. The interactive controls and fonts can be ready before the 3D scene.
 - Fix: Give G7 a dedicated single-worker run. Also require the actual 3D canvas and verify its signal before comparing the unchanged pixels with the same screenshot timeout.
-- Check: `scripts/soc/narvik.spec.ts` checks the active 65 km signal with `--workers=1`.
-- Seen: 2
+- Check: `scripts/soc/narvik.spec.ts` checks the active 65 km signal with `--workers=1`. Both 30-second deadlines and zero-pixel thresholds remain intact.
+- Seen: 3
 
 ## L-002 Check the actual width of answer text
 - Date, commit: 2026-12-29, 6ef241c
