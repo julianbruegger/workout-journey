@@ -2,8 +2,17 @@
 
 Newest entry first. Never delete entries.
 
+## L-027 Measure a whole tour under the available CPU quota
+- Date, commit: 2026-12-30, 114b748
+- Trigger: The 90-second tour check timed out in round 5.
+- What went wrong: A single worker still missed the existing deadline for visiting all landscapes.
+- Cause (proven or suspected): Suspected software rendering contention. The host exposes five CPUs but grants four CPUs of time per period.
+- Fix: The same test with four CPUs passed in isolation. Keep the original deadline and report the combined run separately.
+- Check: `tests/replay.spec.ts` still runs as part of G1.
+- Seen: 1
+
 ## L-026 Check the broadcast index before asserting dialogue
-- Date, commit: 2026-12-30, round 4 polish
+- Date, commit: 2026-12-30, 114b748
 - Trigger: The new radio test expected the cake three broadcasts too early.
 - What went wrong: The 13th broadcast after twelve demo days featured a duck.
 - Cause (proven or suspected): Proven. The authored conversation has the duck at index 12 and cake at 15.
@@ -12,13 +21,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-025 Distinguish a late account assertion from an account failure
-- Date, commit: 2026-12-30, 53f146f
-- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs.
+- Date, commit: 2026-12-30, 53f146f, 114b748
+- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs. It hit the same deadline during the second tab interaction in round 5.
 - What went wrong: The deadline expired while checking the alert count during sign-out. The test had no time to observe the value.
 - Cause (proven or suspected): Suspected slow browser execution. The unchanged test passed alone in 41.9 seconds.
-- Fix: Retain the deadline and synthetic provider. Keep the combined run failed until every test passes together.
+- Fix: Retain the deadline and synthetic provider. Keep the combined run failed until every test passes together. Stop individual retries under rule 8.
 - Check: `tests/hevy-flow.spec.ts` remains in the full browser group.
-- Seen: 1
+- Seen: 2
 
 ## L-024 Distinguish survivors from new arrivals in queue tests
 - Date, commit: 2026-12-30, 53f146f
@@ -48,7 +57,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-021 Explain the rolling workout limit at payment
-- Date, commit: 2026-12-30, 1217370 and 53f146f and round 4 polish
+- Date, commit: 2026-12-30, 1217370 and 53f146f and 114b748
 - Trigger: P2 R02-F2, P2 R03-F2, P2 R04-F1
 - What went wrong: A drop from 140 to 40 credits could look like a penalty for training with lighter weights. An increased repair price on a comeback likewise lacked an explanation. A player reading a report could miss the full explanation.
 - Cause (proven or suspected): Proven. The message contained only the amount, and the log mentioned only the daily limit. The message treated the change to Medium as an ordinary escalation. The payment notice was above the visible button.
@@ -75,13 +84,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-018 Record the route test deadline separately from pixel comparisons
-- Date, commit: 2026-12-30, 707a7bd, 53f146f
-- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time. The 1366 px route timed out again in round 4.
+- Date, commit: 2026-12-30, 707a7bd, 53f146f, 114b748
+- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time. The 1366 px route timed out again in round 4. It also timed out in round 5.
 - What went wrong: The browser did not finish both routes and a trip log visit within the deadline. The same checks passed in round 1 with the same headless shell.
 - Cause (proven or suspected): Suspected slow rendering. The desktop timeout occurred after finding the Trip log button. The separate frozen comparisons both passed.
 - Fix: Stopped individual retries under rule 8. Both passed in round 3 without changes. Keep the original deadlines and Journey intact. The timeouts may recur. Keep recording combined results without modifying the Journey.
 - Check: `tests/journey.spec.ts` runs both widths in every combined verification.
-- Seen: 2
+- Seen: 3
 
 ## L-017 Keep a control’s description outside its label
 - Date, commit: 2026-12-29, 707a7bd
@@ -93,13 +102,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-016 Keep action feedback in the viewport
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, round 4 polish
-- Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3, P2 R04-F1
-- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports. Logging a workout from a report could hide the entire payment message.
-- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone. The briefing moved into view only after skips.
-- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing. Selecting a quiet floor brings its connection into view. For a workout or leave change, reveal a clipped briefing after layout.
-- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568. The same test checks the selected floor and caption at both review sizes. A new check logs five workouts while reading a report at both sizes.
-- Seen: 4
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, round 5 polish
+- Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3, P2 R04-F1, P3 R05-F1 and R05-F2
+- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports. Logging a workout from a report could hide the entire payment message. A short phone clipped purchase terms, and focus skipped over the reason another tab closed a report.
+- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone. The briefing moved into view only after skips. Three shelf rows left no space for the warning. Tab invalidation focused the returning list.
+- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing. Selecting a quiet floor brings its connection into view. For a workout or leave change, reveal a clipped briefing after layout. Use two shelf rows at short heights. When another tab retires a choice, focus the briefing.
+- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568. The same test checks the selected floor and caption at both review sizes. A new check logs five workouts while reading a report at both sizes. `scripts/soc/career.spec.ts` checks the price, warning, action and touch sizes at 320 × 568. `scripts/soc/play.spec.ts` checks the second-tab explanation at 390 × 844.
+- Seen: 5
 
 ## L-015 Explain advancing the demo clock before spending a day
 - Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 53f146f
@@ -111,7 +120,7 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-014 Recalculate spending advice after every purchase
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 4 polish
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 114b748
 - Trigger: P1 R01-F1 and P2 R01-F2, P2 R04-F2
 - What went wrong: Pip offered a repair at zero balance and implied that all five expensive repairs could be funded at once. In a shared room, the quoted repair could be for a different report.
 - Cause (proven or suspected): Proven. The saved announcement included a stale count of individually affordable reports. Priority ignored credit availability. Room names alone did not identify which incident was on the monitor.
@@ -147,13 +156,13 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-010 A working WebGL context does not guarantee a timely first frame
-- Date, commit: 2026-12-29, 0c24952
-- Trigger: G1 missed the same 3D deadline on three attempts.
+- Date, commit: 2026-12-29, 0c24952. Also 2026-12-30, 114b748
+- Trigger: G1 missed the same 3D deadline on three attempts. In round 5 both graphics loss tests saw the illustration at the five-second deadline.
 - What went wrong: Beat Berta still displayed the illustrated view when its graphics-loss test required 3D.
 - Cause (proven or suspected): Suspected software-rendering latency. The alternate shell supported WebGL 2 but still missed the deadline with one worker.
-- Fix: Retain the original assertion and isolate the run to one worker. Beat Berta passed in round 2 without a code change. The deadline remains sensitive to rendering time.
-- Check: `tests/berta.spec.ts` still runs in every `soc:verify`.
-- Seen: 1
+- Fix: Retain the original assertion and isolate the run to one worker. Beat Berta passed in round 2 without a code change. The deadline remains sensitive to rendering time. The freight race passed alone on four CPUs. Keep Beat Berta blocked under rule 8.
+- Check: `tests/berta.spec.ts` still runs in every `soc:verify`. `tests/race.spec.ts` also checks the 3D view before simulating graphics loss.
+- Seen: 2
 
 ## L-009 Preserve the browser path in fixture overrides
 - Date, commit: 2026-12-29, 0c24952

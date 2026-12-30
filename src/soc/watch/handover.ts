@@ -70,7 +70,7 @@ export function handover(session:Session,queue:Incident[],update?:Update,quiet='
   const major=queue.find(i=>i.level==='Major')
   const preview=comebackDue(s)&&queue.length&&!major
     ?' Your next workout leaves one Medium report ('+rules.price.Medium+' credits) under the '+rules.comeback+'-day return rule.':''
-  if(s.leave) return 'On leave. The room will wait. A workout brings you back.'+preview
+  if(s.leave) return (update?.external?update.text+' ':'')+'On leave. The room will wait. A workout brings you back.'+preview
   const cash=balance(s)
   const lead=reading??queue.find(i=>cost(i)<=cash)??queue.toSorted((a,b)=>cost(a)-cost(b))[0]
   const timeline=update?.text?update.text+' ':''

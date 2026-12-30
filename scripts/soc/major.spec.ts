@@ -23,6 +23,7 @@ for(const [n,story] of majors.entries()) {
       await page.getByRole('radio',{name:new RegExp(answer.text.replace(/[.]/g,'[.]'))}).check()
       await page.getByRole('button',{name:'Apply response'}).click()
       await expect(page.getByText(answer.why)).toBeVisible()
+      await expect(page.locator('.watch-points')).toContainText(stage<2?'+1 rank point ·':'+3 rank points ·')
       await page.getByRole('button',{name:stage<2?'Next stage':'Return to desk'}).click()
     }
     await expect(page.locator('.watch-bars')).toContainText('100 credits')

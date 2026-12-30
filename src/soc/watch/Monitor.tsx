@@ -48,9 +48,9 @@ export function Monitor({session,incident,apply,close}:{
   </article>
 }
 
-export type Receipt={mapping:string|null,gains:string[],promotion?:string,choice:Response,lesson:string,spent:number,delta:number,follow:string,continues:boolean}
+export type Receipt={mapping:string|null,gains:string[],promotion?:string,points:number,toward?:string,choice:Response,lesson:string,spent:number,delta:number,follow:string,continues:boolean}
 export function Debrief({receipt,back}:{receipt:Receipt,back:()=>void}) {
-  const {choice,lesson,spent,delta,follow,continues}=receipt
+  const {choice,lesson,spent,delta,follow,continues,points,toward}=receipt
   return <article className="watch-monitor watch-result" aria-labelledby="result-title">
     <div className="watch-meta">After action · −{spent} credits {delta>0?' · +'+delta+' health':''}</div>
     <h2 id="result-title">{choice.grade==='wrong'?'Still open':continues?'Stage complete':choice.grade==='best'?'Incident resolved':'Contained for now'}</h2>
@@ -61,6 +61,7 @@ export function Debrief({receipt,back}:{receipt:Receipt,back:()=>void}) {
     {choice.grade!=='wrong'&&receipt.mapping&&<p className="watch-reference">
       MITRE ATT&amp;CK · {receipt.mapping} · {techniqueNames[receipt.mapping]}
     </p>}
+    {points>0&&<p className="watch-points">+{points} rank {points===1?'point':'points'}{toward&&!receipt.promotion?' · '+toward:''}</p>}
     {receipt.promotion&&<h3>Promoted to {receipt.promotion}</h3>}
     {!!receipt.gains.length&&<p className="watch-earned">Pins earned · {receipt.gains.join(' · ')}</p>}
     <button className="bp-primary" onClick={back}>{choice.grade==='wrong'?'Try again':continues?'Next stage':'Return to desk'} <Pixel name="right"/></button>

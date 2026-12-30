@@ -89,7 +89,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const screen=useRef<HTMLDivElement>(null)
   const desk=useRef<HTMLHeadingElement>(null)
   const briefing=useRef<HTMLDivElement>(null)
-  const action=useRef<'skip'|'workout'|'leave'|null>(null)
+  const action=useRef<'skip'|'workout'|'leave'|'tab'|null>(null)
   const mounted=useRef(false)
   const {watch:s}=session
   const incident=s.open.find(i=>i.id===active)
@@ -98,6 +98,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   useEffect(()=>{
     if(delivery) setPet(false)
     if(!delivery?.external) return
+    if(active!==undefined||receipt) action.current='tab'
     inspect(undefined)
     show(undefined)
     move(undefined)
@@ -115,9 +116,10 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const major=queue.find(i=>i.level==='Major')
   const priority=queue[0]
   const room=floor??priority?.room??s.ledger.findLast(item=>item.room)?.room??'Mail Gateway'
+  const standing=position(s)
   const scene:Scene={
     state:s.leave?'leave':major?'storm':s.health<50?'dim':s.health<80?'busy':'warm',
-    equipment:s.equipment,rank:position(s).rank,
+    equipment:s.equipment,rank:standing.rank,
     focus:rooms.indexOf(major?.room??room),clear:rooms.map(r=>s.open.every(i=>i.room!==r)),
     weather:s.duty%3===1?'snow':s.duty%3===2?'rain':'clear',
     delivery:!!delivery?.parcel,pet,cheer:!!receipt&&receipt.choice.grade!=='wrong',prop:broadcast.prop,
@@ -125,6 +127,12 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   const next=briefs.filter(b=>b.room===room).sort((a,b)=>(session.counts[a.id]??0)-(session.counts[b.id]??0))[0]
   useLayoutEffect(()=>{
     if(!mounted.current) {mounted.current=true;return}
+    if(action.current==='tab') {
+      action.current=null
+      briefing.current?.focus({preventScroll:true})
+      briefing.current?.scrollIntoView({block:'start'})
+      return
+    }
     if(action.current) return
     const target=receipt||incident?screen.current:desk.current
     target?.focus({preventScroll:true})
@@ -163,9 +171,13 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     received(undefined)
     const prior=awards(s)
     const gains=awards(copy.watch).filter((a,n)=>a.earned&&!prior[n].earned).map(a=>a.name)
-    const promotion=position(copy.watch).rank>scene.rank?position(copy.watch).title:undefined
+    const after=position(copy.watch)
+    const promotion=after.rank>standing.rank?after.title:undefined
+    const points=after.points-standing.points
     const {brief,details}=report(session,incident)
-    show({choice,gains,promotion,lesson:details.lesson,mapping:technique(brief,details),spent:credits-balance(copy.watch),
+    show({choice,gains,promotion,points,
+      toward:after.next?(after.next[0]-after.points)+' to '+after.next[1]:undefined,
+      lesson:details.lesson,mapping:technique(brief,details),spent:credits-balance(copy.watch),
       delta:copy.watch.health-s.health,follow:incident.target,
       continues:choice.grade!=='wrong'&&copy.watch.open.some(i=>i.id===active)})
   }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Night watch shows rank points in the debrief, fits the shelf and purchase terms on a short phone and explains when another tab closes an investigation.
+
 - Night watch keeps workout payouts visible during an investigation and quotes the open report. The shelf warns about the combined repair budget and keeps keyboard focus on the installed tool. The wall counts the printer bonus and the radio moves on with demo days.
 
 - On a Night watch comeback the crew also clears overdue reports waiting for space. Pip explains the return price, remembers upcoming follow-ups and saves the quiet-desk joke for the first clear desk. The lift keeps its destination caption in view.
