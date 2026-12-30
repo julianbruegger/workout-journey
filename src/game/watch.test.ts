@@ -211,3 +211,46 @@ test('seeded histories and choices reproduce every entry and preserve invariants
   }
   for(let seed=0;seed<64;seed++) assert.deepEqual(play(seed),play(seed))
 })
+
+test('a comeback clears overdue work for good, including after resolving the survivor',()=>{
+  for(const day of [14,21,28,90]) for(let seed=0;seed<500;seed++) {
+    const s=startWatch(0,seed)
+    advance(s,day)
+    const waiting=s.pending.length
+    assert.ok(waiting>0)
+    advance(s,day,[lift(day)])
+    assert.equal(s.covered,waiting)
+    assert.deepEqual(s.pending,[])
+    assert.equal(s.helped,4)
+    assert.equal(s.open.length,1)
+    assert.equal(s.open[0].level,'Medium')
+    const serial=s.serial
+    const due=s.nextRoutine===s.duty+1
+    if(seed%2===0) assert.ok(respond(s,s.open[0].id,'best'))
+    const retained=structuredClone(s.open)
+    advance(s,day+1)
+    assert.deepEqual(s.open.filter(i=>i.id<=serial),retained)
+    const arrivals=s.open.filter(i=>i.id>serial)
+    assert.ok(arrivals.every(i=>i.cause==='routine'))
+    assert.equal(arrivals.length,Number(due))
+    assert.equal(s.open.length,Number(due)+seed%2)
+  }
+})
+
+test('a comeback preserves future consequences and never lets a survivor spread twice',()=>{
+  const s=clean()
+  const prior=openIncident(s,'Low','routine','Cloud Deck')!
+  assert.ok(respond(s,prior.id,'acceptable'))
+  const future=structuredClone(s.pending)
+  const survivor=openIncident(s,'High','routine','Mail Gateway')!
+  survivor.spread=true
+  s.leave=true
+  advance(s,14,[lift(14)])
+  assert.equal(survivor.level,'Medium')
+  assert.deepEqual(s.pending,future)
+  advance(s,22,[lift(17),lift(20)])
+  assert.equal(survivor.level,'High')
+  assert.equal(s.open.length,2)
+  assert.equal(s.open[1].cause,'follow-up')
+  assert.equal(s.open[1].room,prior.target)
+})

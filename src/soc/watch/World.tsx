@@ -1,4 +1,4 @@
-import {useEffect,useLayoutEffect,useRef} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {catCentre,makeStudio,type Scene} from './studio.ts'
 import {palette as p,stamp,emblems} from './sprites.ts'
 import {rooms,connections,type Room} from './rules.ts'
@@ -139,6 +139,11 @@ function elevation(ctx:CanvasRenderingContext2D,at:number,tickets:number[],leave
 }
 export function Building({watch,room,go}:{watch:Watch,room:Room,go:(target:Room)=>void}) {
   const canvas=useRef<HTMLCanvasElement>(null)
+  const caption=useRef<HTMLParagraphElement>(null)
+  const [selection,select]=useState(0)
+  useLayoutEffect(()=>{
+    if(selection) caption.current?.scrollIntoView({block:'nearest'})
+  },[selection])
   const at=floors.indexOf(rooms.indexOf(room))
   const previous=useRef(at)
   const counts=rooms.map(r=>watch.open.filter(i=>i.room===r).length)
@@ -183,9 +188,9 @@ export function Building({watch,room,go}:{watch:Watch,room:Room,go:(target:Room)
       <div>{floors.map(i=>{
         const target=rooms[i]
         return <button key={target} disabled={leave} aria-current={room===target?'location':undefined}
-          onClick={()=>go(target)}>{target}{!!counts[i]&&!leave&&<strong aria-label={counts[i]+' open'}>{counts[i]}</strong>}</button>
+          onClick={()=>{if(!counts[i]) select(n=>n+1);go(target)}}>{target}{!!counts[i]&&!leave&&<strong aria-label={counts[i]+' open'}>{counts[i]}</strong>}</button>
       })}</div>
     </div>
-    {!leave&&<p aria-live="polite">{room} → {connections[room].join(' or ')}. {counts[rooms.indexOf(room)]?'Open a report here for free.':'Quiet on this floor.'}</p>}
+    {!leave&&<p ref={caption} aria-live="polite">{room} → {connections[room].join(' or ')}. {counts[rooms.indexOf(room)]?'Open a report here for free.':'Quiet on this floor.'}</p>}
   </section>
 }

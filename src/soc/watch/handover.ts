@@ -1,4 +1,4 @@
-import {balance,cost,type Incident,type Watch} from './engine.ts'
+import {balance,comebackDue,cost,type Incident,type Watch} from './engine.ts'
 import {rules} from './rules.ts'
 import {report,type Session} from './briefs.ts'
 
@@ -14,8 +14,13 @@ export function changes(before:Watch,after:Watch):Update|undefined {
   const reduced=paid.filter(t=>t.kind==='reduced').length
   const reducedToday=paid.some(t=>t.kind==='reduced'&&t.day===after.day)
   const crew=after.helped-before.helped
-  const fresh=after.open.filter(i=>i.id>before.serial)
-  const escalated=after.open.filter(i=>before.open.some(old=>old.id===i.id&&rules.loss[old.level]<rules.loss[i.level]))
+  const covered=(after.covered??0)-(before.covered??0)
+  const arrivals=after.open.filter(i=>i.id>before.serial)
+  const linked=arrivals.filter(i=>i.cause==='spread'||i.cause==='follow-up')
+  const fresh=arrivals.length-linked.length
+  const returned=after.comebacks>before.comebacks
+  const reset=returned&&after.lastWorkout===after.day&&after.open.find(i=>i.level==='Medium'&&i.since===after.duty)
+  const escalated=after.open.filter(i=>i!==reset&&before.open.some(old=>old.id===i.id&&rules.loss[old.level]<rules.loss[i.level]))
   const health=after.health-before.health
   const text=[
     days?plural(days,'day')+' later.':'',
@@ -24,9 +29,12 @@ export function changes(before:Watch,after:Watch):Update|undefined {
     reducedToday?'Full reward returns on Day '+nextFullReward(after)+'.':'',
     before.leave&&!after.leave?'Leave ended.':'',
     before.leave&&!after.leave&&!paid.length?'Workout received. Today’s credits already paid.':'',
-    after.comebacks>before.comebacks?'Welcome back.':'',
-    crew?'Crew cleared '+crew+'.':'',
-    fresh.length?plural(fresh.length,'new report')+'.':'',
+    returned?'Welcome back.':'',
+    crew?'Crew cleared '+crew+(covered?' plus '+covered+' queued.':'.'):
+      covered?'Crew cleared '+plural(covered,'queued report')+'.':'',
+    reset?'The '+rules.comeback+'-day return rule sets the last report to Medium.':'',
+    fresh?plural(fresh,'new report')+'.':'',
+    linked.length?plural(linked.length,'follow-up')+' from earlier incidents.':'',
     escalated.length===1?escalated[0].room+' rose to '+escalated[0].level+'.':
       escalated.length?plural(escalated.length,'report')+' escalated.':'',
     health?'Health '+(health>0?'+'+health+'.':'−'+Math.abs(health)+' from open reports.'):'',
@@ -45,28 +53,41 @@ export function nextFullReward(s:Watch) {
 
 export const byUrgency=(a:Incident,b:Incident)=>rules.loss[b.level]-rules.loss[a.level]||a.id-b.id
 
+// The next duty day checks the backlog again, even if it was full today.
+export function pendingNotice(s:Watch) {
+  if(!s.pending.length||s.leave) return ''
+  const first=s.pending.reduce((a,b)=>a.due<=b.due?a:b)
+  const head=plural(s.pending.length,'follow-up')
+  if(first.due<=s.duty) return head+' waiting for space. Next check tomorrow.'
+  const where=s.pending.length===1?' in ':' starting in '
+  return head+where+first.room+' in '+plural(first.due-s.duty,'day')+'.'
+}
+
 export function handover(session:Session,queue:Incident[],update?:Update,quiet='') {
   const s=session.watch
-  if(s.leave) return 'On leave. The room will wait. A workout brings you back.'
+  const major=queue.find(i=>i.level==='Major')
+  const preview=comebackDue(s)&&queue.length&&!major
+    ?' Your next workout leaves one Medium report ('+rules.price.Medium+' credits) under the '+rules.comeback+'-day return rule.':''
+  if(s.leave) return 'On leave. The room will wait. A workout brings you back.'+preview
   const cash=balance(s)
   const lead=queue.find(i=>cost(i)<=cash)??queue.toSorted((a,b)=>cost(a)-cost(b))[0]
   const timeline=update?.text?update.text+' ':''
-  if(!lead) return (timeline+'All clear. '+cash+' credits left. '+quiet).trim()
-  const major=queue.find(i=>i.level==='Major')
+  const pending=pendingNotice(s)
+  if(!lead) return (timeline+(pending?'No open reports. '+pending:'All clear.')+' '+cash+' credits left. '+(pending?'':quiet)).trim()
   const alert=major?'Major alert at '+major.room+'. ':''
   const hook=!timeline&&!alert?report(session,lead).brief.summary+' ':''
   const price=cost(lead)
   const job=lead.level==='Major'?'Stage '+lead.stage:lead.room+' fix'
   const cue=price<=cash?job+' costs '+price+' credits.':
     'Read for free. '+job+' needs '+(price-cash)+' more credits.'
-  return timeline+alert+hook+(!timeline&&price<=cash?'Read for free. ':'')+cue
+  return timeline+alert+hook+(!timeline&&price<=cash?'Read for free. ':'')+cue+(pending?' '+pending:'')+preview
 }
 
 export function timing(s:Watch,i:Incident) {
   if(i.level==='Major') return 'Each stage costs '+cost(i)+' credits. An open major costs '+rules.loss.Major+' health per day.'
   const high=i.level==='High'
   const delay=(high?rules.highSpread:rules.escalate)-(s.duty-i.since)
-  const effect=i.spread?'Spread triggered for '+i.target+'.':
+  const effect=high&&i.spread?'Spread triggered for '+i.target+'.':
     (high?'Spreads to '+i.target:'Rises to '+(i.level==='Low'?'Medium':'High'))+' in '+plural(delay,'day')+'.'
   return effect+' Daily loss '+rules.loss[i.level]+' health. All routine reports together cost at most '+rules.routineCap+'.'
 }

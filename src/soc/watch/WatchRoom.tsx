@@ -69,6 +69,9 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     } catch { /* The main save supplies the storage warning. */ }
   },[feed.scope])
   const broadcast=radio(visit)
+  // Use the visit’s quiet aside on the first clear desk only.
+  const firstClear=useRef(session.watch.fixes+Number(session.watch.open.length>0))
+  const quiet=session.watch.fixes===firstClear.current?broadcast.quiet:''
   const [receipt,show]=useState<Receipt>()
   const [pet,setPet]=useState(false)
   const [erase,confirmErase]=useState(false)
@@ -207,7 +210,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
       <Studio scene={scene} pet={()=>setPet(!pet)}/>
       <div className="bp-dialogue" tabIndex={-1} ref={briefing}>
         <b><Pixel name="phone"/>Pip</b>
-        <span role="status">{handover(session,queue,delivery,broadcast.quiet)}
+        <span role="status">{handover(session,queue,delivery,quiet)}
           {pet&&<span className="watch-cat-reply">{broadcast.cache}</span>}
         </span>
       </div>
@@ -235,7 +238,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
             </span>
             <Pixel name="right"/>
           </button>)}
-          {!s.leave&&!s.open.length&&!receipt&&<div className="watch-quiet"><h2>All clear</h2><p>{s.fixes} resolved in total.</p>
+          {!s.leave&&!s.open.length&&!receipt&&<div className="watch-quiet"><h2>{s.pending.length?'No open reports':'All clear'}</h2><p>{s.fixes} resolved in total.</p>
             {demo&&<button className="bp-key" onClick={()=>{show(undefined);nextCase()}}>Next report <Pixel name="right"/></button>}
           </div>}
           {!s.leave&&<aside className="watch-radio"><b><Pixel name="phone"/>{broadcast.speaker}</b>{broadcast.line}</aside>}

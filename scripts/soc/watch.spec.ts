@@ -62,6 +62,7 @@ test('the desk rotates through four reports and returns with new evidence',async
   const press=async(name:string)=>page.getByRole('button',{name,exact:true}).click()
   await press('Log demo workout')
   await page.getByRole('button',{name:/The midnight payslip/}).click()
+  const asides:string[]=[]
   for(const [name,choice] of [
     ['The midnight payslip',/Quarantine all copies and warn/],
     ['A detour for receipts',/Preserve the rule details/],
@@ -73,13 +74,21 @@ test('the desk rotates through four reports and returns with new evidence',async
     await press('Apply response')
     await expect(page.getByRole('heading',{name:'Incident resolved'})).toBeVisible()
     await press('Return to desk')
+    asides.push(await page.getByRole('status').innerText())
     await press('Next report')
   }
+  expect(asides.filter(line=>line.includes('Cache wants his share.'))).toHaveLength(1)
   await expect(page.getByText(/One driver confirms/)).toBeVisible()
   await page.getByRole('radio',{name:/Remove all copies/}).check()
   await press('Apply response')
   await expect(page.getByText(/Expect a low incident in Identity Vault in 3 to 6 days/)).toBeVisible()
   await expect(page.locator('.watch-bars')).toContainText('70 credits')
+  await press('Return to desk')
+  await expect(page.getByRole('status')).toContainText(/1 follow-up in Identity Vault in [3-6] days/)
+  await expect(page.getByRole('heading',{name:'No open reports'})).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('status')).not.toContainText('All clear')
+  await expect(page.getByRole('status')).toContainText(/1 follow-up in Identity Vault in [3-6] days/)
 })
 
 test('a selected response remains marked after focus moves in forced colors',async({page})=>{

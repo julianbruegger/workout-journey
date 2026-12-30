@@ -62,7 +62,7 @@ export function parseSave(raw:string):Save|undefined {
     const s=save.watch
     if(save.version!==1||!record(save.cases)||!record(save.counts)||!record(s.seen)
       || ![save.connectedAt,save.demoStart,save.trainingCases,s.day,s.started,s.seed,s.serial,s.duty,
-        s.health,s.nextRoutine,s.nextMajor,s.fixes,s.majors,s.best,s.helped,s.comebacks].every(count)
+        s.health,s.nextRoutine,s.nextMajor,s.fixes,s.majors,s.best,s.helped,s.covered??0,s.comebacks].every(count)
       || s.started>s.day||s.day>1e6||s.duty>s.day-s.started||s.health<rules.minHealth||s.health>rules.maxHealth
       || s.seed>0xffffffff||typeof s.leave!=='boolean'||(s.restored!==undefined&&typeof s.restored!=='boolean')
       || ![s.lastWorkout,s.lastHelp].every(day=>day===null||dayInSave(s,day))

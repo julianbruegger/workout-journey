@@ -74,3 +74,20 @@ test('the next full reward follows the oldest of the last four full payments',()
     }
   }
 })
+
+test('pending reports stay visible through a pause and arrive separately from fresh reports',()=>{
+  const save=fresh(Date.now(),null,0)
+  const s=save.watch
+  s.open=[]
+  s.nextRoutine=1
+  s.pending.push({room:'Identity Vault',cause:'follow-up',due:1})
+  const note=()=>handover(save,s.open)
+  assert.match(note(),/No open reports.+1 follow-up in Identity Vault in 1 day/)
+  assert.doesNotMatch(note(),/All clear/)
+  s.leave=true
+  assert.doesNotMatch(note(),/follow-up|All clear/)
+  s.leave=false
+  const before=structuredClone(s)
+  advance(s,s.day+1)
+  assert.match(changes(before,s)!.text,/1 new report. 1 follow-up from earlier incidents/)
+})

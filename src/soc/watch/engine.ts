@@ -16,7 +16,7 @@ export type Watch = {
   serial:number, open:Incident[], pending:{due:number,room:Room,cause:'spread'|'follow-up'}[],
   nextRoutine:number, nextMajor:number, lastWorkout:number|null, lastHelp:number|null,
   health:number, seen:Record<string,true>, ledger:Transfer[], equipment:number[],
-  helped:number, comebacks:number, restored?:boolean, fixes:number, best:number, majors:number,
+  helped:number, covered?:number, comebacks:number, restored?:boolean, fixes:number, best:number, majors:number,
 }
 export type Lift = {key:string,day:number,volume:number}
 export const civilDay = (date:Date) => Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000
@@ -139,18 +139,25 @@ function finishDay(s:Watch) {
   }
 }
 
+export function comebackDue(s:Watch,day=s.day) {
+  return day-(s.lastWorkout??s.started)>=r.comeback
+}
+
 function help(s:Watch,day:number) {
   const routine=s.open.filter(i=>i.level!=='Major')
-  const returning=day-(s.lastWorkout??s.started)>=r.comeback
-  if(returning) {
+  if(comebackDue(s,day)) {
     s.health=Math.max(r.comebackHealth,s.health)
     s.comebacks++
     changeHealth(s,benefit(s,'return'))
+    // Include overdue reports held back by the five-slot limit. A future
+    // consequence still belongs to its original duty day, even after leave.
+    const future=s.pending.filter(job=>job.due>s.duty)
+    s.covered=(s.covered??0)+s.pending.length-future.length
+    s.pending=future
     const survivor=s.open.find(i=>i.level==='Major')??routine.at(-1)
     if(survivor&&survivor.level!=='Major') {
       survivor.level='Medium'
       survivor.since=s.duty
-      survivor.spread=false
     }
     s.helped+=s.open.length-Number(!!survivor)
     s.open=survivor?[survivor]:[]

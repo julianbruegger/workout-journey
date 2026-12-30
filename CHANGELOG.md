@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- On a Night watch comeback the crew also clears overdue reports waiting for space. Pip explains the return price, remembers upcoming follow-ups and saves the quiet-desk joke for the first clear desk. The lift keeps its destination caption in view.
+
 - Breach Press starts downloading its public game files during the existing account check on `/soc`. Night watch draws the room before the first paint. The player’s save still waits for the account result.
 
 - Night watch now brings the handover into view after demo skips, explains reduced rewards and keeps Cache’s replies beside the briefing. A new workout can end leave on a paid day. Damaged reports and ledgers stay untouched during temporary play.

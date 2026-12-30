@@ -2,8 +2,26 @@
 
 Newest entry first. Never delete entries.
 
+## L-024 Distinguish survivors from new arrivals in queue tests
+- Date, commit: 2026-12-30, round 3 polish
+- Trigger: The new 14-day regression assumed every report on the next day came from routine arrivals.
+- What went wrong: Seed 1 retained a report whose original cause was absence.
+- Cause (proven or suspected): Proven. The retained report keeps its ID and cause when its severity changes.
+- Fix: Match the retained set exactly by ID and check new IDs against both the scheduled count and the expected cause.
+- Check: `src/game/watch.test.ts` checks the next day with and without the survivor.
+- Seen: 1
+
+## L-023 Check deferred work after the crew clears a queue
+- Date, commit: 2026-12-30, round 3 polish
+- Trigger: P2 R03-F1
+- What went wrong: After a long break, one day turned a clear desk into up to five old reports. The briefing described them as new.
+- Cause (proven or suspected): Proven. Overdue spread waited behind the five open slots, outside the comeback cleanup. Resetting the survivor also allowed a second spread.
+- Fix: Have the team close overdue work too, keep future follow-ups scheduled, remember prior spread and distinguish pending work from new reports.
+- Check: `src/game/watch.test.ts` exercises 2,000 returns. `scripts/soc/watch.spec.ts` checks the pending message after reload.
+- Seen: 1
+
 ## L-022 Start public downloads while checking the session
-- Date, commit: 2026-12-30, round 3 repairs
+- Date, commit: 2026-12-30, 080f57a
 - Trigger: G8 missed the three-second entry target after two green combined runs.
 - What went wrong: The median cold entry took 3.100 seconds with fourfold CPU slowdown.
 - Cause (proven or suspected): Tracing confirmed a sequence of account check, station files, then watch files and a later canvas paint. The reason for the run-to-run variation is unproven.
@@ -12,13 +30,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-021 Explain the rolling workout limit at payment
-- Date, commit: 2026-12-30, 1217370
-- Trigger: P2 R02-F2
-- What went wrong: A drop from 140 to 40 credits could look like a penalty for training with lighter weights.
-- Cause (proven or suspected): Proven. The message contained only the amount, and the log mentioned only the daily limit.
-- Fix: State the four full rewards in seven days and the day when another full reward becomes available. Explain reduced rewards in the log.
-- Check: `src/game/watchHandover.test.ts` follows the first eight deposits. `scripts/soc/play.spec.ts` verifies the fifth payment and explanation.
-- Seen: 1
+- Date, commit: 2026-12-30, 1217370 and round 3 polish
+- Trigger: P2 R02-F2, P2 R03-F2
+- What went wrong: A drop from 140 to 40 credits could look like a penalty for training with lighter weights. An increased repair price on a comeback likewise lacked an explanation.
+- Cause (proven or suspected): Proven. The message contained only the amount, and the log mentioned only the daily limit. The message treated the change to Medium as an ordinary escalation.
+- Fix: State the four full rewards in seven days and the day when another full reward becomes available. Explain reduced rewards in the log. Explain the comeback rule on payment.
+- Check: `src/game/watchHandover.test.ts` follows the first eight deposits. `scripts/soc/play.spec.ts` verifies the fifth payment and explanation. It checks the explanation for a return both during and after leave.
+- Seen: 2
 
 ## L-020 Separate leave from workout payments
 - Date, commit: 2026-12-30, 1217370
@@ -56,23 +74,23 @@ Newest entry first. Never delete entries.
 - Check: `scripts/soc/watch.spec.ts` runs Axe at both sizes and `scripts/soc/play.spec.ts` checks the actual description.
 - Seen: 1
 
-## L-016 Keep action feedback within the phone viewport
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370
-- Trigger: P2 R01-F4, R01-F5 and R02-F1
-- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport.
-- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls.
-- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing.
-- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568.
-- Seen: 2
+## L-016 Keep action feedback in the viewport
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, round 3 polish
+- Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3
+- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports.
+- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone.
+- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing. Selecting a quiet floor brings its connection into view.
+- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568. The same test checks the selected floor and caption at both review sizes.
+- Seen: 3
 
 ## L-015 Explain advancing the demo clock before spending a day
-- Date, commit: 2026-12-29, 707a7bd
-- Trigger: P2 R01-F3 and the related wording in R01-F6
-- What went wrong: The second workout advanced time silently. A day's incident damage looked like a penalty for lifting.
-- Cause (proven or suspected): Proven. The demo reported only the deposit and report count.
-- Fix: Name the next-day action, the current day and the cause of health loss. Distinguish a single workout in the log.
-- Check: `scripts/soc/play.spec.ts` verifies two deposits with an open report.
-- Seen: 1
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 3 polish
+- Trigger: P2 R01-F3 and the related wording in R01-F6, P2 R03-F2
+- What went wrong: The second workout advanced time silently. A day's incident damage looked like a penalty for lifting. A return after a long leave also changed the price with no warning.
+- Cause (proven or suspected): Proven. The demo reported only the deposit and report count. The displayed price omitted the impending change to Medium.
+- Fix: Name the next-day action, the current day and the cause of health loss. Distinguish a single workout in the log. Preview the 14-day rule even while on leave.
+- Check: `scripts/soc/play.spec.ts` verifies two deposits with an open report. It also checks the advance notice on leave and after ending it manually.
+- Seen: 2
 
 ## L-014 Recalculate spending advice after every purchase
 - Date, commit: 2026-12-29, 707a7bd

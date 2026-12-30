@@ -48,6 +48,8 @@ for(const [width,height] of [[390,844],[1440,900]]) {
       await button(target).press('Enter')
       await expect(button(target)).toHaveAttribute('aria-current','location')
       await expect(page.locator('.watch-map p')).toContainText(target+' →')
+      await expect(page.locator('.watch-map p')).toBeInViewport({ratio:1})
+      await expect(button(target)).toBeInViewport({ratio:1})
     }
     await page.locator('.watch-building button').filter({hasText:'Mail Gateway'}).click()
     await expect(page.getByRole('radio')).toHaveCount(4)
@@ -65,6 +67,7 @@ for(const [width,height] of [[390,844],[1440,900]]) {
     await expect(bars).toContainText('Health 20')
     await expect(status).not.toContainText('5 affordable')
     await expect(status).toContainText('costs 120 credits')
+    await expect(status).toContainText('waiting for space')
     await expect(page.locator('.watch-price')).toHaveText(Array(5).fill('120 credits'))
     await button('Take leave').click()
     await capture('leave','leave')
@@ -78,6 +81,8 @@ for(const [width,height] of [[390,844],[1440,900]]) {
     await expect(page.locator('.watch-slip')).toHaveCount(1)
     await expect(page.locator('.watch-slip')).toContainText('Medium')
     await expect(status).toContainText('Crew cleared 4')
+    await expect(status).toContainText(/plus [1-5] queued/)
+    await expect(status).not.toContainText('waiting for space')
     await expect(status).toContainText('Health +30')
     await expect(status).toContainText('costs 60 credits')
     await expect(button('Log demo workout')).toHaveAccessibleDescription('Advances one day')
@@ -203,3 +208,28 @@ test('petting Cache keeps the delivery visible and varies the reply on the next 
   await expect(page.locator('.watch-cat-reply')).toBeVisible()
   await expect(note).not.toContainText('mouse incidents')
 })
+
+for(const direct of [false,true]) {
+  test('the return price is explained before and after a workout '+(direct?'on leave':'after leave'),async({page})=>{
+    await page.setViewportSize({width:390,height:844})
+    const press=async(name:string)=>page.getByRole('button',{name,exact:true}).click()
+    const status=page.getByRole('status')
+    await page.goto('/soc#watch')
+    await press('Log demo workout')
+    await press('Take leave')
+    await press('Skip a week')
+    await expect(status).not.toContainText('Medium')
+    await press('Skip a week')
+    await expect(status).toContainText('Your next workout leaves one Medium report (60 credits)')
+    if(!direct) {
+      await press('End leave')
+      await expect(page.locator('.watch-slip')).toContainText('30 credits')
+      await expect(status).toContainText('Your next workout leaves one Medium report (60 credits)')
+    }
+    await press('Log demo workout')
+    await expect(status).toContainText('14-day return rule sets the last report to Medium')
+    await expect(status).not.toContainText('rose to')
+    await expect(page.locator('.watch-bars')).toContainText('Health 80')
+    await expect(page.locator('.watch-slip')).toContainText('60 credits')
+  })
+}

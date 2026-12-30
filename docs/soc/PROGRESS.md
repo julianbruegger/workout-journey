@@ -13,6 +13,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Package 7 and review round 1 started 2026-12-29 22:27 UTC. Active lesson rules: none.
 - Review round 2 started 2026-12-29 23:48 UTC. Active lesson rules: none.
 - Review round 3 started 2026-12-30 00:31 UTC. Active lesson rules: none.
+- Review round 4 started 2026-12-30 01:16 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -23,7 +24,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Package 4. Completed the six-room catalog, three staged stories and unmarked export.
 - Package 5. Rendered, inspected and corrected the [sprite sheet](sprites.png) before use. Added the lift, room states, weather, 60 radio lines and 12 events.
 - Package 6. Added 12 visible upgrades, eight ranks and 20 permanent pins. Rendered, inspected and corrected the equipment sheet before use.
-- Package 7. [Round 1](REVIEWS.md#round-1) corrected all six gameplay findings and completed the independent source check. [Round 2](REVIEWS.md#round-2) corrected the skip, pay and pet feedback, improved equipment visibility and protected damaged saves.
+- Package 7. [Round 1](REVIEWS.md#round-1) corrected all six gameplay findings and completed the independent source check. [Round 2](REVIEWS.md#round-2) corrected the skip, pay and pet feedback, improved equipment visibility and protected damaged saves. [Round 3](REVIEWS.md#round-3) improved cold entry and corrected the comeback queue, price notice and lift caption.
 
 ## Next
 - Run the combined gates on the repairs, inspect both viewports, get a fresh independent review, continue polish and write the morning report.
@@ -32,6 +33,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- Round 3 polish. Build, types, scoped lint, 36 focused Node tests, all five G3 profiles and all 26 watch and import browser checks passed. Checked 2,000 returns across 14, 21, 28 and 90 days.
 - Round 3 on `1217370`. All 339 Node tests, all 196 existing browser checks, G2–G7 and the frame target passed. Both Hauenstein routes passed without changes. G8 failed at 3.100 s and 55.72 fps, which also failed G1. After overlapping game downloads with the session check, the same five-run G8 passed at 1.859 s and 58.35 fps. One of those five entries took 3.398 s. Build, types, scoped lint, six import checks, both frozen Journey checks, 18 watch and nine station browser checks passed on the repair. Inspected all 37 fresh screenshots. A fresh combined run is still required.
 - Round 2 repairs. Types, production build, scoped lint, 32 focused Node tests and all 23 Night watch browser checks passed. No skips.
 - Round 2 on `707a7bd`. G2–G8 passed, including the exact G7 pair. G8 medians 2.316 s and 57.68 fps. Beat Berta passed with no changes. G1 failed with both Hauenstein timeouts, 194 of 196 original browser checks and all 334 Node tests passed. Inspected all 37 new play screenshots.
