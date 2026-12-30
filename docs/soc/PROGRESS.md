@@ -20,6 +20,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Gym day and CVE dashboard requested during round 7, 2026-12-30 05:35 UTC. Active lesson rules: none.
 - Round 8 combined verification started 2026-12-30 06:05 UTC. Active lesson rules: none.
 - Pre-merge investigation started 2026-12-30 21:29 UTC at Julian’s request. Active lesson rules: none.
+- Container startup fix started 2026-12-30 21:54 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -36,17 +37,18 @@ Branch `night/breach-press`. Local clock UTC.
 - Added [CVE trends](../architecture.md#gym-days-and-cves) on request. Linked gym days stay local. The sample comparison uses real publication dates and fictional workouts.
 - [Round 7](REVIEWS.md#round-7) qualified at 42/45. Both P3 findings addressed. The longer phone debrief opens at the price and verdict. Daily bars share a labelled scale across weeks.
 - Pre-merge save fix. Retire other open shifts after erasure, including when a tab regains focus before receiving the storage event.
+- The combined pre-merge run passed all eight gates on `499416c`. The [earlier morning report](MORNING_REPORT.md) records the overnight cutoff. See [PR #1](https://github.com/julianbruegger/workout-journey/pull/1) for release checks.
+- Fixed runtime file permissions and confirmed the [packaged app](../runtime.md#breach-press-subpage) starts from an owner-only checkout.
 
 ## Next
-- Verify the pre-merge fix with the combined gates and GitHub checks. See [PR #1](https://github.com/julianbruegger/workout-journey/pull/1) for the result. The [morning report](MORNING_REPORT.md) records the earlier overnight cutoff.
+- None.
 
 ## Blocked
-- G1 failed in the original browser suite. Keep rule 8 in effect for the repeated failures. No separate retries, changes to Journey or relaxed checks.
-- G7. Both scenes timed out before comparison. The desktop test waited for the 3D canvas. The phone test waited for its 65 km signal. Round 7 matched exactly. Round 8 has no pixel verdict.
-- G8. The five frame rates ranged from 29.18 to 58.68 fps. The median missed 50 fps. The reason for the variation remains unproven.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- Container checks. Portainer Compose validation, runtime permission checks, the isolated health and privacy endpoints, phone and desktop play through the CVE dashboard, save and return to Journey, and recovery across two synthetic volumes all passed. Nine migrations verified.
+- Pre-merge `soc:verify` on `499416c` passed G1–G8 together. 349 Node tests, eight import and storage checks, 35 play checks, both exact Journey comparisons and 196 existing Chromium tests passed. No skips. The five-run medians were 1.299 s and 59.34 fps. The earlier browser timeouts and slow frames did not recur. Their cause remains unproven.
 - Pre-merge recheck of `90ebaea`. Both exact Journey captures and all nine station tests passed in Chromium. G8 passed at 1.355 s and 60.00 fps. The separate two-tab erasure check failed before the fix. After the fix the production build, types, strict scoped lint, 43 focused Node tests and all eight import and storage browser checks passed.
 - Round 8 on `d7e6f34`. G2–G6 passed. Production build, app and support types, lint, 349 Node tests, all five simulation profiles, six import and 35 play checks passed. Inspected the 40 fresh images. G7 timed out at both sizes. G8 failed at 2.657 s and 41.77 fps. G1 failed. The run finished at 07:08 UTC. Of 196 existing browser tests, 173 passed, 23 failed and none were skipped.
 - Round 8 G1 failures in `tests/*.spec.ts` by file and line. The original station check at `soc:237` missed the initial eight-credit balance in a second tab before testing any changes. The other eight station checks passed. Journey failures were `finish:99`, `hevy-flow:59`, `journey:21` at 1366 px, `pastRace:92`, `race:26`, `regions:153`, `replay:28,54,108`, `restDay:144`, `sharing:61,140,153,197`, `stats:68`, `terrain:41`, `tripHighlights:130,151`, `vehicleSync:54,88,121` and `workoutReplay:188`. Each missed a test or assertion deadline. The cause is unresolved.

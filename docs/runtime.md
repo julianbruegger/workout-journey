@@ -44,7 +44,9 @@ Open [the demo](http://127.0.0.1:3000/) and [the readiness endpoint](http://127.
 
 **Decisions.** The same origin lets the game reuse Journey’s Hevy session and demo workouts. The browser loads the room on demand and [keeps repairs locally](architecture.md#security-operations-simulator). Repairs stay on that browser even if a player opens the same trip elsewhere.
 
-**Verification.** A local image built from a Git export with the build host’s trusted certificates mounted for npm passed health, signed-out account, privacy, page title, redirect and JavaScript checks in both demo and synthetic Hevy configurations. On the public origin, verify that `/api/health` reports `ok`, a signed-out `/api/account` reports `enabled: true`, and Journey opens **Breach Press** with the title *Breach Press · Lift heavy. Patch often.* A successful session check alone does not verify a workout import.
+**Verification.** A local image built from a Git export with the build host’s trusted certificates mounted for npm passed health, signed-out account, privacy, page title, redirect and JavaScript checks in both demo and synthetic Hevy configurations. The [Night watch](interface.md#night-watch) image was also built from a checkout with a 0077 umask. The local build mounted the host proxy CA only for the two npm install steps. In an isolated container with Hevy disabled, health, signed-out account, privacy and two Chromium flows passed at 390 × 844 and 1440 × 900. Each flow entered Night watch from Station cases, logged a demo workout, opened the 52-week CVE comparison, reloaded and returned to Journey. All requests were local reads. Recovery passed with nine migrations across two disposable volumes.
+
+On the public origin, verify that `/api/health` reports `ok`, a signed-out `/api/account` reports `enabled: true`, and Journey opens **Breach Press** with the title *Breach Press · Lift heavy. Patch often.* A successful session check alone does not verify a workout import.
 
 ### Challenge links
 
@@ -132,7 +134,7 @@ The recovered queue must ignore a duplicate delivery, wait until the saved deadl
 
 ## Decisions
 
-- One Hono server serves the Vite build and API under the same origin. A multi-stage build keeps dev packages out of the runtime image. Node 24 runs the erasable TypeScript server files directly. The image runs as the built-in node user. Compose publishes only to loopback.
+- One Hono server serves the Vite build and API under the same origin. A multi-stage build keeps dev packages out of the runtime image. Node 24 runs the erasable TypeScript server files directly. The image runs as the built-in node user. A restrictive checkout can give Docker owner-only source files. The runtime stage keeps the code owned by root and grants the node group read and directory traversal access to the package manifest, server, shared modules and built assets. Build-time checks run as node to verify reads, a writable data directory and a non-writable server entry point. Compose publishes only to loopback.
 - Drizzle applies versioned migrations before listening. The libSQL client opens a local SQLite file in WAL mode at `data/journey.sqlite`. This keeps deployment to one container but requires a writable volume and a single host. npm installs the native package for each platform inside its own environment.
 - The first migration creates a singleton startup counter to exercise persistence without storing personal data. Logs show the counter. The public readiness response exposes only a boolean. Readiness checks database access. Verify the frontend separately in a browser.
 - A Compose secret keeps the token out of container arguments and mounts it only in the connector. The host must retain the file. Cloudflare manages routes separately so a local checkout cannot reproduce DNS settings.

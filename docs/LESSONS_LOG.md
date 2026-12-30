@@ -2,8 +2,17 @@
 
 Newest entry first. Never delete entries.
 
+## L-034 Check the packaged app as its runtime user
+- Date, commit: 2026-12-30, container startup fix
+- Trigger: The local container failed to start despite a successful build and passing tests outside Docker.
+- What went wrong: Node could not read the application manifest. The first local install also lacked the environment’s proxy CA.
+- Cause (proven or suspected): Proven. The checkout’s 0077 umask left copied files at mode 0600, owned by root in the image. The server runs as node.
+- Fix: Keep root ownership and grant the node group read and traversal permissions in the image. Mount the local proxy CA only during the test build’s npm installs.
+- Check: `Dockerfile` checks access after switching to node. The packaged app also passed phone, desktop and `scripts/rehearse-recovery.mjs` tests.
+- Seen: 1
+
 ## L-033 Retire open shifts after save erasure
-- Date, commit: 2026-12-30, pre-merge save fix
+- Date, commit: 2026-12-30, 499416c
 - Trigger: A second browser tab recreated a Night watch save after explicit erasure.
 - What went wrong: The storage event treated a missing save as a new shift. Focusing the tab persisted that shift again.
 - Cause (proven or suspected): Proven with two tabs. The deleted key was absent immediately after confirmation and returned on focus.

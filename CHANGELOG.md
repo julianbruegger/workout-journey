@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Docker image now starts from checkouts with owner-only file modes. The non-root runtime can read the packaged app and still cannot edit the server entry point. Rebuild the image to pick up the fix.
+
 - Erasing Night watch saves now returns other open shifts to Station cases so they cannot recreate a deleted profile on focus or refresh.
 
 - Night watch opens long results at the price and verdict on short phones. CVE trends now uses a labelled scale across the entire comparison period.
