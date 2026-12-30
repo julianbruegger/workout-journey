@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Night watch now brings the handover into view after demo skips, explains reduced rewards and keeps Cache’s replies beside the briefing. A new workout can end leave on a paid day. Damaged reports and ledgers stay untouched during temporary play.
+
 - Night watch now quotes a repair within budget, explains overnight damage and marks the selected response in forced colours. Corrected evidence in 17 variants and separated the blind questions from technical references.
 
 - Added `npm run soc:verify` and `npm run soc:done` for local release checks. Run `npm ci` to install the pinned linter. Night watch now caches scenery, railway cars and character poses for smoother animation.

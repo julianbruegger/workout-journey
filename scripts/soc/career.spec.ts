@@ -33,6 +33,11 @@ for(const [width,height] of [[390,844],[1440,900]]) {
     await expect(dialog.getByRole('button',{pressed:true})).toHaveCount(1)
     await expect(dialog).toContainText('50 left after purchase')
     await capture('shop',true)
+    if(width===390) {
+      const scale=await dialog.locator('.watch-shelf canvas').evaluateAll(items=>
+        items.map(el=>el.getBoundingClientRect().width/(el as HTMLCanvasElement).width))
+      expect(scale).toEqual(Array(12).fill(4))
+    }
     await button(/Midnight globe/).click()
     await expect(button(/Install ·/)).toBeDisabled()
     await button(/Mail sorter/).click()

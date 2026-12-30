@@ -11,6 +11,8 @@ export function changes(before:Watch,after:Watch):Update|undefined {
   const days=after.day-before.day
   const paid=after.ledger.slice(before.ledger.length).filter(t=>t.kind==='full'||t.kind==='reduced')
   const credits=paid.reduce((n,t)=>n+t.amount,0)
+  const reduced=paid.filter(t=>t.kind==='reduced').length
+  const reducedToday=paid.some(t=>t.kind==='reduced'&&t.day===after.day)
   const crew=after.helped-before.helped
   const fresh=after.open.filter(i=>i.id>before.serial)
   const escalated=after.open.filter(i=>before.open.some(old=>old.id===i.id&&rules.loss[old.level]<rules.loss[i.level]))
@@ -18,6 +20,10 @@ export function changes(before:Watch,after:Watch):Update|undefined {
   const text=[
     days?plural(days,'day')+' later.':'',
     paid.length?plural(paid.length,'workout')+' delivered +'+credits+' credits.':'',
+    reduced?plural(reduced,'reduced reward')+' after '+rules.fullLimit+' full rewards in '+rules.window+' days.':'',
+    reducedToday?'Full reward returns on Day '+nextFullReward(after)+'.':'',
+    before.leave&&!after.leave?'Leave ended.':'',
+    before.leave&&!after.leave&&!paid.length?'Workout received. Today’s credits already paid.':'',
     after.comebacks>before.comebacks?'Welcome back.':'',
     crew?'Crew cleared '+crew+'.':'',
     fresh.length?plural(fresh.length,'new report')+'.':'',
@@ -28,15 +34,24 @@ export function changes(before:Watch,after:Watch):Update|undefined {
   if(text) return {text,parcel:paid.length>0}
 }
 
+// A late import can append a reward for an earlier date. Sort by
+// calendar day, ignoring reduced rewards, before quoting the next slot.
+export function nextFullReward(s:Watch) {
+  const full=s.ledger.filter(t=>t.kind==='full').map(t=>t.day).sort((a,b)=>b-a)
+  const boundary=full[rules.fullLimit-1]
+  if(boundary!==undefined&&boundary+rules.window>s.day+1) return boundary+rules.window-s.started+1
+  return s.day-s.started+2
+}
+
 export const byUrgency=(a:Incident,b:Incident)=>rules.loss[b.level]-rules.loss[a.level]||a.id-b.id
 
-export function handover(session:Session,queue:Incident[],update?:Update) {
+export function handover(session:Session,queue:Incident[],update?:Update,quiet='') {
   const s=session.watch
   if(s.leave) return 'On leave. The room will wait. A workout brings you back.'
   const cash=balance(s)
   const lead=queue.find(i=>cost(i)<=cash)??queue.toSorted((a,b)=>cost(a)-cost(b))[0]
   const timeline=update?.text?update.text+' ':''
-  if(!lead) return timeline+'All clear. '+cash+' credits left. Cache wants his share.'
+  if(!lead) return (timeline+'All clear. '+cash+' credits left. '+quiet).trim()
   const major=queue.find(i=>i.level==='Major')
   const alert=major?'Major alert at '+major.room+'. ':''
   const hook=!timeline&&!alert?report(session,lead).brief.summary+' ':''

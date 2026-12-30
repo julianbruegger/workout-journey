@@ -13,3 +13,12 @@ test('radio story has three voices, sixty distinct lines, twelve events and a te
   for(let day=10;day<135;day++) for(let offset=1;offset<=10;offset++)
     assert.notEqual(radio(day-offset).line,radio(day).line)
 })
+
+test('Pip varies both pet replies and quiet desk remarks for ten visits',()=>{
+  for(const field of ['cache','quiet'] as const) {
+    for(let visit=10;visit<135;visit++) {
+      assert.ok(radio(visit)[field])
+      for(let gap=1;gap<=10;gap++) assert.notEqual(radio(visit-gap)[field],radio(visit)[field])
+    }
+  }
+})

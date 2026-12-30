@@ -66,8 +66,37 @@ const props:Record<number,string>={
   2:'mouse',6:'plane',12:'duck',16:'cake',21:'sock',26:'cactus',
   28:'bell',33:'fish',39:'star',45:'trophy',50:'book',54:'spill',
 }
+const cacheReplies=[
+  'That’s Cache. He handles mouse incidents.',
+  'He’s on the keyboard. The report now has a title.',
+  'One ear moved. That counts as approval.',
+  'He found the warmest cable. Again.',
+  'The purr is local. No need to check the fans.',
+  'The printer has agreed to share its box.',
+  'Cache has requested a smaller door in the big door.',
+  'He keeps a spare nap under the desk.',
+  'Those paw prints are his signature.',
+  'I counted four paws. The fifth was my glove.',
+  'He can hear a tin open three floors down.',
+  'That tail means we can stay.',
+]
+const quietLines=[
+  'Cache wants his share.',
+  'I can hear the station clock again.',
+  'The coffee is still hot. A first.',
+  'The night train just waved.',
+  'Saving a seat for the morning crew.',
+  'The kettle gets the next shift.',
+  'I found my pencil. Behind my ear.',
+  'Cache is checking the heating.',
+  'We can see the moon from here.',
+  'Someone left us a biscuit.',
+  'My tea has reached drinking temperature.',
+  'I’m giving the chair a spin.',
+]
 const voices=['Liv · Dispatch','Bo · Repairs','Ida · Kitchen']
 export function radio(visit:number) {
   const index=visit%(exchanges.length*3)
-  return {speaker:voices[index%3],line:exchanges[Math.floor(index/3)][index%3],prop:props[index]}
+  return {speaker:voices[index%3],line:exchanges[Math.floor(index/3)][index%3],prop:props[index],
+    cache:cacheReplies[visit%cacheReplies.length],quiet:quietLines[visit%quietLines.length]}
 }

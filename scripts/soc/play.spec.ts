@@ -151,4 +151,55 @@ test('the demo warns about a day advancing and separates training rewards from o
   await expect(page.getByRole('status')).toContainText('1 day later. 1 workout delivered +140 credits. Health −1 from open reports.')
   await expect(page.locator('.watch-log')).toContainText('2 workouts seen')
   await expect(page.locator('#watch-desk')).toContainText('Day 2')
+  for(let n=3;n<=5;n++) await log.click()
+  await expect(page.getByRole('status')).toContainText('1 workout delivered +40 credits.')
+  await expect(page.getByRole('status')).toContainText('1 reduced reward after 4 full rewards in 7 days')
+  await expect(page.locator('.watch-log')).toContainText('Reduced rewards don’t extend the limit')
+  await expect(page.locator('.watch-bars')).toContainText('800 credits')
+})
+
+for(const [width,height] of [[390,844],[320,568]]) {
+  test('phone skip shows the new handover, day and health at '+width,async({page})=>{
+    await page.setViewportSize({width,height})
+    await page.goto('/soc#watch')
+    const note=page.getByRole('status')
+    const heading=page.locator('#watch-desk')
+    const bars=page.locator('.watch-bars')
+    await expect(heading).toContainText('Day 1')
+    await page.evaluate(()=>document.fonts.ready)
+    let day=1
+    for(const days of [1,1,7,7,7]) {
+      await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
+      await page.getByRole('button',{name:days===1?'Skip a day':'Skip a week'}).click()
+      day+=days
+      await expect(heading).toContainText('Day '+day)
+      await expect(note).toContainText(days===1?'1 day later':'7 days later')
+      await expect(note).toBeInViewport({ratio:1})
+      await expect(bars).toBeInViewport({ratio:1})
+      await expect(heading).toBeInViewport({ratio:1})
+      await expect(page.locator('.bp-dialogue')).toBeFocused()
+    }
+    await expect(page.locator('.watch-slip')).toHaveCount(5)
+    await expect(bars).toContainText('Health 20')
+  })
+}
+
+test('petting Cache keeps the delivery visible and varies the reply on the next visit',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/soc#watch')
+  await page.getByRole('button',{name:'Log demo workout'}).click()
+  const note=page.getByRole('status')
+  const pet=page.getByRole('button',{name:'Pet Cache'})
+  await expect(note).toContainText('+140 credits')
+  const original=await note.innerText()
+  await pet.click()
+  await expect(note).toContainText(original)
+  await expect(note).toContainText('mouse incidents')
+  await expect(page.locator('.watch-cat-reply')).toBeInViewport({ratio:1})
+  await pet.click()
+  await expect(note).toHaveText(original)
+  await page.reload()
+  await pet.click()
+  await expect(page.locator('.watch-cat-reply')).toBeVisible()
+  await expect(note).not.toContainText('mouse incidents')
 })

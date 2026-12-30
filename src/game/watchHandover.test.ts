@@ -52,7 +52,25 @@ test('deliveries total only new deposits and explain the day count',()=>{
   const history=Array.from({length:5},(_,n)=>({key:String(n),day:s.day+n,volume:0}))
   advance(s,s.day+4,history)
   assert.match(changes(before,s)!.text,/4 days later. 5 workouts delivered \+600 credits/)
+  assert.match(changes(before,s)!.text,/1 reduced reward after 4 full rewards in 7 days/)
   const current=structuredClone(s)
   advance(s,s.day,history)
   assert.equal(changes(current,s),undefined)
+})
+
+test('the next full reward follows the oldest of the last four full payments',()=>{
+  const s=fresh(Date.now(),null,0).watch
+  for(let offset=0;offset<=7;offset++) {
+    const day=s.started+offset
+    const before=structuredClone(s)
+    advance(s,day,[{key:String(offset),day,volume:0}])
+    const message=changes(before,s)!.text
+    if(offset>=4&&offset<=6) {
+      assert.match(message,/delivered \+40 credits/)
+      assert.match(message,/Full reward returns on Day 8/)
+    } else {
+      assert.match(message,/delivered \+140 credits/)
+      assert.doesNotMatch(message,/reduced reward|Full reward returns/)
+    }
+  }
 })

@@ -114,3 +114,27 @@ test('explicit erasure is confined to Night watch and cancellation is safe',asyn
   expect(saved['narvik.soc.v1']).toBe('[1048]')
   expect(Object.keys(saved).filter(k=>k.startsWith('narvik.watch.')||k==='narvik.soc.mode')).toEqual([])
 })
+
+test('a damaged pending report is preserved, including after a calendar change',async({page})=>{
+  const errors:string[]=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  const now=Date.parse('2026-05-20T09:00:00Z')
+  await page.clock.setFixedTime(now)
+  await page.goto('/soc#watch')
+  await page.getByRole('button',{name:'Log demo workout'}).click()
+  await expect(page.locator('.watch-bars')).toContainText('340 credits')
+  const damaged=await page.evaluate(()=>{
+    const data=JSON.parse(localStorage.getItem('narvik.watch.v1.demo')!)
+    data.watch.pending.push(null)
+    const raw=JSON.stringify(data)
+    localStorage.setItem('narvik.watch.v1.demo',raw)
+    return raw
+  })
+  await page.clock.setFixedTime(now+86400000)
+  await page.reload()
+  await expect(page.getByRole('alert')).toContainText('untouched')
+  await page.getByRole('button',{name:'Skip a week'}).click()
+  await expect(page.locator('#watch-desk')).toContainText('Day 8')
+  expect(await page.evaluate(()=>localStorage.getItem('narvik.watch.v1.demo'))).toBe(damaged)
+  expect(errors).toEqual([])
+})

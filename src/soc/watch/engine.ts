@@ -181,6 +181,9 @@ export function advance(s:Watch,through:number,history:readonly Lift[]=[]) {
     s.seen['w:'+key]=true
     if(day<s.started) continue
     tick(day)
+    // A distinct workout can end leave even when today's reward has
+    // already been paid. Replayed IDs were filtered before advancing time.
+    if(day===s.day) s.leave=false
     const rewards=s.ledger.filter(t=>t.kind==='full'||t.kind==='reduced')
     if(rewards.some(t=>t.day===day)) continue
     // A late import must respect already paid days on either side, without

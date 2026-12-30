@@ -1,5 +1,5 @@
 import {readActions} from '../../game/soc.ts'
-import {advance,civilDay,startWatch,type Lift} from './engine.ts'
+import {advance,civilDay,startWatch,type Lift,type Watch} from './engine.ts'
 import {assign,briefs,catalog,majors,type Session} from './briefs.ts'
 import {prices,rooms,rules} from './rules.ts'
 
@@ -17,30 +17,70 @@ export function fresh(now:number,prior:string|null,demoStart:number):Save {
   return save
 }
 
+const count=(n:number)=>Number.isSafeInteger(n)&&n>=0
+const record=(value:unknown)=>!!value&&typeof value==='object'&&!Array.isArray(value)
+const dayInSave=(s:Watch,day:number)=>count(day)&&day>=s.started&&day<=s.day
+
+function validLedger(s:Watch) {
+  if(!Array.isArray(s.ledger)||s.ledger[0]?.kind!=='connection') return false
+  const paid=new Set<number>()
+  const owned=new Set<number>()
+  let sum=0
+  for(const [index,{kind,amount,day,room,ref}] of s.ledger.entries()) {
+    if(!dayInSave(s,day)||!Number.isSafeInteger(amount*2)||typeof amount!=='number') return false
+    switch(kind) {
+      case 'connection':
+        if(index!==0||day!==s.started||amount!==rules.connection) return false
+        break
+      case 'full':
+      case 'reduced':
+        if(paid.has(day)) return false
+        if(kind==='reduced'?amount!==rules.reduced:
+          !Number.isInteger(amount)||amount<rules.workout||amount>rules.workout+rules.maxBonus) return false
+        paid.add(day)
+        break
+      case 'equipment':
+        if(ref===undefined||!s.equipment.includes(ref)||owned.has(ref)||amount!==-prices[ref]) return false
+        owned.add(ref)
+        break
+      case 'wrong':
+      case 'acceptable':
+      case 'best':
+        if(!room||!rooms.includes(room)||!ref||!count(ref)||ref>s.serial||amount>=0) return false
+        break
+      default: return false
+    }
+    sum+=amount
+    if(sum<0) return false
+  }
+  return owned.size===s.equipment.length
+}
+
 export function parseSave(raw:string):Save|undefined {
   try {
     const save:Save=JSON.parse(raw)
     const s=save.watch
-    if(save.version!==1 || !Number.isSafeInteger(save.connectedAt) || !Number.isSafeInteger(save.demoStart)
-      || !Number.isSafeInteger(save.trainingCases) || !save.cases || !save.counts || !s.seen
-      || ![s.day,s.started,s.seed,s.serial,s.duty,s.health,s.nextRoutine,s.nextMajor,s.fixes,s.majors,
-        s.best,s.helped,s.comebacks].every(n=>Number.isSafeInteger(n)&&n>=0)
-      || s.started>s.day || s.day>1e6 || s.health<rules.minHealth || s.health>rules.maxHealth
-      || typeof s.leave!=='boolean' || !Array.isArray(s.pending) || !Array.isArray(s.open)
-      || s.open.length>rules.maxOpen || new Set(s.open.map(i=>i.id)).size!==s.open.length
-      || !Array.isArray(s.equipment) || new Set(s.equipment).size!==s.equipment.length
-      || s.equipment.some(n=>!Number.isInteger(n)||!prices[n])) return
+    if(save.version!==1||!record(save.cases)||!record(save.counts)||!record(s.seen)
+      || ![save.connectedAt,save.demoStart,save.trainingCases,s.day,s.started,s.seed,s.serial,s.duty,
+        s.health,s.nextRoutine,s.nextMajor,s.fixes,s.majors,s.best,s.helped,s.comebacks].every(count)
+      || s.started>s.day||s.day>1e6||s.duty>s.day-s.started||s.health<rules.minHealth||s.health>rules.maxHealth
+      || s.seed>0xffffffff||typeof s.leave!=='boolean'||(s.restored!==undefined&&typeof s.restored!=='boolean')
+      || ![s.lastWorkout,s.lastHelp].every(day=>day===null||dayInSave(s,day))
+      || !Object.values(save.counts).every(count)
+      || Object.entries(s.seen).some(([key,value])=>!key.startsWith('w:')||value!==true)
+      || !Array.isArray(s.pending)||s.pending.some(job=>!count(job.due)||!rooms.includes(job.room)
+        || !['spread','follow-up'].includes(job.cause))
+      || !Array.isArray(s.open)||s.open.length>rules.maxOpen||new Set(s.open.map(i=>i.id)).size!==s.open.length
+      || !Array.isArray(s.equipment)||new Set(s.equipment).size!==s.equipment.length
+      || s.equipment.some(n=>!Number.isInteger(n)||!prices[n])||!validLedger(s)) return
     for(const i of s.open) {
       const a=save.cases[i.id]
-      if(!rooms.includes(i.room)||!rooms.includes(i.target)|| !Object.hasOwn(rules.price,i.level)
-        || ![0,1].includes(a.variant)||!catalog.some(b=>b.id===a.brief)) return
-    }
-    if(!Array.isArray(s.ledger)||s.ledger[0]?.kind!=='connection'||s.ledger[0].amount!==rules.connection) return
-    let sum=0
-    for(const item of s.ledger) {
-      if(!Number.isFinite(item.amount)||!Number.isSafeInteger(item.day)||typeof item.kind!=='string') return
-      sum+=item.amount
-      if(sum<0) return
+      if(![i.id,i.stage,i.opened,i.since,i.attempts].every(count)||!i.id||i.id>s.serial
+        || i.stage<1||i.stage>(i.level==='Major'?rules.majorStages:1)
+        || i.opened>i.since||i.since>s.duty||typeof i.spread!=='boolean'
+        || !rooms.includes(i.room)||!rooms.includes(i.target)||typeof i.level!=='string'
+        || !Object.hasOwn(rules.price,i.level)||!a||![0,1].includes(a.variant)
+        || (a.unread!==undefined&&typeof a.unread!=='boolean')||!catalog.some(b=>b.id===a.brief)) return
     }
     return save
   } catch {return}

@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react'
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {Building,Studio} from './World.tsx'
 import {radio} from './radio.ts'
 import {rooms,rules,type Room} from './rules.ts'
@@ -82,17 +82,19 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
   }
   const screen=useRef<HTMLDivElement>(null)
   const desk=useRef<HTMLHeadingElement>(null)
+  const briefing=useRef<HTMLDivElement>(null)
+  const skipped=useRef(false)
   const mounted=useRef(false)
   const {watch:s}=session
   const incident=s.open.find(i=>i.id===active)
   // A second tab can progress a major without changing its incident ID.
   // Never carry a selected response or a receipt into that different stage.
   useEffect(()=>{
+    if(delivery) setPet(false)
     if(!delivery?.external) return
     inspect(undefined)
     show(undefined)
     move(undefined)
-    setPet(false)
     confirmErase(false)
   },[delivery])
   useEffect(()=>{
@@ -121,6 +123,14 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     target?.focus({preventScroll:true})
     target?.scrollIntoView({block:'nearest'})
   },[active,receipt])
+  // A skip can add several slips above the button. Return to Pip after
+  // the new layout settles, without moving focus for passive clock updates.
+  useLayoutEffect(()=>{
+    if(!skipped.current) return
+    skipped.current=false
+    briefing.current?.focus({preventScroll:true})
+    briefing.current?.scrollIntoView({block:'start'})
+  },[s.day])
   function investigate(id:number) {
     const copy=structuredClone(session)
     reveal(copy,id)
@@ -175,6 +185,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     if(!set(copy)) return
     inspect(undefined)
     show(undefined)
+    skipped.current=true
     received(changes(s,copy.watch))
   }
   function nextCase() {
@@ -194,7 +205,12 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
     </header>
     <main>
       <Studio scene={scene} pet={()=>setPet(!pet)}/>
-      <div className="bp-dialogue"><b><Pixel name="phone"/>Pip</b><span role="status">{pet?'That’s Cache. He handles mouse incidents.':handover(session,queue,delivery)}</span></div>
+      <div className="bp-dialogue" tabIndex={-1} ref={briefing}>
+        <b><Pixel name="phone"/>Pip</b>
+        <span role="status">{handover(session,queue,delivery,broadcast.quiet)}
+          {pet&&<span className="watch-cat-reply">{broadcast.cache}</span>}
+        </span>
+      </div>
       {warning}
       {storageWarning&&<p className="soc-warning" role="alert">{storageWarning}</p>}
       <div className="watch-bars">
@@ -226,7 +242,8 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
           <details className="watch-log">
             <summary>Shift log · {s.fixes} resolved</summary>
             <p>{session.trainingCases} station repairs carried over · {sessions} {sessions===1?'workout':'workouts'} seen</p>
-            <p>Only new workouts earn credits. One per day, with the last eight weeks as your reference.</p>
+            <p>Only new workouts earn credits, once a day. Full reward · {rules.workout} plus 0–{rules.maxBonus} against your own eight-week median.</p>
+            <p>After {rules.fullLimit} full rewards in {rules.window} days, another workout pays {rules.reduced} credits. Reduced rewards don’t extend the limit.</p>
             <ol>{s.ledger.toReversed().map((item,index)=><li key={index}>
               <span>Day {item.day-s.started+1} · {item.kind} {item.room}</span>
               <strong>{item.amount>0?'+':''}{item.amount}</strong>

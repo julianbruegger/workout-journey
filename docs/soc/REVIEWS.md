@@ -25,3 +25,13 @@ The independent checker sees the ungraded export without access to the source ca
 Return was weakest. Replaced the count with a currently affordable repair or a shortfall. Added report prices, advance notice of demo time changes and the reason for lost health. Marked selected answers in forced colours, brought the action into view on a phone and fixed the single-workout wording. The next round needs a new reviewer.
 
 Opened all 37 game screenshots from the verification run on `0c24952`, including both sizes of the equipment shelf, career wall, return states and investigation, plus all nine major story stages. The 30-day desk offered five High repairs as affordable when only one fit the balance. The first [blind check](reviews/content-01.md) matched the key on 66 of 66 choices before the source audit. The checker then flagged 17 variants. Updated the evidence, explanations and variant-specific mappings for all ten findings. The [fresh check](reviews/content-02.md) used separate ungraded questions and technical claims. All 66 choices matched again. All 66 source verdicts passed, including 330 statements and 13 technique labels.
+
+### Round 2
+
+[Review 02](reviews/02.md) played `707a7bd` at three viewport sizes. The total was **40/45**, mean **4.44**. Two P2s and one P3. Both the reviewer and the integrating agent inspected all 37 new screenshots.
+
+| Return | Decisions | Learning | World | Pixel art | Progress | Fairness | Humour | Mobile |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 4 |
+
+Fixed the missing phone feedback after skipping and explained the reduced workout credit at payment. The screen now names the day when a full reward returns. Pip keeps the briefing when the player pets Cache. Added a rotation for quiet shifts and pet replies. Increased shelf icons from 3× to 4× on phones. All five tied low scores informed these changes. This review does not count toward sign-off.

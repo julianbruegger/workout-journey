@@ -2,8 +2,44 @@
 
 Newest entry first. Never delete entries.
 
+## L-021 Explain the rolling workout limit at payment
+- Date, commit: 2026-12-30, round 2 repairs
+- Trigger: P2 R02-F2
+- What went wrong: A drop from 140 to 40 credits could look like a penalty for training with lighter weights.
+- Cause (proven or suspected): Proven. The message contained only the amount, and the log mentioned only the daily limit.
+- Fix: State the four full rewards in seven days and the day when another full reward becomes available. Explain reduced rewards in the log.
+- Check: `src/game/watchHandover.test.ts` follows the first eight deposits. `scripts/soc/play.spec.ts` verifies the fifth payment and explanation.
+- Seen: 1
+
+## L-020 Separate leave from workout payments
+- Date, commit: 2026-12-30, round 2 repairs
+- Trigger: A second distinct workout on a paid day left the room paused.
+- What went wrong: A player returning on the same day saw no change after a new workout.
+- Cause (proven or suspected): Proven. The daily payment guard ran before the leave check.
+- Fix: End leave for an unseen current workout before checking the daily credit limit. Edits and reimports still have no effect.
+- Check: `src/game/watchSave.test.ts` verifies the room, ledger, clock and repeat import.
+- Seen: 1
+
+## L-019 Validate nested state before advancing the calendar
+- Date, commit: 2026-12-30, round 2 repairs
+- Trigger: A damaged queue and an invalid major stage passed save validation but threw during sync.
+- What went wrong: A calendar change could leave the player with a blank page.
+- Cause (proven or suspected): Proven. Validation checked the container but trusted its elements. An array in place of the workout record could also drop matching keys on the next save.
+- Fix: Check the queue, stage, reference tables and ledger before use. Keep the original save unchanged on failure.
+- Check: `src/game/watchSave.test.ts` checks invalid and valid round trips. `scripts/soc/import.spec.ts` exercises temporary play after a day changes.
+- Seen: 1
+
+## L-018 Record the route test deadline separately from pixel comparisons
+- Date, commit: 2026-12-30, 707a7bd
+- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time.
+- What went wrong: The browser did not finish both routes and a trip log visit within the deadline. The same checks passed in round 1 with the same headless shell.
+- Cause (proven or suspected): Suspected slow rendering. The desktop timeout occurred after finding the Trip log button. The separate frozen comparisons both passed.
+- Fix: Unresolved. Stop individual retries under rule 8 and keep the original deadlines and Journey intact.
+- Check: `tests/journey.spec.ts` runs both widths in every combined verification.
+- Seen: 1
+
 ## L-017 Keep a control’s description outside its label
-- Date, commit: 2026-12-29, round 1 repairs
+- Date, commit: 2026-12-29, 707a7bd
 - Trigger: Both evidence views failed their previously green accessibility scan after adding the next-day warning.
 - What went wrong: The button’s visible text included the warning while its programmatic name omitted it.
 - Cause (proven or suspected): Proven. The fixed aria-label overrode the extra visible child text.
@@ -11,17 +47,17 @@ Newest entry first. Never delete entries.
 - Check: `scripts/soc/watch.spec.ts` runs Axe at both sizes and `scripts/soc/play.spec.ts` checks the actual description.
 - Seen: 1
 
-## L-016 Keep the selected response and confirmation visible
-- Date, commit: 2026-12-29, round 1 repairs
-- Trigger: P2 R01-F4 and R01-F5
-- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label.
-- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge.
-- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text.
-- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen.
-- Seen: 1
+## L-016 Keep action feedback within the phone viewport
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 2 repairs
+- Trigger: P2 R01-F4, R01-F5 and R02-F1
+- What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport.
+- Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls.
+- Fix: Show a persistent check mark. On selection, bring the confirmation into view when it fits together with the selected text. A deliberate skip moves focus to the new briefing.
+- Check: `scripts/soc/watch.spec.ts` checks forced colours after Tab and all four touch selections on a 390 × 844 screen. `scripts/soc/play.spec.ts` checks five successive skips at 390 × 844 and 320 × 568.
+- Seen: 2
 
 ## L-015 Explain advancing the demo clock before spending a day
-- Date, commit: 2026-12-29, round 1 repairs
+- Date, commit: 2026-12-29, 707a7bd
 - Trigger: P2 R01-F3 and the related wording in R01-F6
 - What went wrong: The second workout advanced time silently. A day's incident damage looked like a penalty for lifting.
 - Cause (proven or suspected): Proven. The demo reported only the deposit and report count.
@@ -30,7 +66,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-014 Recalculate spending advice after every purchase
-- Date, commit: 2026-12-29, round 1 repairs
+- Date, commit: 2026-12-29, 707a7bd
 - Trigger: P1 R01-F1 and P2 R01-F2
 - What went wrong: Pip offered a repair at zero balance and implied that all five expensive repairs could be funded at once.
 - Cause (proven or suspected): Proven. The saved announcement included a stale count of individually affordable reports. Priority ignored credit availability.
@@ -39,7 +75,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-013 Match defensive claims to the evidence actually shown
-- Date, commit: 2026-12-29, first content corrections
+- Date, commit: 2026-12-29, 707a7bd
 - Trigger: P2 C01-F2, C01-F3, C01-F4, C01-F5, C01-F8 and C01-F9. Related details C01-F6, C01-F7 and C01-F10.
 - What went wrong: Several debriefs implied capabilities, counts, enforcement or causal links beyond the supplied facts.
 - Cause (proven or suspected): Proven. The first source audit found gaps even though all blind decisions matched the key.
@@ -48,7 +84,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-012 Scope technique references to each variant
-- Date, commit: 2026-12-29, first content corrections
+- Date, commit: 2026-12-29, 707a7bd
 - Trigger: P2 C01-F1 and a new check that detected a verified notice missing its benign marker.
 - What went wrong: A shared topic-level reference could either omit a technique or assign it to a verified benign event.
 - Cause (proven or suspected): Proven. The original structure had a single mapping for two different sets of evidence.
@@ -57,7 +93,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-011 Verify sources before declaring the content ready
-- Date, commit: 2026-12-29, first independent review
+- Date, commit: 2026-12-29, 707a7bd
 - Trigger: Direct requests for official technique and certificate pages were denied. Three suggested mobile-device documentation paths and a later optional mail reference returned 404.
 - What went wrong: A known publication or product name was insufficient to establish the specific technical claims.
 - Cause (proven or suspected): Proven HTTP 403 and 404 responses. The hosts' reasons for denying access are unknown.
@@ -70,7 +106,7 @@ Newest entry first. Never delete entries.
 - Trigger: G1 missed the same 3D deadline on three attempts.
 - What went wrong: Beat Berta still displayed the illustrated view when its graphics-loss test required 3D.
 - Cause (proven or suspected): Suspected software-rendering latency. The alternate shell supported WebGL 2 but still missed the deadline with one worker.
-- Fix: Unresolved. Record the blocker and leave the Journey implementation and assertion intact.
+- Fix: Retain the original assertion and isolate the run to one worker. Beat Berta passed in round 2 without a code change. The deadline remains sensitive to rendering time.
 - Check: `tests/berta.spec.ts` still runs in every `soc:verify`.
 - Seen: 1
 
