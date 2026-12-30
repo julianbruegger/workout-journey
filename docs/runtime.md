@@ -143,6 +143,8 @@ The recovered queue must ignore a duplicate delivery, wait until the saved deadl
 
 ## Verification
 
+The [application workflow](../.github/workflows/application.yml) runs the browser suite with two workers against the Compose app. [Playwright](../playwright.config.ts) adds GitHub annotations alongside the progress log on Actions so a failed assertion can be inspected without downloading the logs. The separate Night watch suite keeps its own configuration. Both reporter settings listed the same 196 tests in 44 files. A synthetic failure outside the repository emitted a file and line annotation and exited unsuccessfully.
+
 Compose selected only the app by default and both services with the profile. The connector rejected a dummy token and registered four connections with a valid token. Docker DNS resolved the app. The [public demo](https://workout.jubr.app/) served the app through Cloudflare and its health endpoint returned HTTP 200 with caching disabled.
 
 The local Node server returned HTTP 200 with `{"ok":true}`. The runtime test observed startup counts 1 and 2 across fresh Node processes. Type checking and `docker compose config --quiet` passed. See [project status](status.md) for the integrated Docker and browser checks. Off-host recovery remains untested.

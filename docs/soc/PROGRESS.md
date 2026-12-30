@@ -21,6 +21,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Round 8 combined verification started 2026-12-30 06:05 UTC. Active lesson rules: none.
 - Pre-merge investigation started 2026-12-30 21:29 UTC at Julian’s request. Active lesson rules: none.
 - Container startup fix started 2026-12-30 21:54 UTC. Active lesson rules: none.
+- GitHub browser diagnostics started 2026-12-30 22:10 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -47,6 +48,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- GitHub’s browser step failed on `2a2858f` after the image started. Added [check annotations](../runtime.md#verification). Type checking, lint, discovery of the same 196 tests and a synthetic reporter probe passed. See [PR #1](https://github.com/julianbruegger/workout-journey/pull/1) for the latest hosted result.
 - Container checks. Portainer Compose validation, runtime permission checks, the isolated health and privacy endpoints, phone and desktop play through the CVE dashboard, save and return to Journey, and recovery across two synthetic volumes all passed. Nine migrations verified.
 - Pre-merge `soc:verify` on `499416c` passed G1–G8 together. 349 Node tests, eight import and storage checks, 35 play checks, both exact Journey comparisons and 196 existing Chromium tests passed. No skips. The five-run medians were 1.299 s and 59.34 fps. The earlier browser timeouts and slow frames did not recur. Their cause remains unproven.
 - Pre-merge recheck of `90ebaea`. Both exact Journey captures and all nine station tests passed in Chromium. G8 passed at 1.355 s and 60.00 fps. The separate two-tab erasure check failed before the fix. After the fix the production build, types, strict scoped lint, 43 focused Node tests and all eight import and storage browser checks passed.

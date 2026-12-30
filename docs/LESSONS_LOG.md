@@ -2,6 +2,15 @@
 
 Newest entry first. Never delete entries.
 
+## L-035 Keep browser failures visible on the check
+- Date, commit: 2026-12-30, Playwright reporting
+- Trigger: GitHub’s application check failed and the cloud environment denied downloads of the job logs.
+- What went wrong: The check showed only an exit code for the browser step.
+- Cause (proven or suspected): Proven. The progress reporter writes assertions to the log without attaching them to the check. The download returned HTTP 403.
+- Fix: Enable Playwright’s GitHub reporter alongside the progress log in Actions.
+- Check: `playwright.config.ts` in the application workflow. A synthetic failure emitted its test name, location and assertion.
+- Seen: 1
+
 ## L-034 Check the packaged app as its runtime user
 - Date, commit: 2026-12-30, container startup fix
 - Trigger: The local container failed to start despite a successful build and passing tests outside Docker.
