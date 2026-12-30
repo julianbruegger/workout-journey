@@ -6,7 +6,7 @@
     "target": "Network Core",
     "title": "Silent Signal · Blind spots",
     "severity": "Major",
-    "summary": "Station screens have stopped reporting to the control room.",
+    "summary": "The control room spots a gap in the station display reports.",
     "technique": null,
     "variants": [
       {

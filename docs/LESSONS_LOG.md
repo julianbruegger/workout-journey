@@ -2,14 +2,32 @@
 
 Newest entry first. Never delete entries.
 
+## L-029 Keep evidence counters on the monitor
+- Date, commit: 2026-12-30, round 6 polish
+- Trigger: P3 R06-F1. The first two-column layout still put the log amount below its label.
+- What went wrong: A debit wrapped left while a credit remained on the right. The first layout change pushed both amounts into the wrong column.
+- Cause (proven or suspected): Proven. The evidence counter added a generated first child to every log entry. The browser reported a third grid item and a 29.7 px offset between the debit and its description.
+- Fix: Scope the evidence counter to the investigation. Reserve a separate amount column and let only descriptions wrap.
+- Check: `scripts/soc/play.spec.ts` checks four widths, including the narrowest two-column desk.
+- Seen: 1
+
+## L-028 Check the selected terrain and synced distance independently
+- Date, commit: 2026-12-30, 3654ed0
+- Trigger: The terrain selection and linked film checks timed out in the sixth combined run.
+- What went wrong: The selected map obstacle and the new 170 km distance each missed a five-second deadline.
+- Cause (proven or suspected): Suspected browser timing. The terrain passed separately. The linked film missed the distance again in both smaller test groups.
+- Fix: Keep Journey untouched and retain the deadlines. Mark linked highlights blocked after three failures.
+- Check: `tests/terrain.spec.ts` and `tests/tripHighlights.spec.ts` stay in the full browser suite.
+- Seen: 1
+
 ## L-027 Measure a whole tour under the available CPU quota
-- Date, commit: 2026-12-30, 114b748
-- Trigger: The 90-second tour check timed out in round 5.
+- Date, commit: 2026-12-30, 114b748, 3654ed0
+- Trigger: The 90-second tour check timed out in round 5. The full tour timed out with four CPUs in round 6.
 - What went wrong: A single worker still missed the existing deadline for visiting all landscapes.
 - Cause (proven or suspected): Suspected software rendering contention. The host exposes five CPUs but grants four CPUs of time per period.
-- Fix: The same test with four CPUs passed in isolation. Keep the original deadline and report the combined run separately.
+- Fix: The same test with four CPUs passed in isolation. Keep the original deadline and report the combined run separately. Restore the default CPU set after slower overall execution.
 - Check: `tests/replay.spec.ts` still runs as part of G1.
-- Seen: 1
+- Seen: 2
 
 ## L-026 Check the broadcast index before asserting dialogue
 - Date, commit: 2026-12-30, 114b748
@@ -21,13 +39,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-025 Distinguish a late account assertion from an account failure
-- Date, commit: 2026-12-30, 53f146f, 114b748
-- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs. It hit the same deadline during the second tab interaction in round 5.
+- Date, commit: 2026-12-30, 53f146f, 114b748, 3654ed0
+- Trigger: The G1 mock HTTPS journey exceeded 60 seconds in round 4 after three passing runs. It hit the same deadline during the second tab interaction in round 5. The sign-out check hit the limit again in round 6.
 - What went wrong: The deadline expired while checking the alert count during sign-out. The test had no time to observe the value.
 - Cause (proven or suspected): Suspected slow browser execution. The unchanged test passed alone in 41.9 seconds.
 - Fix: Retain the deadline and synthetic provider. Keep the combined run failed until every test passes together. Stop individual retries under rule 8.
 - Check: `tests/hevy-flow.spec.ts` remains in the full browser group.
-- Seen: 2
+- Seen: 3
 
 ## L-024 Distinguish survivors from new arrivals in queue tests
 - Date, commit: 2026-12-30, 53f146f
@@ -84,13 +102,13 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-018 Record the route test deadline separately from pixel comparisons
-- Date, commit: 2026-12-30, 707a7bd, 53f146f, 114b748
-- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time. The 1366 px route timed out again in round 4. It also timed out in round 5.
+- Date, commit: 2026-12-30, 707a7bd, 53f146f, 114b748, 3654ed0
+- Trigger: Both original Hauenstein route tests hit the 30-second limit for a third time. The 1366 px route timed out again in round 4. It also timed out in round 5. The same 1366 px route missed the deadline in round 6.
 - What went wrong: The browser did not finish both routes and a trip log visit within the deadline. The same checks passed in round 1 with the same headless shell.
 - Cause (proven or suspected): Suspected slow rendering. The desktop timeout occurred after finding the Trip log button. The separate frozen comparisons both passed.
 - Fix: Stopped individual retries under rule 8. Both passed in round 3 without changes. Keep the original deadlines and Journey intact. The timeouts may recur. Keep recording combined results without modifying the Journey.
 - Check: `tests/journey.spec.ts` runs both widths in every combined verification.
-- Seen: 3
+- Seen: 4
 
 ## L-017 Keep a control’s description outside its label
 - Date, commit: 2026-12-29, 707a7bd
@@ -102,7 +120,7 @@ Newest entry first. Never delete entries.
 - Seen: 1
 
 ## L-016 Keep action feedback in the viewport
-- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, round 5 polish
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, 1217370, 53f146f, 114b748, 3654ed0
 - Trigger: P2 R01-F4, R01-F5 and R02-F1, P3 R03-F3, P2 R04-F1, P3 R05-F1 and R05-F2
 - What went wrong: Forced colours hid the selection after Tab. The phone viewport ended just before the action label. After a time skip the changed day and health could both be above the viewport. A quiet floor’s caption was below both viewports. Logging a workout from a report could hide the entire payment message. A short phone clipped purchase terms, and focus skipped over the reason another tab closed a report.
 - Cause (proven or suspected): Proven. Selection used only colour, and focusing the report positioned the submit action beyond the bottom edge. Skips retained the scroll position beside the bottom controls. Changing floors moved the lift alone. The briefing moved into view only after skips. Three shelf rows left no space for the warning. Tab invalidation focused the returning list.
@@ -129,13 +147,13 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-013 Match defensive claims to the evidence actually shown
-- Date, commit: 2026-12-29, 707a7bd
-- Trigger: P2 C01-F2, C01-F3, C01-F4, C01-F5, C01-F8 and C01-F9. Related details C01-F6, C01-F7 and C01-F10.
-- What went wrong: Several debriefs implied capabilities, counts, enforcement or causal links beyond the supplied facts.
-- Cause (proven or suspected): Proven. The first source audit found gaps even though all blind decisions matched the key.
-- Fix: Align the event counts and effective scope, spell out relevant capabilities and distinguish observed events from inferences. Review technical statements separately from the evidence-only exercise.
-- Check: `scripts/soc/content.ts` produces the ungraded claims. `scripts/soc/readiness.mjs` requires current catalog evidence for every variant and checks finding triggers from both reviews.
-- Seen: 1
+- Date, commit: 2026-12-29, 707a7bd and 2026-12-30, round 6 polish
+- Trigger: P2 C01-F2, C01-F3, C01-F4, C01-F5, C01-F8 and C01-F9. Related details C01-F6, C01-F7 and C01-F10. P3 R06-F2. P3 C03-F1 and two related introductions in the same review. P3 C04-F1.
+- What went wrong: Several debriefs implied capabilities, counts, enforcement or causal links beyond the supplied facts. A shared introduction also overstated the outage in one variant. The permission request relied on the summary for its scope. Two other introductions implied a particular delivery status or device count. A debrief put a transfer in two different states.
+- Cause (proven or suspected): Proven. The first source audit found gaps even though all blind decisions matched the key. The introduction assumed the broader scope applied to both reports.
+- Fix: Align the event counts and effective scope, spell out relevant capabilities and distinguish observed events from inferences. Review technical statements separately from the evidence-only exercise. Keep scope in the evidence when it changes between variants. State the requested scope in the queue and review shared introductions against both sets of evidence. Specify the active job and the measurement time.
+- Check: `scripts/soc/content.ts` produces the ungraded claims. `scripts/soc/readiness.mjs` requires current catalog evidence for every variant and checks finding triggers from both reviews. `src/game/watchContent.test.ts` compares the shared introduction with both scopes. The same test file checks delivery, the device count and a comparison of requested and necessary permissions. A transfer-state regression compares the evidence with the debrief.
+- Seen: 4
 
 ## L-012 Scope technique references to each variant
 - Date, commit: 2026-12-29, 707a7bd
@@ -156,13 +174,13 @@ Newest entry first. Never delete entries.
 - Seen: 2
 
 ## L-010 A working WebGL context does not guarantee a timely first frame
-- Date, commit: 2026-12-29, 0c24952. Also 2026-12-30, 114b748
-- Trigger: G1 missed the same 3D deadline on three attempts. In round 5 both graphics loss tests saw the illustration at the five-second deadline.
+- Date, commit: 2026-12-29, 0c24952. Also 2026-12-30, 114b748, 3654ed0
+- Trigger: G1 missed the same 3D deadline on three attempts. In round 5 both graphics loss tests saw the illustration at the five-second deadline. Both freight races missed the 3D deadline in round 6.
 - What went wrong: Beat Berta still displayed the illustrated view when its graphics-loss test required 3D.
 - Cause (proven or suspected): Suspected software-rendering latency. The alternate shell supported WebGL 2 but still missed the deadline with one worker.
-- Fix: Retain the original assertion and isolate the run to one worker. Beat Berta passed in round 2 without a code change. The deadline remains sensitive to rendering time. The freight race passed alone on four CPUs. Keep Beat Berta blocked under rule 8.
+- Fix: Retain the original assertion and isolate the run to one worker. Beat Berta passed in round 2 without a code change. The deadline remains sensitive to rendering time. The freight race passed alone on four CPUs. Keep Beat Berta blocked under rule 8. The short-screen race hit the same deadline in both focused runs. Stop separate retries.
 - Check: `tests/berta.spec.ts` still runs in every `soc:verify`. `tests/race.spec.ts` also checks the 3D view before simulating graphics loss.
-- Seen: 2
+- Seen: 3
 
 ## L-009 Preserve the browser path in fixture overrides
 - Date, commit: 2026-12-29, 0c24952

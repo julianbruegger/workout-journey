@@ -6,7 +6,7 @@
     "target": "Identity Vault",
     "title": "Paper Lantern · The invitation",
     "severity": "Major",
-    "summary": "A fake shift-swap invitation is circulating among train crews.",
+    "summary": "A fake shift-swap invitation targets train crews.",
     "technique": "T1566.002",
     "variants": [
       {
@@ -95,9 +95,9 @@
             "why": "The unwanted grant and live token must both be addressed before Cloud checks past reads."
           },
           {
-            "text": "Change the icon and list Lantern as a calendar.",
+            "text": "Reset the dispatcher’s password and close the ticket.",
             "grade": "wrong",
-            "why": "A label cannot restrict file access."
+            "why": "A password reset leaves the separate file grant in place. Lantern could still read files."
           },
           {
             "text": "Block the app during a cloud access review.",
@@ -125,9 +125,9 @@
             "why": "Nothing has been granted. The pending request stays open."
           },
           {
-            "text": "Change the icon and list Lantern as a calendar.",
+            "text": "Reset the dispatcher’s password and close the ticket.",
             "grade": "wrong",
-            "why": "A familiar label could encourage approval of an unknown app."
+            "why": "The request remains in the consent queue after a password reset. Someone could still approve it."
           },
           {
             "text": "Pause Lantern sign-in outside the consent queue.",

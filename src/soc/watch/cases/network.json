@@ -225,8 +225,8 @@
     "variants": [
       {
         "evidence": [
-          "A scheduled archive copy ran at the exact time.",
-          "Sender, destination and byte count match the signed backup log. No other transfers are recorded.",
+          "A scheduled archive copy started at that minute and is still running.",
+          "Sender, destination and bytes sent so far match the signed backup log. No other transfers are recorded.",
           "The last train was four minutes late."
         ],
         "lesson": "Check source, destination and transfer records before classifying an outbound spike.",
@@ -249,7 +249,7 @@
           {
             "grade": "best",
             "text": "Close with the matching archive log.",
-            "why": "The complete transfer matches an approved operation. Retaining the match distinguishes expected traffic from an anomaly."
+            "why": "The running job accounts for the spike. Record the match and keep monitoring as the copy continues."
           }
         ],
         "falsePositive": true

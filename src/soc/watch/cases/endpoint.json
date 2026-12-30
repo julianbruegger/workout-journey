@@ -12,7 +12,7 @@
         "evidence": [
           "Renames are still arriving every second. The files no longer open.",
           "A shared drive is mounted. An unapproved process has left a payment demand.",
-          "The laptop wallpaper changed yesterday."
+          "The owner chose a photo of the Alps as the laptop wallpaper yesterday."
         ],
         "lesson": "Stop active file damage before starting recovery. Protect independent backups.",
         "responses": [
@@ -147,7 +147,7 @@
     "room": "Endpoint Floor",
     "severity": "Medium",
     "title": "The missing tablet",
-    "summary": "A platform supervisor cannot find the shift tablet.",
+    "summary": "A platform supervisor reported the shift tablet missing.",
     "target": "Identity Vault",
     "technique": null,
     "variants": [

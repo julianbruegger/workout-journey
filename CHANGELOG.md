@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Night watch aligns shift log amounts, names installed tools in purchase entries and clarifies incident scope and app permissions in the investigations.
+
 - Night watch shows rank points in the debrief, fits the shelf and purchase terms on a short phone and explains when another tab closes an investigation.
 
 - Night watch keeps workout payouts visible during an investigation and quotes the open report. The shelf warns about the combined repair budget and keeps keyboard focus on the installed tool. The wall counts the printer bonus and the radio moves on with demo days.

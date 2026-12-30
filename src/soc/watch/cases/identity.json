@@ -254,7 +254,7 @@
       },
       {
         "evidence": [
-          "The approval queue shows a pending request. No one has consented.",
+          "A request to read all mailbox messages is pending. No one has consented.",
           "The publisher is unknown. The add-on needs only free/busy information.",
           "The office calendar uses a 24-hour clock."
         ],

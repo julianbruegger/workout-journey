@@ -322,3 +322,27 @@ test('a phone reader sees why another tab closed the monitor',async({page,contex
   await expect(status).toBeInViewport({ratio:1})
   await expect(page.locator('#watch-desk')).toBeInViewport({ratio:1})
 })
+
+test('shift log debits and credits stay in the same column',async({page})=>{
+  await page.goto('/soc#watch')
+  await page.locator('.watch-slip').click()
+  await page.getByRole('radio',{name:/Hold the sender/}).check()
+  await page.getByRole('button',{name:'Apply response'}).click()
+  await page.getByRole('button',{name:'Return to desk'}).click()
+  await page.locator('.watch-log summary').click()
+  await page.evaluate(()=>document.fonts.ready)
+  await expect(page.locator('.watch-log li strong')).toHaveText(['-30','+200'])
+  for(const width of [1440,851,390,320]) {
+    await page.setViewportSize({width,height:900})
+    const rows=await page.locator('.watch-log li').evaluateAll(items=>items.map(li=>{
+      const label=li.querySelector('span')!.getBoundingClientRect()
+      const amount=li.querySelector('strong')!.getBoundingClientRect()
+      return {
+        right:amount.right,aligned:Math.abs(label.top-amount.top)<2&&label.right<amount.left,
+        fits:li.scrollWidth===li.clientWidth,
+      }
+    }))
+    expect(rows[0].right).toEqual(rows[1].right)
+    expect(rows.every(row=>row.aligned&&row.fits)).toBe(true)
+  }
+})

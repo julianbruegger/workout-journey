@@ -16,6 +16,7 @@ Branch `night/breach-press`. Local clock UTC.
 - Review round 4 started 2026-12-30 01:16 UTC. Active lesson rules: none.
 - Review round 5 started 2026-12-30 02:04 UTC. Active lesson rules: none.
 - Review round 6 started 2026-12-30 02:59 UTC. Active lesson rules: none.
+- Review round 7 started 2026-12-30 04:12 UTC. Active lesson rules: none.
 
 ## Done
 - Merged the overnight plan.
@@ -26,16 +27,21 @@ Branch `night/breach-press`. Local clock UTC.
 - Package 4. Completed the six-room catalog, three staged stories and unmarked export.
 - Package 5. Rendered, inspected and corrected the [sprite sheet](sprites.png) before use. Added the lift, room states, weather, 60 radio lines and 12 events.
 - Package 6. Added 12 visible upgrades, eight ranks and 20 permanent pins. Rendered, inspected and corrected the equipment sheet before use.
-- Package 7. [Round 1](REVIEWS.md#round-1) corrected all six gameplay findings and completed the independent source check. [Round 2](REVIEWS.md#round-2) corrected the skip, pay and pet feedback, improved equipment visibility and protected damaged saves. [Round 3](REVIEWS.md#round-3) improved cold entry and corrected the comeback queue, price notice and lift caption. [Round 4](REVIEWS.md#round-4) corrected payment visibility, monitor prices and purchase focus, and advanced the radio with demo days. [Round 5](REVIEWS.md#round-5) qualified at 42/45. Both P3s were addressed, and debriefs show rank gains.
+- Package 7. [Rounds 1–4](REVIEWS.md#rounds) corrected repair quotes and visible feedback, explained payments, fixed return queues and improved keyboard use, radio progression and cold entry.
+- [Round 5](REVIEWS.md#round-5) qualified at 42/45. Addressed both P3s. Debriefs show rank gains.
+- [Round 6](REVIEWS.md#round-6) qualified at 43/45. Addressed both P3s. Shift log amounts line up and shared case summaries now leave scope to the evidence. This completes a pair of independent reviews.
 
 ## Next
-- Run the combined gates on the repairs, inspect both viewports, get a fresh independent review, continue polish and write the morning report.
+- Run the combined gates on the repairs. Continue independent review and polish until sign-off or the time limit, then update the [morning report](MORNING_REPORT.md).
 
 ## Blocked
-- G1. The 1366 px Hauenstein route, mock HTTPS account journey and Beat Berta 3D startup have each missed their existing deadlines at least three times. All have also passed unchanged. Under rule 8 stop separate retries and retain all original checks in the required combined runs.
+- G1. The 1366 px Hauenstein route, mock HTTPS account journey, Beat Berta 3D startup, short-screen freight race and linked trip highlights have each missed their existing deadlines at least three times. All have also passed unchanged. Under rule 8 stop separate retries and retain all original checks in the required combined runs.
 - Blocked by missing access to RFC 5280 via the RFC Editor and IETF Datatracker. Three attempts returned HTTP 403. Stop those requests. The checker verified certificate dates and names with official OpenSSL documentation and NIST controls. Three candidate vendor documentation paths for mobile device locking were missing. Stop those lookups too.
 
 ## Last gates
+- Round 6 catalog. [Blind check 06](reviews/content-06.md) matched all 66 choices. All 330 statements and 13 ATT&CK labels passed. Build, types, scoped lint, G5, all 39 focused Node checks, all three major stories and the four-width shift log check passed after the final wording change.
+- Round 6 polish. The new alignment check detected that evidence counters displaced the debit. After the CSS fix the production build, types, scoped lint, 38 focused Node tests and all 34 import and play checks passed. Inspected four widths. Fresh blind checks 03–05 matched all answers. Check 04 flagged one transfer timeline which passed in check 05. G5, a new transfer check and 38 other Node tests passed after that fix.
+- Round 6 on `3654ed0`. All 342 Node tests and G2–G8 passed, including 33 play and import checks, exact Narvik screenshots and speed medians of 2.905 s and 55.36 fps. Two of five loads exceeded three seconds. G1 failed with 189/196 existing browser tests passing. The 1366 px route, mock HTTPS journey, two freight races, tour, terrain and linked highlights timed out. Terrain passed unchanged in isolation. The short-screen race and linked highlights failed both isolated attempts. Inspected all 37 fresh images.
 - Round 5 polish. Production build, app and support types, scoped lint, 36 focused Node and all 33 watch and import browser checks passed. Inspected the short shelf, tab notice and new debrief.
 - Round 5 on `114b748`. G2–G8 passed, including exact Journey comparisons, all 31 watch and import checks and speed medians of 2.479 s and 54.37 fps. All 342 Node tests passed. G1 failed. Of 196 existing Chromium checks, 191 passed. The three blocked checks, the freight race 3D start and the full tour timed out. The latter two passed in isolation with four available CPUs. Inspected all 37 screenshots.
 - Round 4 polish. Build, types, scoped lint, 36 Node tests and 30 of 31 focused browser checks passed. The new radio assertion used the wrong broadcast. After correcting that expectation, support types, lint and all four affected browser checks passed.

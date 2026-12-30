@@ -75,7 +75,7 @@
     "room": "Server Room",
     "severity": "Medium",
     "title": "The warning bell",
-    "summary": "Ticket tablets report a certificate warning on the shift portal.",
+    "summary": "A certificate warning appears when opening the shift portal.",
     "target": "Endpoint Floor",
     "technique": null,
     "variants": [

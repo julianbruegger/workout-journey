@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {Building,Studio} from './World.tsx'
 import {radio} from './radio.ts'
-import {rooms,rules,type Room} from './rules.ts'
+import {gear,rooms,rules,type Room} from './rules.ts'
 import type {Scene} from './studio.ts'
 import {Pixel} from '../Pixel.tsx'
 import {Progression} from './Progression.tsx'
@@ -271,7 +271,7 @@ function Desk({feed,exit,warning}:{feed:Import,exit:()=>void,warning:React.React
             <p>Only new workouts earn credits, once a day. Full reward · {rules.workout} plus 0–{rules.maxBonus} against your own eight-week median.</p>
             <p>After {rules.fullLimit} full rewards in {rules.window} days, another workout pays {rules.reduced} credits. Reduced rewards don’t extend the limit.</p>
             <ol>{s.ledger.toReversed().map((item,index)=><li key={index}>
-              <span>Day {item.day-s.started+1} · {item.kind} {item.room}</span>
+              <span>Day {item.day-s.started+1} · {item.kind==='equipment'&&item.ref!==undefined?gear[item.ref].name:item.kind} {item.room}</span>
               <strong>{item.amount>0?'+':''}{item.amount}</strong>
             </li>)}</ol>
             {erase?<div>

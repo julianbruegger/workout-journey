@@ -50,7 +50,7 @@
 .watch h3,.watch legend{margin:20px 0 8px;padding:0}
 .watch ol{margin:0 0 22px;padding:0;list-style:none;counter-reset:evidence}
 .watch li{display:flex;gap:14px;font:500 14px/1.55 var(--mono);padding:6px 0}
-.watch li:before{flex:none;counter-increment:evidence;content:counter(evidence,decimal-leading-zero);color:var(--sub)}
+.watch-monitor li:before{flex:none;counter-increment:evidence;content:counter(evidence,decimal-leading-zero);color:var(--sub)}
 .watch fieldset{margin:0;padding:0;border:0;min-width:0}
 .watch label{
   display:flex;align-items:center;gap:12px;position:relative;cursor:pointer;
@@ -98,8 +98,9 @@
 .watch-log,.watch-skip{padding:10px 20px;border-top:1px solid var(--line)}
 .watch-log summary{cursor:pointer;min-height:44px;font:22px/2 var(--game);color:var(--sub)}
 .watch-log ol{list-style:none;padding:0;max-height:260px;overflow-y:auto}
-.watch-log li,.watch-skip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.watch-log li{padding:6px 0;font-size:14px}
+.watch-skip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.watch-log li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:6px 0;font-size:14px}
+.watch-log li strong{white-space:nowrap;text-align:right}
 .watch-skip button{color:var(--aqua)}
 .watch .soc-warning{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;color:var(--gold)}
 @media(max-width:600px){.watch-bars button:not(.bp-key){width:auto;margin:0}}
@@ -182,7 +183,6 @@
 .watch-panel [data-earned=false] .bp-pixel{color:var(--sub)}
 .watch-panel ul{padding:0;list-style:none}
 .watch-panel li{border-bottom:1px solid var(--line);padding:10px 0;font:500 15px/1.5 'DM Sans Variable',sans-serif}
-.watch-panel li:before{display:none}
 .watch-panel li .bp-pixel{margin-top:3px}
 @media(max-width:600px){
   .watch .watch-panel{padding:14px}

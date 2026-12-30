@@ -12,6 +12,14 @@ Each reviewer owns a numbered file in `reviews/`. The reviewer plays the built g
 
 The independent checker sees the ungraded export without access to the source cases. It records all choices before the technical review. Every file includes a `## Findings` section and uses C-prefixed IDs for content findings. The latest `reviews/content-NN.md` must identify the catalog digest and include one row per variant, with the variant ID, chosen letter A–D, verdict and source evidence. A source review must say `Official sources: checked` only after checking the actual claims and techniques. A disagreement or missing source remains open until independently resolved.
 
+[Blind check 03](reviews/content-03.md) independently matched all 66 answers after the two major story changes. The source check covered all 330 statements and 13 technique labels. C03-F1 and the two related wording notes led to more explicit evidence and neutral summaries. The same pass over the other introductions clarified the timeline of the missing tablet, the attachment report and the emergency group.
+
+[Blind check 04](reviews/content-04.md) matched all answers. One of the 66 source verdicts failed. Addressed C04-F1 by specifying the transfer state and comparing the bytes recorded so far. Added a regression for agreement between evidence and outcome.
+
+[Blind check 05](reviews/content-05.md) matched the 66 choices and confirmed all 66 source verdicts. C05-F1 pointed out that a wallpaper change can itself be a clue. Identified the owner as the person who selected the photo to make its harmless origin explicit.
+
+[Blind check 06](reviews/content-06.md) recorded all 66 choices before examining the claims. All choices matched the key. The final source check passed all 330 statements and 13 technique labels with no findings.
+
 ## Rounds
 
 ### Round 1
@@ -65,3 +73,13 @@ Fixed the clipped workout briefing while reading, identified the report whose pr
 | 5 | 4 | 5 | 5 | 5 | 4 | 5 | 5 | 4 |
 
 Mobile and progress tied for the lowest score with decisions. Fit the purchase terms below two rows of tools on short phones. Focus Pip’s explanation when another tab replaces the monitor. A decision now shows its contribution to rank in the debrief. Kept the independently checked evidence and wording.
+
+### Round 6
+
+[Review 06](reviews/06.md) played `3654ed0` with keyboard and touch, including a full major story on day 29. The reviewer and integrating agent both inspected 37 screenshots. **43/45**, mean **4.78**. Two P3s. Rounds 5 and 6 meet the consecutive review criteria.
+
+| Return | Decisions | Learning | World | Pixel art | Progress | Fairness | Humour | Mobile |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 4 | 5 | 5 | 4 | 5 | 5 | 5 | 5 |
+
+Reserved a column for debits and credits even when a description wraps. Named purchases in that log to identify the tiny tools on the shelf. Kept the scale of the Silent Signal outage in the evidence. Decisions tied for the lowest score, so replaced an implausible icon change in Paper Lantern with an action that tests the difference between a password and an app permission.

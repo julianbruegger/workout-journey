@@ -34,7 +34,9 @@ The first desktop screenshot timed out even in isolation. The journey is interac
 
 The enlarged-text fixture supplied its own launch options, which discarded the configured Chromium path. The CI browser download returned HTTP 403. The fixture now uses the same optional executable while retaining the original 24 px minimum font and all assertions. Run the existing suite on one worker. Use `SOC_SUITE_CHROMIUM` for an available Linux headless shell just for that suite. The local alternate is Chromium 158.0.8127.0 from the npm distribution of `@sparticuz/chromium` 158.0.1, verified to support WebGL 2. G7 still compares with the baseline browser, Chromium 156. No extra runtime dependency is needed for the app.
 
-For round 6, restrict the verification command to four CPUs with `taskset` on this host. It exposes five CPUs with a four-CPU quota. The kernel recorded throttling in roughly 15% of periods by round 5. Matching the quota might reduce pauses but also limits bursts. Two isolated passes cannot establish causality. Preserve the browsers, worker counts, CPU slowdown and deadlines.
+For round 6, restrict the verification command to four CPUs with `taskset` on this host. It exposes five CPUs with a four-CPU quota. The kernel recorded throttling in roughly 15% of periods by round 5. Matching the quota might reduce pauses but also limits bursts. Two isolated passes cannot establish causality. Preserve the browsers, worker counts, CPU slowdown and deadlines. The restriction coincided with a longer combined run and more timeouts, so restore the default CPU set for round 7.
+
+The shift log keeps descriptions and amounts in two columns. Only the investigation list generates evidence numbers. Applying the number to every list made it an extra grid item and displaced the amount.
 
 ## Independent evidence
 

@@ -152,7 +152,7 @@
     "target": "Cloud Deck",
     "title": "Snowbound · Final roll call",
     "severity": "Major",
-    "summary": "The storm response created an emergency access group. The response is ending.",
+    "summary": "An emergency access group is due for review as the storm response ends.",
     "technique": null,
     "variants": [
       {

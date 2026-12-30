@@ -151,7 +151,7 @@
     "room": "Mail Gateway",
     "severity": "High",
     "title": "Parcel at platform six",
-    "summary": "A freight clerk reports a delivery attachment that the mail filter missed.",
+    "summary": "A freight clerk reports a suspicious attachment in a delivery notice.",
     "target": "Identity Vault",
     "technique": "T1566.001",
     "variants": [

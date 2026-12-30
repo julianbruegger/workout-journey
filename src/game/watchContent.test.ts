@@ -49,3 +49,28 @@ test('three distinct major stories progress through connected rooms with persist
     assert.equal(s.open.length,0)
   }
 })
+
+test('the shared display alert leaves the size of the outage to the evidence',()=>{
+  const opening=majors.flat().find(b=>b.id==='signal-1')!
+  assert.match(opening.summary,/gap in the station display reports/)
+  assert.match(opening.variants[0].evidence.join(' '),/All other screens still report/)
+  assert.match(opening.variants[1].evidence.join(' '),/All twelve reporting agents/)
+})
+
+test('shared case summaries leave delivery and device counts to the individual reports',()=>{
+  const invitation=majors.flat().find(b=>b.id==='lantern-1')!
+  assert.match(invitation.summary,/targets train crews/)
+  assert.match(invitation.variants[1].evidence.join(' '),/No copies were delivered/)
+  const warning=briefs.find(b=>b.id==='certificate')!
+  assert.doesNotMatch(warning.summary,/tablets/i)
+  assert.match(warning.variants[1].evidence.join(' '),/Only one tablet/)
+  const request=briefs.find(b=>b.id==='consent')!.variants[1]
+  assert.match(request.evidence.join(' '),/read all mailbox messages.*free\/busy/)
+})
+
+test('the freight alert and its debrief agree about a transfer in progress',()=>{
+  const copy=briefs.find(b=>b.id==='freight')!.variants[0]
+  assert.match(copy.evidence.join(' '),/still running.*bytes sent so far/)
+  assert.doesNotMatch(copy.responses.map(r=>r.why).join(' '),/complete[d]? transfer|finished copy/i)
+  assert.match(copy.responses.find(r=>r.grade==='best')!.why,/copy continues/)
+})
